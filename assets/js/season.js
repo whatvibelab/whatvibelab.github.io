@@ -16,7 +16,7 @@
    - 탭이 안 보이면 멈추고, "동작 줄이기" 설정이면 움직이지 않는 한 장만 그린다.
    ========================================================================== */
 
-window.SITE_SEASON = "halloween";
+window.SITE_SEASON = "christmas";
 
 // 다음 프레임 예약: 보통은 requestAnimationFrame, 프레임이 안 오는 환경(일부 앱 내 브라우저 등)에서는 120ms 타이머가 대신.
 function seasonNextFrame(fn) {
