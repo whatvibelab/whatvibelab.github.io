@@ -209,6 +209,13 @@
     border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; display: none;
   }
   .stage.gl-on .stage-hint { display: block; }
+  /* 준비 중 실험체를 눌렀을 때 잠깐 뜨는 말풍선 (아래로 내려가지 않음) */
+  .stage-toast {
+    position: absolute; left: 50%; top: 14px; z-index: 5; transform: translate(-50%, -8px); opacity: 0; pointer-events: none;
+    background: var(--ink); color: var(--surface); font-size: 14px; font-weight: 700; border-radius: 999px; padding: 10px 18px;
+    box-shadow: 0 10px 24px rgba(10, 30, 70, 0.25); white-space: nowrap; transition: opacity 0.2s, transform 0.2s;
+  }
+  .stage-toast.show { opacity: 1; transform: translate(-50%, 0); }
 
   .stats {
     position: relative; z-index: 2; display: flex; justify-content: center; flex-wrap: wrap;
@@ -460,13 +467,14 @@
     <div class="stage" id="stage">
       <canvas id="lab-canvas" aria-hidden="true"></canvas>
       <div class="tags">
-        <a class="tag" href="#c-tests" data-i="0" style="--c:#1d6fdc"><span class="code">EXP-01</span><span class="name">유형 테스트</span><span class="st on"><span data-stat="tests">38</span>종 운영 중</span></a>
-        <a class="tag" href="#c-pose" data-i="1" style="--c:#ec5f8f"><span class="code">EXP-02</span><span class="name">네컷 포즈 뽑기</span><span class="st">준비 중</span></a>
-        <a class="tag" href="#c-balance" data-i="2" style="--c:#7563f0"><span class="code">EXP-03</span><span class="name">밸런스 게임</span><span class="st">준비 중</span></a>
-        <a class="tag" href="#c-games" data-i="3" style="--c:#1fa682"><span class="code">EXP-04</span><span class="name">게임 코너</span><span class="st">준비 중</span></a>
-        <a class="tag" href="#c-lunch" data-i="4" style="--c:#e08a00"><span class="code">EXP-05</span><span class="name">점심 룰렛</span><span class="st">준비 중</span></a>
-        <a class="tag" href="#me" data-i="5" style="--c:#2b8ee0"><span class="code">EXP-06</span><span class="name">내 연구실</span><span class="st on">운영 중</span></a>
+        <a class="tag" href="tests/index.html" data-i="0" style="--c:#1d6fdc"><span class="code">EXP-01</span><span class="name">유형 테스트</span><span class="st on"><span data-stat="tests">38</span>종 운영 중</span></a>
+        <a class="tag" href="#c-pose" data-soon data-i="1" style="--c:#ec5f8f"><span class="code">EXP-02</span><span class="name">네컷 포즈 뽑기</span><span class="st">준비 중</span></a>
+        <a class="tag" href="#c-balance" data-soon data-i="2" style="--c:#7563f0"><span class="code">EXP-03</span><span class="name">밸런스 게임</span><span class="st">준비 중</span></a>
+        <a class="tag" href="#c-games" data-soon data-i="3" style="--c:#1fa682"><span class="code">EXP-04</span><span class="name">게임 코너</span><span class="st">준비 중</span></a>
+        <a class="tag" href="#c-lunch" data-soon data-i="4" style="--c:#e08a00"><span class="code">EXP-05</span><span class="name">점심 룰렛</span><span class="st">준비 중</span></a>
+        <a class="tag" href="archive.html" data-i="5" style="--c:#2b8ee0"><span class="code">EXP-06</span><span class="name">내 연구실</span><span class="st on">운영 중</span></a>
       </div>
+      <div class="stage-toast" id="stage-toast" role="status" aria-live="polite"></div>
       <div class="stage-hint"><span class="pc-only">실험체에 마우스를 올리거나 눌러 보세요</span><span class="m-only">실험체를 눌러 보세요</span></div>
     </div>
 
@@ -734,16 +742,6 @@
     });
   })();
 
-  // ---------- 코너 카드로 이동할 때 반짝 ----------
-  window.flashCorner = function (hash) {
-    const el = document.querySelector(hash);
-    if (!el) return;
-    el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
-    const card = el.classList.contains("corner") ? el : el.querySelector(".me-band") || el;
-    card.classList.remove("flash");
-    void card.offsetWidth;
-    card.classList.add("flash");
-  };
 </script>
 
 <script type="module">
@@ -756,6 +754,24 @@
   const canvas = document.getElementById("lab-canvas");
   const tagEls = [...stage.querySelectorAll(".tag")];
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // ---------- 실험체·이름표를 누르면: 운영 중이면 그 코너 페이지로, 준비 중이면 말풍선만 ----------
+  let jump = null; // 3D 가 켜지면 장난감 점프 함수
+  const toast = document.getElementById("stage-toast");
+  let toastTimer = 0;
+  function goTo(i) {
+    const el = tagEls[i];
+    if (jump) jump(i);
+    if (el.hasAttribute("data-soon")) {
+      toast.textContent = "🧪 " + el.querySelector(".name").textContent + " — 준비 중이에요. 곧 열려요!";
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+      return;
+    }
+    setTimeout(() => (location.href = el.href), jump && !reduce ? 380 : 0);
+  }
+  tagEls.forEach((el, i) => el.addEventListener("click", (e) => { e.preventDefault(); goTo(i); }));
 
   let renderer;
   try {
@@ -1145,19 +1161,14 @@
     canvas.addEventListener("pointermove", pick);
     canvas.addEventListener("pointerdown", pick);
     canvas.addEventListener("pointerleave", () => { hover = -1; mouse.x = 0; mouse.y = 0; });
-    canvas.addEventListener("click", (e) => { pick(e); if (hover >= 0) go(hover); });
+    canvas.addEventListener("click", (e) => { pick(e); if (hover >= 0) goTo(hover); });
     tagEls.forEach((el, i) => {
       el.addEventListener("pointerenter", () => (tagHover = i));
       el.addEventListener("pointerleave", () => (tagHover = -1));
       el.addEventListener("focus", () => (tagHover = i));
       el.addEventListener("blur", () => (tagHover = -1));
-      el.addEventListener("click", (e) => { e.preventDefault(); go(i); });
     });
-    function go(i) {
-      corners[i].jump = 0;
-      const hash = tagEls[i].getAttribute("href");
-      setTimeout(() => window.flashCorner(hash), reduce ? 0 : 480);
-    }
+    jump = (i) => { corners[i].jump = 0; };
 
     // ---------- 그리기 ----------
     const clock = new THREE.Clock();
