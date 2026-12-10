@@ -910,7 +910,7 @@
     box.setAttribute("aria-labelledby", "welcome-title");
     box.innerHTML = `
       <div class="welcome-avatar"></div>
-      <h2 id="welcome-title">무슨상연구소에 온 걸 환영해요!</h2>
+      <h2 id="welcome-title">왓바랩에 온 걸 환영해요!</h2>
       <p class="cal-summary">먼저 <b>내 연구원 이름(닉네임)</b>을 지어 주세요.<br />테스트 결과와 내 연구실에 이 이름이 나와요.</p>
       <form class="me-name welcome-form" autocomplete="off">
         <label class="sr-only" for="welcome-name">내 연구원 이름</label>

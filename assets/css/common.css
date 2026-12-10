@@ -999,6 +999,35 @@ button {
   color: var(--accent-dark);
 }
 
+/* 왓바랩 로고 글자 (assets/img/wordmark.svg, design.md #11) */
+.site-brand-word {
+  display: block;
+  width: auto;
+  height: 24px;
+}
+
+.hub-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.hub-logo a {
+  display: inline-flex;
+}
+.hub-wordmark {
+  display: block;
+  width: auto;
+  height: 30px;
+}
+.hub-corner {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--accent-dark);
+  background: var(--accent-soft, #e1f0ff);
+  border-radius: 999px;
+  padding: 3px 9px;
+}
+
 .site-brand-mark {
   width: 22px;
   height: 22px;
@@ -1070,7 +1099,7 @@ button {
   text-decoration: underline;
 }
 
-/* 허브 메인 탭 (무슨상연구소는 어떤 곳인가요? / 테스트 모아보기 / 이렇게 이용하세요 / 자주 묻는 질문).
+/* 허브 메인 탭 (왓바랩은 어떤 곳인가요? / 테스트 모아보기 / 이렇게 이용하세요 / 자주 묻는 질문).
    헤더 바로 아래에 있고, 처음엔 "테스트 모아보기"(카드 목록)가 열려 있다.
    JS(hub.js)가 .tabs에 js-tabs 클래스를 붙이면 탭 바가 나타나고 선택한 패널만 보인다.
    JS가 없으면 탭 바는 숨겨지고 모든 패널이 그대로 펼쳐진다. */

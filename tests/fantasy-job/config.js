@@ -12,7 +12,7 @@
 window.QUIZ_CONFIG = {
   meta: {
     id: "fantasy-job",
-    title: "나는 어떤 판타지 직업일까? | 무슨상연구소",
+    title: "나는 어떤 판타지 직업일까? | 왓바랩",
   },
 
   intro: {

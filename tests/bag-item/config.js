@@ -12,7 +12,7 @@
 window.QUIZ_CONFIG = {
   meta: {
     id: "bag-item",
-    title: "나는 어떤 가방 속 물건일까? | 무슨상연구소",
+    title: "나는 어떤 가방 속 물건일까? | 왓바랩",
   },
 
   intro: {

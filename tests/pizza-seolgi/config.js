@@ -12,7 +12,7 @@
 window.QUIZ_CONFIG = {
   meta: {
     id: "pizza-seolgi",
-    title: "나는 어떤 피자설기일까? | 무슨상연구소",
+    title: "나는 어떤 피자설기일까? | 왓바랩",
   },
 
   intro: {

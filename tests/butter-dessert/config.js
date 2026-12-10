@@ -12,7 +12,7 @@
 window.QUIZ_CONFIG = {
   meta: {
     id: "butter-dessert",
-    title: "나는 어떤 버터 디저트일까? | 무슨상연구소",
+    title: "나는 어떤 버터 디저트일까? | 왓바랩",
   },
 
   intro: {

@@ -12,7 +12,7 @@
 window.QUIZ_CONFIG = {
   meta: {
     id: "travel-course",
-    title: "나는 어떤 여행 코스일까? | 무슨상연구소",
+    title: "나는 어떤 여행 코스일까? | 왓바랩",
   },
 
   intro: {

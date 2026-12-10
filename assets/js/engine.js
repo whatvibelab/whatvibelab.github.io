@@ -10,7 +10,7 @@
 (function () {
   "use strict";
 
-  const SITE_NAME = "무슨상연구소";
+  const SITE_NAME = "왓바랩";
   const SITE_LOGO_SRC = "../../assets/img/logo.svg"; // 테스트 페이지(tests/<id>/) 기준 경로
   const NICKNAME_KEY = "musunsang_nickname";
   const OPTION_TAP_GUARD_MS = 250; // 새 질문이 뜬 직후 이 시간 동안은 선택지 탭을 무시 (더블탭 오입력 방지)

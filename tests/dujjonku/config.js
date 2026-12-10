@@ -9,7 +9,7 @@
 window.QUIZ_CONFIG = {
   meta: {
     id: "dujjonku",
-    title: "나는 어떤 두쫀쿠일까? | 무슨상연구소",
+    title: "나는 어떤 두쫀쿠일까? | 왓바랩",
   },
 
   intro: {

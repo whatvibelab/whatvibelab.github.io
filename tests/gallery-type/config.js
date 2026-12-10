@@ -12,7 +12,7 @@
 window.QUIZ_CONFIG = {
   meta: {
     id: "gallery-type",
-    title: "나는 어떤 사진첩일까? | 무슨상연구소",
+    title: "나는 어떤 사진첩일까? | 왓바랩",
   },
 
   intro: {

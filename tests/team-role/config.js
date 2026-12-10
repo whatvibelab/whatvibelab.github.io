@@ -12,7 +12,7 @@
 window.QUIZ_CONFIG = {
   meta: {
     id: "team-role",
-    title: "나는 어떤 조원일까? | 무슨상연구소",
+    title: "나는 어떤 조원일까? | 왓바랩",
   },
 
   intro: {

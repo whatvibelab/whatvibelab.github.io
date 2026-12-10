@@ -12,7 +12,7 @@
 window.QUIZ_CONFIG = {
   meta: {
     id: "weekend-style",
-    title: "나는 어떤 주말일까? | 무슨상연구소",
+    title: "나는 어떤 주말일까? | 왓바랩",
   },
 
   intro: {

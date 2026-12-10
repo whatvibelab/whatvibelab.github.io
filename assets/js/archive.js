@@ -7,7 +7,7 @@
 (function () {
   "use strict";
 
-  const SITE_NAME = "무슨상연구소";
+  const SITE_NAME = "왓바랩";
   const SITE_LOGO_SRC = "assets/img/logo.svg"; // 루트 페이지 기준 경로
   const ARCHIVE_KEY = "musunsang_archive"; // engine.js 와 같은 키
 
@@ -72,7 +72,7 @@
 
   function renderEmpty(root) {
     root.innerHTML =
-      '<p class="archive-empty">아직 완료한 테스트가 없어요.<br />지금 시작해 보세요 → <a href="index.html">테스트 모아보기</a></p>';
+      '<p class="archive-empty">아직 완료한 테스트가 없어요.<br />지금 시작해 보세요 → <a href="tests/index.html">테스트 모아보기</a></p>';
   }
 
   // ---------- 내 연구실 (dev.md #52 · #56 게임 방) — profile.js·lab-room.js 가 있을 때만 ----------
@@ -299,7 +299,7 @@
       const entries = completedEntries();
       body.innerHTML = entries.length
         ? `<p class="lab-help">지금까지 완료한 테스트 ${entries.length}개예요.</p><div class="archive-list">${entries.map(cardHtml).join("")}</div>`
-        : `<p class="archive-empty">아직 완료한 테스트가 없어요.<br /><a href="index.html">테스트 하러 가기 →</a></p>`;
+        : `<p class="archive-empty">아직 완료한 테스트가 없어요.<br /><a href="tests/index.html">테스트 하러 가기 →</a></p>`;
     } else if (action === "me") {
       const pct = Math.round((v.into / v.need) * 100);
       body.innerHTML = `
@@ -321,7 +321,7 @@
           <li>출석 <b>+${D.xp.attendance}</b> · 연속 출석이면 하루 최대 <b>+${D.xp.attendance + D.xp.streakMax}</b></li>
           <li>상장 받기 <b>+${D.xp.badge}</b> · 경험치 100마다 뽑기권 1장</li>
         </ul>
-        <a class="btn btn-primary me-go" href="index.html">테스트 하러 가기 →</a>`;
+        <a class="btn btn-primary me-go" href="tests/index.html">테스트 하러 가기 →</a>`;
       body.querySelector("#me-avatar").appendChild(previewCanvas(v.look, "wd-big"));
       renderNick(body.querySelector("#lab-nick"));
     } else if (action === "help") {

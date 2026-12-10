@@ -12,7 +12,7 @@
 window.QUIZ_CONFIG = {
   meta: {
     id: "deokjil-style",
-    title: "나는 어떤 덕질러일까? | 무슨상연구소",
+    title: "나는 어떤 덕질러일까? | 왓바랩",
   },
 
   intro: {

@@ -12,7 +12,7 @@
 window.QUIZ_CONFIG = {
   meta: {
     id: "exam-season",
-    title: "나는 어떤 시험 기간일까? | 무슨상연구소",
+    title: "나는 어떤 시험 기간일까? | 왓바랩",
   },
 
   intro: {

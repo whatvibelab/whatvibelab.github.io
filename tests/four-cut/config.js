@@ -13,7 +13,7 @@
 window.QUIZ_CONFIG = {
   meta: {
     id: "four-cut",
-    title: "나는 어떤 네컷 포즈일까? | 무슨상연구소",
+    title: "나는 어떤 네컷 포즈일까? | 왓바랩",
     // 검색 결과에 보이는 <title>(선택). 없으면 title을 쓴다. 공유·결과 카드에는 계속 title을 쓴다. (dev.md #51)
     pageTitle: "네컷사진 포즈 추천 16가지 | 나에게 맞는 포즈 테스트",
   },

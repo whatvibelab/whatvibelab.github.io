@@ -12,7 +12,7 @@
 window.QUIZ_CONFIG = {
   meta: {
     id: "ideal-sang",
-    title: "내 이상형은 어떤 상일까? | 무슨상연구소",
+    title: "내 이상형은 어떤 상일까? | 왓바랩",
   },
 
   intro: {

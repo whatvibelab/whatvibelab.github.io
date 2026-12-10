@@ -9,7 +9,7 @@
 window.QUIZ_CONFIG = {
   meta: {
     id: "cafedrink",
-    title: "나는 어떤 카페 음료일까? | 무슨상연구소",
+    title: "나는 어떤 카페 음료일까? | 왓바랩",
   },
 
   intro: {

@@ -29,6 +29,13 @@ window.AD_CONFIG = {
   },
 
   slots: {
+    // 새 메인(index.html) 코너 안내 아래 (dev.md #66)
+    "main-mid": {
+      adsenseSlot: "",
+      adfitUnit: "",
+      width: 320,
+      height: 100,
+    },
     "hub-bottom": {
       adsenseSlot: "",
       adfitUnit: "",

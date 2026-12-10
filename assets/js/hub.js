@@ -1,9 +1,15 @@
 /* ==========================================================================
-   hub.js — 메인 페이지에서 window.TESTS 목록을 카드로 렌더링.
+   hub.js — 유형 테스트 모음(tests/index.html)에서 window.TESTS 목록을 카드로 렌더링.
    ========================================================================== */
 
 (function () {
   "use strict";
+
+  // 이 스크립트 위치로 사이트 루트를 구한다(테스트 허브는 /tests/ 에 있어 ../).
+  const ROOT = (function () {
+    const src = document.currentScript && document.currentScript.src;
+    return src ? src.replace(/assets\/js\/hub\.js(\?.*)?$/, "") : "";
+  })();
 
   function render() {
     const list = document.getElementById("card-list");
@@ -19,7 +25,7 @@
       const isLive = t.status === "live";
       const card = document.createElement(isLive ? "a" : "div");
       card.className = "test-card " + (isLive ? "live" : "soon");
-      if (isLive) card.href = t.path;
+      if (isLive) card.href = ROOT + t.path;
 
       const emoji = document.createElement("div");
       emoji.className = "test-card-emoji";
@@ -270,7 +276,7 @@
     if (text) text.textContent = "'" + pick.name + "'";
     if (tagline) tagline.textContent = pick.tagline;
     if (link) {
-      link.href = pick.path;
+      link.href = ROOT + pick.path;
       link.textContent = pick.testTitle + " 해보기 →";
     }
   }

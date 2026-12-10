@@ -13,7 +13,7 @@
 window.QUIZ_CONFIG = {
   meta: {
     id: "bomdong-bibimbap",
-    title: "나는 어떤 비빔밥일까? | 무슨상연구소",
+    title: "나는 어떤 비빔밥일까? | 왓바랩",
   },
 
   intro: {

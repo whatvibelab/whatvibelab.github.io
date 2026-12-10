@@ -12,7 +12,7 @@
 window.QUIZ_CONFIG = {
   meta: {
     id: "tree-ornament",
-    title: "나는 어떤 트리 장식일까? | 무슨상연구소",
+    title: "나는 어떤 트리 장식일까? | 왓바랩",
   },
 
   intro: {

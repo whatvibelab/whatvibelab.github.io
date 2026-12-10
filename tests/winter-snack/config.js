@@ -12,7 +12,7 @@
 window.QUIZ_CONFIG = {
   meta: {
     id: "winter-snack",
-    title: "나는 어떤 겨울 간식일까? | 무슨상연구소",
+    title: "나는 어떤 겨울 간식일까? | 왓바랩",
   },
 
   intro: {

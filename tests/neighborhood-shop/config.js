@@ -12,7 +12,7 @@
 window.QUIZ_CONFIG = {
   meta: {
     id: "neighborhood-shop",
-    title: "나는 어떤 동네 가게일까? | 무슨상연구소",
+    title: "나는 어떤 동네 가게일까? | 왓바랩",
   },
 
   intro: {

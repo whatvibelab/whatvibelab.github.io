@@ -12,7 +12,7 @@
 window.QUIZ_CONFIG = {
   meta: {
     id: "shopping-cart",
-    title: "나는 어떤 장바구니일까? | 무슨상연구소",
+    title: "나는 어떤 장바구니일까? | 왓바랩",
   },
 
   intro: {

@@ -9,7 +9,7 @@
 window.QUIZ_CONFIG = {
   meta: {
     id: "petmatch",
-    title: "나는 어떤 반려동물 상일까? | 무슨상연구소",
+    title: "나는 어떤 반려동물 상일까? | 왓바랩",
   },
 
   intro: {

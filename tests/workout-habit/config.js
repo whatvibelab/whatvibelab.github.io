@@ -12,7 +12,7 @@
 window.QUIZ_CONFIG = {
   meta: {
     id: "workout-habit",
-    title: "나는 어떤 운동 습관일까? | 무슨상연구소",
+    title: "나는 어떤 운동 습관일까? | 왓바랩",
   },
 
   intro: {
