@@ -810,6 +810,37 @@ button {
   color: var(--accent-dark);
 }
 
+/* ---- 희망편·절망편 테스트(config.endings, dev.md #71) ---- */
+.quiz-fate {
+  align-self: flex-start;
+  margin: 22px 0 -14px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #b4231a;
+  background: #ffe7e3;
+  border: 1.5px solid #ffc2b8;
+  padding: 6px 12px;
+  border-radius: 999px;
+  animation: fate-blink 1.2s ease-in-out 2;
+}
+@keyframes fate-blink { 50% { transform: scale(1.06); } }
+#screen-quiz.is-fate .option-btn { border-style: dashed; }
+.result-ending {
+  width: 100%;
+  margin: 14px 0 4px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border);
+  background: var(--card-bg);
+  text-align: left;
+}
+.result-ending.is-good { border-color: #f4c64a; background: #fff9e6; }
+.result-ending.is-bad { border-color: #f08a7e; background: #fff0ee; }
+.result-ending .ending-pill { display: inline-block; font-size: 14px; font-weight: 800; padding: 5px 12px; border-radius: 999px; background: #fff; color: #1f2430; border: 1px solid rgba(0,0,0,.08); }
+.result-ending .ending-pill small { font-weight: 600; opacity: .7; }
+.result-ending .ending-why { margin-top: 10px; font-size: 13.5px; color: #3a3f4b; line-height: 1.55; }
+.result-ending .ending-why ul { margin: 4px 0 0; padding-left: 18px; }
+
 /* ---- 결과 ---- */
 #screen-result {
   align-items: center;

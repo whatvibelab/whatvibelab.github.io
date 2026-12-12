@@ -1,0 +1,21 @@
+/* ==========================================================================
+   style.css — "나는 어떤 데빌스 플랜 플레이어일까?" 스킨. (dev.md #71)
+   구조/레이아웃은 common.css 공용 스타일을 그대로 쓰고, 색상/장식만 덮어씀.
+   ========================================================================== */
+
+:root {
+  --bg: #f7f3fb;
+  --card-bg: #ffffff;
+  --text: #2a1f36;
+  --text-sub: #8d7fa0;
+  --accent: #c2185b;
+  --accent-dark: #951246;
+  --accent-soft: #fbe1ec;
+  --border: #ece3f2;
+  --shadow: 0 10px 26px rgba(0, 0, 0, 0.1);
+}
+
+.intro-emoji,
+.result-emoji {
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.16));
+}

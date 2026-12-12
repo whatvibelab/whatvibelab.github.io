@@ -68,10 +68,11 @@
     return new URLSearchParams(window.location.search).get(key);
   }
 
-  function buildShareUrl(type, nickname) {
+  function buildShareUrl(type, nickname, ending) {
     const url = new URL(window.location.href);
     url.search = "";
     url.searchParams.set("r", type);
+    if (ending === "bad") url.searchParams.set("e", "bad");
     if (nickname) url.searchParams.set("n", nickname);
     return url.toString();
   }
@@ -91,7 +92,7 @@
   function computeType(answers) {
     const tally = { E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 };
     answers.forEach((a) => {
-      if (a) tally[a.dir] += 1;
+      if (a && a.dir) tally[a.dir] += 1; // 위기 질문(fate)은 dir 이 없어 유형 집계에서 빠진다
     });
     return AXIS_PAIRS.map(([left, right]) => {
       // 동점이면 왼쪽 글자(E/S/T/J)를 기본값으로 채택
@@ -185,6 +186,22 @@
       setText("quiz-count", `${state.index + 1} / ${total}`);
       setText("quiz-question", q.text);
 
+      // 희망편·절망편 테스트(config.endings)의 위기 질문: 질문 위에 "⚠️ 위기 상황" 표시
+      const qEl = $("quiz-question");
+      let fateEl = $("quiz-fate");
+      if (q.fate && !fateEl && qEl) {
+        fateEl = document.createElement("div");
+        fateEl.id = "quiz-fate";
+        fateEl.className = "quiz-fate";
+        qEl.insertAdjacentElement("beforebegin", fateEl);
+      }
+      if (fateEl) {
+        fateEl.hidden = !q.fate;
+        fateEl.textContent = (config.endings && config.endings.fateLabel) || "⚠️ 위기 상황";
+      }
+      const screenQuiz = $("screen-quiz");
+      if (screenQuiz) screenQuiz.classList.toggle("is-fate", !!q.fate);
+
       const backBtn = $("quiz-back-btn");
       if (backBtn) backBtn.hidden = state.index === 0;
 
@@ -200,9 +217,8 @@
         btn.type = "button";
         btn.className = "option-btn";
         btn.textContent = opt.text;
-        const chosen =
-          state.answers[state.index] &&
-          state.answers[state.index].dir === opt.dir;
+        const prev = state.answers[state.index];
+        const chosen = prev && (prev.text ? prev.text === opt.text : prev.dir === opt.dir);
         if (chosen) btn.classList.add("selected");
         btn.addEventListener("click", () => selectOption(opt));
         optionsWrap.appendChild(btn);
@@ -211,7 +227,8 @@
 
     function selectOption(opt) {
       if (Date.now() - state.renderedAt < OPTION_TAP_GUARD_MS) return;
-      state.answers[state.index] = { axis: opt.axis, dir: opt.dir };
+      const q = config.questions[state.index];
+      state.answers[state.index] = { axis: opt.axis, dir: opt.dir, text: opt.text, fate: !!q.fate, risk: !!opt.risk };
       const total = config.questions.length;
       if (state.index < total - 1) {
         state.index += 1;
@@ -230,9 +247,57 @@
 
     function finishQuiz() {
       const type = computeType(state.answers);
-      const r = config.results[type];
+      // 희망편·절망편(config.endings, 선택 기능): 위기 질문에서 무모한 선택(risk)이 threshold 번 이상이면 절망편
+      let ending = null;
+      let fateChoices = null;
+      if (config.endings) {
+        fateChoices = state.answers.filter((a) => a && a.fate).map((a) => ({ text: a.text, risk: a.risk }));
+        const risky = fateChoices.filter((a) => a.risk).length;
+        ending = risky >= (config.endings.threshold || 2) ? "bad" : "good";
+      }
+      const r = resolveResult(type, ending);
       track("test_complete", { test_id: config.meta.id, result_name: r ? r.name : "" });
-      showResult(type, { shared: false });
+      showResult(type, { shared: false, ending, fateChoices });
+    }
+
+    // 결말이 있는 테스트는 results[type].bad 를 덮어써서 절망편을 만든다(궁합 등 나머지는 공통).
+    function resolveResult(type, ending) {
+      const base = config.results[type];
+      if (!base) return null;
+      if (config.endings && ending === "bad" && base.bad) return Object.assign({}, base, base.bad);
+      return base;
+    }
+
+    // 결과 화면의 결말 블록: 희망편/절망편 표시 + 운명을 가른 선택 (다른 결말 보기 버튼은 2026-12-12 woody 요청으로 뺌)
+    function renderEnding(type, opts, ending) {
+      const tagEl = $("result-tagline");
+      let box = $("result-ending");
+      if (!config.endings) {
+        if (box) box.hidden = true;
+        return;
+      }
+      if (!box && tagEl) {
+        box = document.createElement("div");
+        box.id = "result-ending";
+        box.className = "result-ending";
+        tagEl.insertAdjacentElement("afterend", box);
+      }
+      if (!box) return;
+      const E = config.endings;
+      const info = (ending === "bad" ? E.bad : E.good) || {};
+      box.hidden = false;
+      box.className = "result-ending is-" + ending;
+      let html = `<div class="ending-pill">${escapeHtml((info.emoji || "") + " " + (info.label || ""))}</div>`;
+      const choices = opts.fateChoices;
+      if (choices && choices.length) {
+        const risky = choices.filter((c) => c.risk);
+        if (ending === "bad") {
+          html += `<div class="ending-why"><b>운명을 가른 선택</b><ul>${risky.map((c) => `<li>${escapeHtml(c.text)}</li>`).join("")}</ul></div>`;
+        } else {
+          html += `<div class="ending-why"><b>위기 ${choices.length}번 중 ${choices.length - risky.length}번 참았어요</b>${risky.length ? `<ul><li>아슬아슬했던 순간: ${escapeHtml(risky[0].text)}</li></ul>` : ""}</div>`;
+        }
+      }
+      box.innerHTML = html;
     }
 
     // ---------- 결과 ----------
@@ -270,7 +335,9 @@
     }
 
     function showResult(type, opts) {
-      const result = config.results[type];
+      opts = opts || {};
+      const ending = config.endings ? (opts.ending === "bad" ? "bad" : "good") : null;
+      const result = resolveResult(type, ending);
       if (!result) {
         // 방어 코드: 알 수 없는 타입이면 인트로로
         showScreen("intro");
@@ -306,6 +373,7 @@
       setText("result-name", result.name);
       setText("result-tagline", result.tagline);
       setText("result-desc", result.desc);
+      renderEnding(type, opts, ending);
       renderHowto(result);
 
       const traitsEl = $("result-traits");
@@ -370,7 +438,7 @@
 
       const shareBtn = $("share-btn");
       shareBtn.textContent = "링크 공유하기";
-      shareBtn.onclick = () => shareResult(type, result, rawNickname);
+      shareBtn.onclick = () => shareResult(type, result, rawNickname, ending);
 
       const retakeBtn = $("retake-btn");
       retakeBtn.textContent = shared ? "나도 테스트 하러가기 →" : "다시 테스트하기";
@@ -453,9 +521,9 @@
       return arr;
     }
 
-    function shareResult(type, result, rawNickname) {
+    function shareResult(type, result, rawNickname, ending) {
       track("share_link", { test_id: config.meta.id, result_name: result.name });
-      const url = buildShareUrl(type, rawNickname);
+      const url = buildShareUrl(type, rawNickname, ending);
       const displayName = getDisplayName(rawNickname);
       const shareText = (config.share && config.share.textTemplate)
         ? config.share.textTemplate.replace("{name}", result.name).replace("{nickname}", displayName)
@@ -662,7 +730,7 @@
     const sharedType = getParam("r");
     if (sharedType && config.results[sharedType.toUpperCase()]) {
       renderIntro(); // 홈 링크 등 배경 텍스트 채워두기
-      showResult(sharedType.toUpperCase(), { shared: true, sharerNickname: getParam("n") });
+      showResult(sharedType.toUpperCase(), { shared: true, sharerNickname: getParam("n"), ending: getParam("e") === "bad" ? "bad" : "good" });
     } else {
       renderIntro();
       showScreen("intro");

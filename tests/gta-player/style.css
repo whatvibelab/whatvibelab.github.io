@@ -1,0 +1,21 @@
+/* ==========================================================================
+   style.css — "나는 어떤 GTA 플레이어일까?" 스킨. (dev.md #71)
+   구조/레이아웃은 common.css 공용 스타일을 그대로 쓰고, 색상/장식만 덮어씀.
+   ========================================================================== */
+
+:root {
+  --bg: #f4f6f2;
+  --card-bg: #ffffff;
+  --text: #1f2a22;
+  --text-sub: #7f8c80;
+  --accent: #2f9e57;
+  --accent-dark: #1f7a40;
+  --accent-soft: #dcf2e3;
+  --border: #e2ebe4;
+  --shadow: 0 10px 26px rgba(0, 0, 0, 0.1);
+}
+
+.intro-emoji,
+.result-emoji {
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.16));
+}
