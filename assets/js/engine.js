@@ -114,7 +114,18 @@
     function renderIntro() {
       const intro = config.intro;
       setText("intro-kicker", intro.kicker);
-      setText("intro-title", intro.title);
+      // 제목 둘째 줄("GTA 플레이어일까?")을 형광펜으로 강조 (dev.md #77). 줄바꿈이 없으면 그대로.
+      const titleEl = $("intro-title");
+      const tParts = String(intro.title || "").split("\n");
+      if (titleEl && tParts.length > 1) {
+        titleEl.textContent = tParts[0] + "\n";
+        const hl = document.createElement("span");
+        hl.className = "hl";
+        hl.textContent = tParts.slice(1).join("\n");
+        titleEl.appendChild(hl);
+      } else {
+        setText("intro-title", intro.title);
+      }
       setText("intro-emoji", intro.emoji || "🍪");
       setText("intro-desc", intro.description);
       setText(

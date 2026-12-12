@@ -24,3 +24,8 @@
 .btn-primary {
   color: var(--text);
 }
+
+/* 다크 모드(dev.md #76)에서도 노란 버튼 위 글씨는 어둡게 */
+html.test-dark .btn-primary {
+  color: #3a3320;
+}

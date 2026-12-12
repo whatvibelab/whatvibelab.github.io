@@ -2180,3 +2180,117 @@ button.me-stamp:hover { filter: brightness(0.97); }
 .result-mismatch { background: #f1f3f6; }
 .result-mismatch .result-match-label { color: var(--text-sub); }
 .result-mismatch .result-match-value { color: var(--body); }
+
+/* ==========================================================================
+   테스트 화면 다크 모드 (dev.md #76, 2026-12-13 woody: "다크모드로 한 사람은 다크모드로")
+   메인·테스트 모음에서 어두운 화면을 고른 사람(또는 기기 설정이 다크)이면 build-static 이 넣은
+   head 스크립트가 <html class="test-dark"> 를 붙인다. 각 테스트 style.css 의 :root 색보다 우선하도록
+   html.test-dark 로 덮어쓰고, 테스트마다 다른 포인트색(--accent)은 그대로 살린다.
+   ========================================================================== */
+html.test-dark {
+  color-scheme: dark;
+  --bg: #0a1428;
+  --card-bg: #12203c;
+  --text: #eaf3ff;
+  --text-sub: #9fb4d4;
+  --border: #233657;
+  --shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+  --accent-soft: color-mix(in srgb, var(--accent) 22%, #12203c);
+  --accent-dark: color-mix(in srgb, var(--accent) 55%, #ffffff);
+  --body: #d5e3f7;
+  --sub: #9fb4d4;
+  --coral-deep: #8fc8ff;
+  --blue-soft: #17305a;
+  --gold-soft: #3a3115;
+  --gold-mark: rgba(255, 214, 90, 0.35);
+  --mint-soft: #10352c;
+}
+html.test-dark body { background: var(--bg); }
+html.test-dark .result-mismatch { background: #0e1a33; }
+html.test-dark .result-ending.is-good { border-color: #a8862c; background: #2a2412; }
+html.test-dark .result-ending.is-bad { border-color: #a5544b; background: #2e1717; }
+html.test-dark .result-ending .ending-pill { background: #12203c; color: var(--text); border-color: var(--border); }
+html.test-dark .result-ending .ending-why { color: var(--body); }
+html.test-dark .quiz-fate { color: #ffb3a8; background: #3a1a17; border-color: #6e2f28; }
+
+/* ==========================================================================
+   테스트 시작 화면 강조 (dev.md #77, 2026-12-13 woody: 시작 버튼·제목·설명을 더 눈에 띄게)
+   ========================================================================== */
+#screen-intro .intro-emoji { font-size: 76px; }
+#screen-intro .intro-title {
+  font-size: clamp(32px, 9vw, 42px);
+  font-weight: 900;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  margin: 2px 0 16px;
+  word-break: keep-all;
+  text-wrap: balance;
+}
+#screen-intro .intro-title .hl {
+  color: var(--accent-dark);
+  padding: 0 4px;
+  background: linear-gradient(transparent 58%, var(--accent-soft) 58%, var(--accent-soft) 94%, transparent 94%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+#screen-intro .intro-desc {
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.7;
+  color: color-mix(in srgb, var(--text) 82%, var(--bg));
+  max-width: 360px;
+  margin: 0 0 18px;
+  word-break: keep-all;
+}
+#screen-intro .intro-meta { font-size: 14px; font-weight: 600; margin-bottom: 24px; }
+#screen-intro #start-btn {
+  position: relative;
+  overflow: hidden;
+  max-width: 360px;
+  min-height: 66px;
+  padding: 20px 28px;
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  box-shadow: 0 10px 26px color-mix(in srgb, var(--accent) 50%, transparent);
+  animation: start-pulse 2.2s ease-in-out infinite;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+#screen-intro #start-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 45%;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: skewX(-18deg);
+  animation: start-shine 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+#screen-intro #start-btn:hover { transform: translateY(-2px); }
+#screen-intro #start-btn:active { transform: scale(0.97); }
+@keyframes start-pulse {
+  0%, 100% { box-shadow: 0 10px 26px color-mix(in srgb, var(--accent) 50%, transparent), 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); }
+  60% { box-shadow: 0 10px 26px color-mix(in srgb, var(--accent) 50%, transparent), 0 0 0 12px color-mix(in srgb, var(--accent) 0%, transparent); }
+}
+@keyframes start-shine {
+  0%, 55% { left: -60%; }
+  100% { left: 130%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #screen-intro #start-btn, #screen-intro #start-btn::after { animation: none; }
+}
+
+/* 시작 버튼 글꼴·크기 (dev.md #78, 2026-12-13 woody: "시작하고 싶은 느낌의 글씨체, 버튼 안 공간을 크게") */
+#screen-intro #start-btn {
+  max-width: 400px;
+  min-height: 82px;
+  padding: 18px 16px;
+  font-family: "Jua", "Pretendard Variable", Pretendard, sans-serif;
+  font-weight: 400;
+  font-size: clamp(26px, 7.6vw, 31px);
+  line-height: 1.2;
+  letter-spacing: 0;
+  gap: 8px;
+}
