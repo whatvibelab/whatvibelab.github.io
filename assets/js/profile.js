@@ -804,19 +804,19 @@
     if (!hasRecord) {
       root.innerHTML = `
         <div class="me-top">
-          <a class="me-avatar-link" href="${ROOT}archive.html" aria-label="내 연구실 열기"></a>
+          <a class="me-avatar-link" href="${ROOT}archive.html" aria-label="연구 카드 열기"></a>
           <div class="me-info">
             <p class="me-title">${nick ? "🧪 " + esc(nick) + " · " : ""}견습 연구원 <small>Lv.${v.level}</small></p>
             <p class="me-line">테스트 하나만 해도 칭호가 생겨요</p>
           </div>
-          <a class="me-link me-link-sm" href="${ROOT}archive.html">내 연구실 →</a>
+          <a class="me-link me-link-sm" href="${ROOT}archive.html">연구 카드 →</a>
         </div>
         ${v.storageOK ? "" : `<p class="me-warn">이 브라우저에서는 기록이 저장되지 않아요</p>`}`;
       root.querySelector(".me-avatar-link").appendChild(avatarCanvas("me-avatar", v.look));
     } else {
       root.innerHTML = `
         <div class="me-top">
-          <a class="me-avatar-link" href="${ROOT}archive.html" aria-label="내 연구실 열기"></a>
+          <a class="me-avatar-link" href="${ROOT}archive.html" aria-label="연구 카드 열기"></a>
           <div class="me-info">
             ${nick ? `<p class="me-nick">🧪 ${esc(nick)}</p>` : ""}
             <p class="me-title">${esc(v.title)}</p>
@@ -827,7 +827,7 @@
         ${notes.length ? `<p class="me-note">🎉 ${esc(notes.join(" · "))}</p>` : ""}
         <div class="me-row">
           <button type="button" class="me-stamp${info.attendance ? " is-new" : ""}" id="me-stamp" aria-label="출석 달력 보기"><span class="me-stamp-mark" aria-hidden="true">✓</span>${esc(attendanceText(info, v))}<span class="me-stamp-more"><span class="me-stamp-cal" aria-hidden="true">📅</span></span></button>
-          <a class="me-link" href="${ROOT}archive.html">내 연구실 →</a>
+          <a class="me-link" href="${ROOT}archive.html">연구 카드 →</a>
         </div>
         ${v.storageOK ? "" : `<p class="me-warn">이 브라우저에서는 기록이 저장되지 않아요</p>`}`;
       root.querySelector(".me-avatar-link").appendChild(avatarCanvas("me-avatar", v.look));
@@ -911,7 +911,7 @@
     box.innerHTML = `
       <div class="welcome-avatar"></div>
       <h2 id="welcome-title">왓바랩에 온 걸 환영해요!</h2>
-      <p class="cal-summary">먼저 <b>내 연구원 이름(닉네임)</b>을 지어 주세요.<br />테스트 결과와 내 연구실에 이 이름이 나와요.</p>
+      <p class="cal-summary">먼저 <b>내 연구원 이름(닉네임)</b>을 지어 주세요.<br />테스트 결과와 연구 카드에 이 이름이 나와요.</p>
       <form class="me-name welcome-form" autocomplete="off">
         <label class="sr-only" for="welcome-name">내 연구원 이름</label>
         <input id="welcome-name" class="me-name-input" type="text" maxlength="${NICK_MAX}" placeholder="이름 (최대 ${NICK_MAX}자)" enterkeyhint="done" />
@@ -974,7 +974,7 @@
     box.innerHTML = `<div class="cal-modal-head"><h2 id="cal-modal-title">🧪 내 연구원 정하기</h2><button type="button" class="cal-modal-close" aria-label="닫기">✕</button></div>
       <form class="me-name" autocomplete="off"><label class="me-hair-title" for="me-name-input">이름 <small>(테스트 닉네임으로도 쓰여요)</small></label><div class="me-name-row"><input id="me-name-input" class="me-name-input" type="text" maxlength="${NICK_MAX}" placeholder="이름 (최대 ${NICK_MAX}자)" value="${esc(getNick())}" /><button type="submit" class="me-name-btn">저장</button></div></form>
       <div class="me-hair"><p class="me-hair-title">머리 모양</p><div class="me-hair-list"></div></div>
-      <p class="cal-summary" style="margin-top:12px">더 많은 머리·옷은 내 연구실 옷장과 뽑기 기계에서 바꿀 수 있어요.</p>`;
+      <p class="cal-summary" style="margin-top:12px">더 많은 머리·옷은 연구 카드의 연구실 방(옷장·뽑기 기계)에서 바꿀 수 있어요.</p>`;
     document.body.appendChild(bd);
     document.body.appendChild(box);
     const list = box.querySelector(".me-hair-list");
@@ -1186,7 +1186,7 @@
       <div class="reward-level"><span class="me-lv">Lv.${reward.level}</span><span class="xp-bar"><i style="width:${pct}%"></i></span></div>
       <p class="reward-next">${esc(reward.title)} · 다음 레벨까지 ${reward.toNext}</p>
       ${lines.join("")}
-      <a class="reward-link" href="${ROOT}archive.html">🧪 내 결과 카드에 담겼어요 →</a>
+      <a class="reward-link" href="${ROOT}archive.html">🧪 연구 카드에 담겼어요 →</a>
     `;
     el.querySelector(".reward-avatar").appendChild(avatarCanvas("reward-avatar-img"));
     el.hidden = false;

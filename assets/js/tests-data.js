@@ -400,7 +400,7 @@ window.TESTS = [
     emoji: "😈",
     color: "#f6d9e6",
     title: "나는 어떤 데빌스 플랜 플레이어일까?",
-    subtitle: "동맹·배신·투표 속 선택으로 알아보는 희망편·절망편 두뇌 서바이벌 플레이어 유형 테스트",
+    subtitle: "피스·동맹·감옥 속 선택으로 알아보는 희망편·절망편 두뇌 서바이벌 플레이어 유형 테스트",
     path: "tests/devils-plan/index.html",
     status: "live",
     group: "relation",

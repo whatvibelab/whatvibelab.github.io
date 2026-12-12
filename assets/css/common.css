@@ -2294,3 +2294,11 @@ html.test-dark .quiz-fate { color: #ffb3a8; background: #3a1a17; border-color: #
   letter-spacing: 0;
   gap: 8px;
 }
+
+/* 머리말 밝기 버튼 (dev.md #80, assets/js/theme.js) — 모든 머리말 공통 */
+.site-header-r { display: flex; align-items: center; gap: 6px; }
+.site-theme-btn {
+  flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border);
+  background: var(--card-bg); color: var(--text); font-size: 15px; line-height: 1; cursor: pointer;
+}
+.site-theme-btn:hover { border-color: var(--accent); }

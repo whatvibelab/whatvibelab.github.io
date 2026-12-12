@@ -1,6 +1,6 @@
 /* ==========================================================================
-   archive.js — "내 연구실"(archive.html) 전용 스크립트. (dev.md #35 → #52 → #56 게임 방 → #74 결과 카드)
-   첫 화면: engine.js가 localStorage(musunsang_archive)에 저장해 둔 완료 기록을 "내 결과 카드"로 보여 주고
+   archive.js — "내 연구실"(archive.html) 전용 스크립트. (dev.md #35 → #52 → #56 게임 방 → #74 연구 카드)
+   첫 화면: engine.js가 localStorage(musunsang_archive)에 저장해 둔 완료 기록을 "연구 카드"로 보여 주고
    이미지 저장·링크 공유. ?c= 공유 링크면 친구 카드(읽기 전용). #room 이면 게임 방(옷장·뽑기·가구).
    ========================================================================== */
 
@@ -290,8 +290,8 @@
           <li><b>움직이기</b> 바닥을 누르면 그곳까지 걸어가요. PC는 방향키(또는 WASD)로도 움직여요.</li>
           <li><b>쓸 수 있는 물건</b> 위에 <b>말풍선 아이콘</b>이 떠 있고 테두리가 반짝여요. 가까이 가면 말풍선이 노랗게 바뀌어요. 표시가 없는 화분·러그·창문은 장식이에요.</li>
           <li><b>물건 쓰기</b> 물건을 누르면 옆까지 가서 열어요. 가까이 서서 스페이스·엔터를 눌러도 돼요.</li>
-          <li><b>옷장</b> 꾸미기 · <b>달력</b> 출석 · <b>책장</b> 도감 · <b>상장 액자</b> 상장 · <b>책상</b> 연구 기록 · <b>뽑기 기계</b> 아이템 뽑기 · <b>문</b> 결과 카드로 나가기</li>
-          <li><b>결과 카드</b> 여기서 꾸민 캐릭터가 내 결과 카드에도 그대로 나와요.</li>
+          <li><b>옷장</b> 꾸미기 · <b>달력</b> 출석 · <b>책장</b> 도감 · <b>상장 액자</b> 상장 · <b>책상</b> 연구 기록 · <b>뽑기 기계</b> 아이템 뽑기 · <b>문</b> 연구 카드로 나가기</li>
+          <li><b>연구 카드</b> 여기서 꾸민 캐릭터가 연구 카드에도 그대로 나와요.</li>
           <li><b>가구 옮기기</b> 가구를 누른 채 끌어서 원하는 자리에 놓으면 돼요.</li>
           <li><b>🛠 배치 바꾸기</b> 아래 버튼을 누르면 보관함에서 가구를 꺼내 놓거나, 뒤집기·넣기·처음 배치로 되돌리기를 할 수 있어요. 배치는 이 기기에 저장돼요.</li>
           <li><b>내 정보</b> 왼쪽 아래 이름을 누르면 레벨·경험치·이름 바꾸기가 있어요.</li>
@@ -307,7 +307,7 @@
       body.innerHTML = `
         <p class="lab-help">연구소 밖으로 나갈까요? <small>(ESC를 한 번 더 누르면 연구소에 남아요)</small></p>
         <div class="room-door-actions">
-          <button type="button" class="btn btn-primary" id="door-card">🧪 내 결과 카드로</button>
+          <button type="button" class="btn btn-primary" id="door-card">🧪 연구 카드로</button>
           <a class="btn btn-secondary" href="index.html">홈으로 나가기</a>
           ${sameSite ? '<button type="button" class="btn btn-secondary" id="door-back">들어오기 전 페이지로</button>' : ""}
           <button type="button" class="btn btn-secondary" id="door-stay">연구소에 더 있을래요</button>
@@ -321,7 +321,7 @@
       document.getElementById("door-stay").onclick = closePanel;
       document.getElementById("door-card").onclick = () => {
         leaving = true;
-        location.replace("archive.html"); // #room 없이 다시 열면 결과 카드 화면
+        location.replace("archive.html"); // #room 없이 다시 열면 연구 카드 화면
       };
     }
   }
@@ -887,7 +887,7 @@
     }
   }
 
-  // ---------- 내 결과 카드 (dev.md #74, 2026-12-12 woody A안) ----------
+  // ---------- 연구 카드 (dev.md #74, 2026-12-12 woody A안) ----------
   // 연구실 첫 화면 = 지금까지 받은 결과를 한 장에 모은 카드. 이미지로 저장하거나 링크로 공유한다.
   // 게임 방(옷장·뽑기·가구)은 "연구실 꾸미러 가기"(archive.html#room)로 들어간다.
   // 공유 링크: archive.html?c=testId.CODE[g|b],...&n=이름&t=칭호&lv=레벨&a=아바타(base64url JSON)
@@ -1074,11 +1074,11 @@
       )
       .join("");
     return `
-      <section class="mycard" aria-label="${escapeHtml(name)}의 결과 카드">
+      <section class="mycard" aria-label="${escapeHtml(name)}의 연구 카드">
         <div class="mycard-head">
           <div class="mycard-avatar" id="mycard-avatar"></div>
           <div class="mycard-who">
-            <p class="mycard-kicker">🧪 왓바랩 결과 카드</p>
+            <p class="mycard-kicker">🧪 왓바랩 연구 카드</p>
             <p class="mycard-name">${escapeHtml(name)}</p>
             ${sub ? `<p class="mycard-sub">${escapeHtml(sub)}</p>` : ""}
           </div>
@@ -1159,7 +1159,7 @@
   }
 
   function renderSharedCard(root, data) {
-    const who = data.info.name ? `${data.info.name}님의 결과 카드` : "친구의 결과 카드";
+    const who = data.info.name ? `${data.info.name}님의 연구 카드` : "친구의 연구 카드";
     const h1 = document.querySelector("main.doc h1");
     if (h1) h1.textContent = who;
     const lead = document.querySelector("main.doc .lead");
@@ -1176,7 +1176,7 @@
         <p><b>나는 뭐가 나올까?</b><br />같은 테스트를 해 보고 결과를 비교해 보세요.</p>
         <div class="mycard-actions">
           <a class="btn btn-primary" href="${escapeHtml(data.entries[0].path)}">${escapeHtml(data.entries[0].testEmoji)} ${escapeHtml(data.entries[0].testShort)} 해 보기</a>
-          <a class="btn btn-secondary" href="${mine ? "archive.html" : "tests/index.html"}">${mine ? "내 결과 카드 보기 →" : "테스트 전체 보기 →"}</a>
+          <a class="btn btn-secondary" href="${mine ? "archive.html" : "tests/index.html"}">${mine ? "연구 카드 보기 →" : "테스트 전체 보기 →"}</a>
         </div>
       </div>`;
     mountAvatar(data.info.look);
@@ -1185,7 +1185,7 @@
 
   function roomButtonHtml() {
     if (!window.Profile || !window.LabRoom) return "";
-    return `<button type="button" class="mycard-room" id="enter-room"><span class="mycard-room-ico" aria-hidden="true">🎮</span><span><b>연구실 꾸미러 가기</b><small>옷장·뽑기·가구로 캐릭터를 꾸미면 결과 카드에도 그대로 나와요</small></span><span aria-hidden="true">→</span></button>`;
+    return `<button type="button" class="mycard-room" id="enter-room"><span class="mycard-room-ico" aria-hidden="true">🎮</span><span><b>연구실 꾸미러 가기</b><small>옷장·뽑기·가구로 캐릭터를 꾸미면 연구 카드에도 그대로 나와요</small></span><span aria-hidden="true">→</span></button>`;
   }
   function bindRoomButton() {
     const b = document.getElementById("enter-room");
@@ -1212,7 +1212,7 @@
     if (location.hash === "#room") renderLab();
   }
 
-  // ---------- 결과 카드 이미지 (1080px 폭, html2canvas) ----------
+  // ---------- 연구 카드 이미지 (1080px 폭, html2canvas) ----------
   function buildCardImage(info, entries) {
     const card = document.createElement("div");
     const F = "'Pretendard Variable',Pretendard,'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Malgun Gothic',sans-serif";
@@ -1249,7 +1249,7 @@
     card.innerHTML = `
       <div style="display:flex;align-items:center;justify-content:space-between;">
         <div style="display:flex;align-items:center;gap:14px;font-size:34px;font-weight:800;color:#1d6fdc;"><img src="${SITE_LOGO_SRC}" width="54" height="54" alt="" style="display:block;" />${SITE_NAME}</div>
-        <div style="font-size:26px;font-weight:800;color:#1d6fdc;background:#fff;padding:10px 22px;border-radius:999px;">🧪 결과 카드</div>
+        <div style="font-size:26px;font-weight:800;color:#1d6fdc;background:#fff;padding:10px 22px;border-radius:999px;">🧪 연구 카드</div>
       </div>
       <div style="display:flex;align-items:center;gap:34px;margin-top:50px;">
         <div style="flex-shrink:0;padding:14px;border-radius:36px;background:#fff;border:3px solid #cfe2f7;">${avImg}</div>
@@ -1261,7 +1261,7 @@
       </div>
       <div style="margin-top:34px;">${rows}</div>
       ${more > 0 ? `<div style="text-align:center;font-size:28px;font-weight:700;color:#6b7c90;margin-top:22px;">+ ${more}개 더</div>` : ""}
-      <div style="margin-top:auto;padding-top:44px;text-align:center;font-size:27px;font-weight:700;color:#4d6480;">whatvibelab.com · 나도 내 결과 카드 만들기</div>`;
+      <div style="margin-top:auto;padding-top:44px;text-align:center;font-size:27px;font-weight:700;color:#4d6480;">whatvibelab.com · 나도 연구 카드 만들기</div>`;
     return card;
   }
 
@@ -1305,9 +1305,9 @@
     if (typeof window.track === "function") window.track("share_link", { test_id: "mycard", result_name: String(entries.length) });
     const url = cardUrl(info, entries);
     const who = info.name || "나";
-    const text = `${who}의 왓바랩 결과 카드 🧪 테스트 ${entries.length}개 결과를 모아 봤어. 너는 뭐가 나올까?`;
+    const text = `${who}의 왓바랩 연구 카드 🧪 테스트 ${entries.length}개 결과를 모아 봤어. 너는 뭐가 나올까?`;
     if (navigator.share) {
-      navigator.share({ title: `${who}의 결과 카드 | ${SITE_NAME}`, text: text, url: url }).catch(() => {
+      navigator.share({ title: `${who}의 연구 카드 | ${SITE_NAME}`, text: text, url: url }).catch(() => {
         /* 취소 등은 무시 */
       });
       return;
@@ -1350,7 +1350,7 @@
 
     if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
       navigator
-        .share({ files: [file], title: "내 결과 카드" })
+        .share({ files: [file], title: "연구 카드" })
         .catch(() => {
           /* 사용자가 공유를 취소한 경우 등은 무시 */
         });

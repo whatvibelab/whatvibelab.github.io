@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>결과 카드 · 내 연구실 | 왓바랩</title>
-<meta name="description" content="지금까지 받은 유형 테스트 결과를 한 장의 결과 카드로 모아 보고, 이미지로 저장하거나 친구에게 링크로 보내요. 옷장·뽑기·가구로 연구원 캐릭터도 꾸밀 수 있어요." />
+<title>연구 카드 | 왓바랩</title>
+<meta name="description" content="지금까지 받은 유형 테스트 결과를 한 장의 연구 카드로 모아 보고, 이미지로 저장하거나 친구에게 링크로 보내요. 옷장·뽑기·가구로 연구원 캐릭터도 꾸밀 수 있어요." />
 <link rel="stylesheet" href="assets/css/common.css" />
 <style>
   .doc { padding: 24px 0 24px; }
@@ -50,14 +50,7 @@
   }
   .archive-empty a { font-weight: 700; }
 
-  /* 내 연구실 (dev.md #52) — 연구소 벽 타일 배경 */
-  body.lab-page {
-    background-color: #eef6fd;
-    background-image:
-      linear-gradient(#dcebf8 1px, transparent 1px),
-      linear-gradient(90deg, #dcebf8 1px, transparent 1px);
-    background-size: 28px 28px;
-  }
+  /* 배경은 공용 떠다니는 분자(bg-fx.js) + 색은 assets/css/lab.css (dev.md #80). 예전 벽 타일 배경은 뺐다 */
   .lab-back {
     display: inline-flex; align-items: center; gap: 6px; margin: 0 0 14px; padding: 7px 14px 7px 12px;
     border-radius: 999px; background: var(--card-bg); border: 1px solid var(--border);
@@ -337,7 +330,7 @@
     .archive-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   }
 
-  /* ---- 내 결과 카드 (dev.md #74) ---- */
+  /* ---- 연구 카드 (dev.md #74) ---- */
   .mycard {
     padding: 20px 18px 14px; border-radius: var(--radius-lg); background: linear-gradient(180deg, #e6f2ff 0%, #ffffff 70%);
     border: 1px solid #cfe2f7; box-shadow: var(--shadow);
@@ -392,23 +385,29 @@
 </style>
 <!-- SEO:START (tools/build-static.js가 생성 — 직접 수정 금지) -->
 <meta name="robots" content="noindex" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jua@5/index.css" />
+<link rel="stylesheet" href="assets/css/lab.css" />
+<script>(function(){var t=null;try{t=localStorage.getItem("wvl-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();</script>
+<script defer src="assets/js/bg-fx.js"></script>
+<script defer src="assets/js/theme.js"></script>
 <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg?v=20260921" />
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
 <link rel="manifest" href="manifest.webmanifest" />
-<meta name="theme-color" content="#faf6f1" />
+<meta name="theme-color" content="#f1f8ff" />
 <meta name="apple-mobile-web-app-title" content="왓바랩" />
 <meta property="og:site_name" content="왓바랩" />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="ko_KR" />
-<meta property="og:title" content="결과 카드 · 내 연구실 | 왓바랩" />
-<meta property="og:description" content="지금까지 받은 유형 테스트 결과를 한 장의 결과 카드로 모아 보고, 이미지로 저장하거나 친구에게 링크로 보내요. 옷장·뽑기·가구로 연구원 캐릭터도 꾸밀 수 있어요." />
+<meta property="og:title" content="연구 카드 | 왓바랩" />
+<meta property="og:description" content="지금까지 받은 유형 테스트 결과를 한 장의 연구 카드로 모아 보고, 이미지로 저장하거나 친구에게 링크로 보내요. 옷장·뽑기·가구로 연구원 캐릭터도 꾸밀 수 있어요." />
 <meta property="og:image" content="https://whatvibelab.com/assets/img/og-default.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="canonical" href="https://whatvibelab.com/archive.html" />
 <meta property="og:url" content="https://whatvibelab.com/archive.html" />
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"결과 카드 · 내 연구실 | 왓바랩","description":"지금까지 받은 유형 테스트 결과를 한 장의 결과 카드로 모아 보고, 이미지로 저장하거나 친구에게 링크로 보내요. 옷장·뽑기·가구로 연구원 캐릭터도 꾸밀 수 있어요.","inLanguage":"ko-KR","isPartOf":{"@type":"WebSite","name":"왓바랩","url":"https://whatvibelab.com/"},"url":"https://whatvibelab.com/archive.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"연구 카드 | 왓바랩","description":"지금까지 받은 유형 테스트 결과를 한 장의 연구 카드로 모아 보고, 이미지로 저장하거나 친구에게 링크로 보내요. 옷장·뽑기·가구로 연구원 캐릭터도 꾸밀 수 있어요.","inLanguage":"ko-KR","isPartOf":{"@type":"WebSite","name":"왓바랩","url":"https://whatvibelab.com/"},"url":"https://whatvibelab.com/archive.html"}]}</script>
 <script src="assets/js/analytics-config.js"></script>
 <script src="assets/js/analytics.js"></script>
 <script defer src="assets/js/profile-data.js"></script>
@@ -423,16 +422,19 @@
     <!-- SITE-HEADER:START (tools/build-static.js가 생성 — 직접 수정 금지) -->
 <header class="site-header">
       <a class="site-brand" href="index.html" aria-label="왓바랩 홈"><img class="site-brand-mark" src="assets/img/logo.svg" alt="" width="22" height="22" /><img class="site-brand-word" src="assets/img/wordmark.svg" alt="왓바랩" width="66" height="26" /></a>
+      <div class="site-header-r">
       <nav aria-label="사이트 메뉴">
         <a href="tests/index.html">테스트</a>
         <a href="blog/index.html">읽을거리</a>
         <a href="about.html">소개</a>
       </nav>
+      <button type="button" class="site-theme-btn" aria-label="화면 밝기 바꾸기">🌙</button>
+      </div>
     </header>
 <!-- SITE-HEADER:END -->
     <main class="doc">
       <a class="lab-back" id="lab-back" href="index.html"><span aria-hidden="true">←</span> 돌아가기</a>
-      <h1>내 연구실</h1>
+      <h1>연구 카드</h1>
       <p class="lead">
         지금까지 받은 테스트 결과를 한 장의 카드로 모았어요. 이미지로 저장하거나 친구에게 링크로 보내 보세요.
         기록은 서버가 아니라 <strong>이 기기의 브라우저에만</strong> 저장돼요(<a href="privacy.html">개인정보처리방침</a>).
@@ -454,7 +456,7 @@
         <a href="tests/index.html">테스트 모음</a>
         <a href="about.html">소개</a>
         <a href="blog/index.html">읽을거리</a>
-        <a href="archive.html">내 연구실</a>
+        <a href="archive.html">연구 카드</a>
         <a href="terms.html">이용약관</a>
         <a href="privacy.html">개인정보처리방침</a>
       </nav>

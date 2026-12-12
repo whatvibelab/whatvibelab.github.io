@@ -17,7 +17,7 @@
   const ARCHIVE_KEY = "musunsang_archive"; // { "<testId>": { code, date } } — 테스트당 최신 결과 1건만 (archive.html이 읽음)
 
   // 내가 직접 완주한 결과만 기록한다(공유 링크로 남의 결과를 보러 온 경우는 저장하지 않음).
-  // ending: 희망편·절망편 테스트(config.endings)면 "good"|"bad" — 내 결과 카드(archive.html, dev.md #74)가 쓴다
+  // ending: 희망편·절망편 테스트(config.endings)면 "good"|"bad" — 연구 카드(archive.html, dev.md #74)가 쓴다
   function saveToArchive(testId, code, ending) {
     try {
       const raw = localStorage.getItem(ARCHIVE_KEY);
@@ -133,7 +133,7 @@
         `질문 ${config.questions.length}개 · 약 ${intro.estMinutes || 1}분`
       );
       setText("start-btn", intro.startLabel || "테스트 시작하기");
-      // meta.pageTitle(선택): 검색 결과용 제목. 공유·결과 카드에는 계속 meta.title을 쓴다.
+      // meta.pageTitle(선택): 검색 결과용 제목. 공유·연구 카드에는 계속 meta.title을 쓴다.
       document.title = config.meta.pageTitle || config.meta.title;
 
       const nickInput = $("nickname-input");

@@ -172,6 +172,27 @@
   .btn-primary:hover { background: var(--btn-hover); }
   .btn-ghost { background: var(--surface); color: var(--ink); border-color: var(--line); }
   .btn-ghost:hover { border-color: var(--accent); color: var(--accent-dark); }
+  /* "아무 실험이나" 강조 (dev.md #84) */
+  .cta-row { align-items: center; }
+  .btn-hot {
+    position: relative; overflow: hidden; font: 400 clamp(21px, 5.6vw, 25px)/1 "Jua", "Pretendard Variable", sans-serif;
+    padding: 18px 30px; border-radius: 18px; color: #fff; border: 0;
+    background: linear-gradient(135deg, #ff7aa8 0%, #ff9a5a 55%, #ffc93c 100%);
+    box-shadow: 0 10px 26px rgba(255, 122, 90, 0.42), inset 0 -3px 0 rgba(0, 0, 0, 0.12);
+    text-shadow: 0 1px 2px rgba(150, 50, 20, 0.35); animation: hot-pulse 2.4s ease-in-out infinite;
+  }
+  .btn-hot:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 14px 30px rgba(255, 122, 90, 0.5); }
+  .btn-hot::after {
+    content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+    transform: skewX(-20deg); animation: hot-shine 3.2s ease-in-out infinite;
+  }
+  .btn-hot .dice { display: inline-block; font-size: 1.15em; animation: dice-roll 2.4s ease-in-out infinite; }
+  @keyframes hot-pulse { 0%, 100% { box-shadow: 0 10px 26px rgba(255, 122, 90, 0.42), 0 0 0 0 rgba(255, 122, 168, 0.45); } 50% { box-shadow: 0 10px 26px rgba(255, 122, 90, 0.42), 0 0 0 10px rgba(255, 122, 168, 0); } }
+  @keyframes hot-shine { 0%, 55% { left: -60%; } 85%, 100% { left: 130%; } }
+  @keyframes dice-roll { 0%, 70%, 100% { transform: rotate(0); } 80% { transform: rotate(-25deg) scale(1.15); } 90% { transform: rotate(200deg) scale(1.15); } }
+  @media (max-width: 520px) { .cta-row .btn-hot { width: 100%; max-width: 340px; justify-content: center; } }
+  @media (prefers-reduced-motion: reduce) { .btn-hot, .btn-hot::after, .btn-hot .dice { animation: none; } }
 
   /* 3D 실험대. 기본(=3D가 안 뜰 때)은 이름표를 격자로 보여 주고, 3D가 켜지면 .gl-on 으로 바꾼다 */
   .stage { position: relative; margin-top: 18px; padding: 24px 20px 64px; }
@@ -440,14 +461,14 @@
     <nav class="main" aria-label="주요 메뉴">
       <a href="tests/index.html">테스트 모음</a>
       <a href="#corners">놀이 코너</a>
-      <a href="archive.html">내 연구실</a>
+      <a href="archive.html">연구 카드</a>
       <a href="about.html">연구소 소개</a>
     </nav>
     <button class="theme-btn" id="theme-btn" type="button" aria-label="어두운 화면으로 바꾸기">
       <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
       <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
     </button>
-    <a class="me-chip" href="archive.html" aria-label="내 연구실"><span class="px" data-pixel="mini"></span><span class="nm" id="chip-name">견습 연구원</span> <span class="lv" id="chip-lv">LV.1</span></a>
+    <a class="me-chip" href="archive.html" aria-label="연구 카드"><span class="px" data-pixel="mini"></span><span class="nm" id="chip-name">견습 연구원</span> <span class="lv" id="chip-lv">LV.1</span></a>
   </div>
 </header>
 
@@ -459,8 +480,8 @@
       <h1>오늘은 어떤 <span class="hl">바이브</span>를<br class="m-only" /> 실험해 볼까?</h1>
       <p class="lead">떠다니는 실험체를 눌러 보세요. 유형 테스트부터 “나는 상위 몇 %일까?”, 연말정산 미리보기, 네컷 포즈 뽑기까지 재미있고 쓸모 있는 작은 실험을 모아 둔 연구소예요.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="tests/index.html">🧪 테스트 모음 보기</a>
-        <button class="btn btn-ghost" type="button" id="random-btn">🎲 아무 실험이나 해 볼래요</button>
+        <button class="btn btn-hot" type="button" id="random-btn"><span class="dice" aria-hidden="true">🎲</span> 아무 실험이나 해 볼래요</button>
+        <a class="btn btn-ghost" href="tests/index.html">🧪 테스트 모음 보기</a>
       </div>
     </div>
 
@@ -472,7 +493,7 @@
         <a class="tag" href="rarity/index.html" data-i="2" style="--c:#7563f0"><span class="code">EXP-03</span><span class="name">나는 상위 몇 %일까?</span><span class="st on">운영 중</span></a>
         <a class="tag" href="#c-games" data-soon data-i="3" style="--c:#1fa682"><span class="code">EXP-04</span><span class="name">게임 코너</span><span class="st">준비 중</span></a>
         <a class="tag" href="tax/index.html" data-i="4" style="--c:#e08a00"><span class="code">EXP-05</span><span class="name">연말정산 미리보기</span><span class="st on">운영 중</span></a>
-        <a class="tag" href="archive.html" data-i="5" style="--c:#2b8ee0"><span class="code">EXP-06</span><span class="name">내 연구실</span><span class="st on">운영 중</span></a>
+        <a class="tag" href="archive.html" data-i="5" style="--c:#2b8ee0"><span class="code">EXP-06</span><span class="name">연구 카드</span><span class="st on">운영 중</span></a>
       </div>
       <div class="stage-toast" id="stage-toast" role="status" aria-live="polite"></div>
       <div class="stage-hint"><span class="pc-only">실험체에 마우스를 올리거나 눌러 보세요</span><span class="m-only">실험체를 눌러 보세요</span></div>
@@ -537,10 +558,10 @@
         <a class="corner" id="c-lab" href="archive.html" style="--c:#2b8ee0">
           <div class="corner-top"><span class="code">EXP-06</span><span class="chip on">운영 중</span></div>
           <div class="corner-main">
-            <span class="corner-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M6 28h20M10 28v-3h12v3" /><path d="M13 21l-2-3 7-12 3 2-7 12z" /><path d="M20 6l1.5-2.5 3 1.8L23 8" /><path d="M14 21h8a5 5 0 0 0 0-10" /></svg></span>
-            <div><h3>내 연구실</h3><p>지금까지 받은 결과를 한 장의 결과 카드로 모아 친구에게 보내고, 연구원과 방도 꾸며요.</p></div>
+            <span class="corner-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="7" width="26" height="19" rx="3" /><path d="M3 12h26" /><rect x="6.5" y="15" width="7" height="8" rx="1.5" /><circle cx="10" cy="18" r="1.4" /><path d="M16.5 16h9M16.5 19.5h7M16.5 23h4" /></svg></span>
+            <div><h3>연구 카드</h3><p>지금까지 받은 결과를 한 장의 연구 카드로 모아 친구에게 보내고, 연구원과 방도 꾸며요.</p></div>
           </div>
-          <span class="go">연구실 들어가기 →</span>
+          <span class="go">연구 카드 보기 →</span>
         </a>
       </div>
     </div>
@@ -561,7 +582,7 @@
       <!-- STATIC-INFO:START (tools/build-static.js가 생성 — 직접 수정 금지) -->
 <div class="test-grid">
         <a class="test" href="tests/gta-player/index.html"><span class="thumb" style="--t1:#d9efdf">🚓</span><span><b>나는 어떤 GTA 플레이어일까?</b><span class="sub">은행 털기·추격전 속 선택으로 알아보는 희망편·절망편 GTA 플레이어 유형 테스트</span></span></a>
-        <a class="test" href="tests/devils-plan/index.html"><span class="thumb" style="--t1:#f6d9e6">😈</span><span><b>나는 어떤 데빌스 플랜 플레이어일까?</b><span class="sub">동맹·배신·투표 속 선택으로 알아보는 희망편·절망편 두뇌 서바이벌 플레이어 유형 테스트</span></span></a>
+        <a class="test" href="tests/devils-plan/index.html"><span class="thumb" style="--t1:#f6d9e6">😈</span><span><b>나는 어떤 데빌스 플랜 플레이어일까?</b><span class="sub">피스·동맹·감옥 속 선택으로 알아보는 희망편·절망편 두뇌 서바이벌 플레이어 유형 테스트</span></span></a>
         <a class="test" href="tests/amusement-ride/index.html"><span class="thumb" style="--t1:#ffdcd2">🎡</span><span><b>나는 어떤 놀이기구일까?</b><span class="sub">놀이공원에서 노는 방식으로 알아보는 나의 놀이기구 유형 테스트</span></span></a>
         <a class="test" href="tests/joseon-job/index.html"><span class="thumb" style="--t1:#dbe7df">📜</span><span><b>나는 어떤 조선시대 직업일까?</b><span class="sub">조선시대 마을의 하루를 보내는 방식으로 알아보는 직업 유형 테스트</span></span></a>
         <a class="test" href="tests/fantasy-job/index.html"><span class="thumb" style="--t1:#dedaf6">🪄</span><span><b>나는 어떤 판타지 직업일까?</b><span class="sub">판타지 마을에서 모험과 일상을 대하는 태도로 알아보는 직업 유형 테스트</span></span></a>
@@ -584,7 +605,7 @@
           <h2>연구원증 하나로<br />모든 실험을 기록해요</h2>
           <p style="margin:0;color:var(--ink-sub)">테스트를 하든 게임을 하든, 왓바랩에서 한 실험은 모두 내 연구원의 경험치가 돼요. 기록은 내 기기에만 남고 가입은 필요 없어요.</p>
           <ul>
-            <li><span class="n">CARD</span><span><b>내 결과 카드</b> — 받은 결과를 한 장에 모아 이미지로 저장하거나 링크로 보내요.</span></li>
+            <li><span class="n">CARD</span><span><b>연구 카드</b> — 받은 결과를 한 장에 모아 이미지로 저장하거나 링크로 보내요.</span></li>
             <li><span class="n">XP</span><span><b>실험할수록 레벨 업</b> — 레벨이 오르면 새 칭호와 연구실 가구가 열려요.</span></li>
             <li><span class="n">ROOM</span><span><b>나만의 연구실</b> — 모은 가구를 끌어다 놓아 꾸며요.</span></li>
             <li><span class="n">LOOK</span><span><b>연구원 꾸미기</b> — 머리·옷·소품을 골라 나를 닮게 만들어요.</span></li>
@@ -610,7 +631,7 @@
               <span>연말정산</span>
             </div>
           </div>
-          <div class="id-cta"><a class="btn btn-primary" href="archive.html">🧪 내 결과 카드 보기</a></div>
+          <div class="id-cta"><a class="btn btn-primary" href="archive.html">🧪 연구 카드 보기</a></div>
         </div>
       </div>
     </div>
@@ -646,7 +667,7 @@
         <a href="tests/index.html">테스트 모음</a>
         <a href="about.html">소개</a>
         <a href="blog/index.html">읽을거리</a>
-        <a href="archive.html">내 연구실</a>
+        <a href="archive.html">연구 카드</a>
         <a href="terms.html">이용약관</a>
         <a href="privacy.html">개인정보처리방침</a>
       </nav>
@@ -1041,37 +1062,49 @@
       };
     }
 
-    // EXP-06 현미경 (내 연구실)
-    function makeMicroscope() {
+    // EXP-06 연구 카드 — 학생증·면허증 모양 (dev.md #84, 예전 현미경 → #83 결과 카드)
+    function makeResultCard() {
       const g = new THREE.Group();
-      const blue = toy(0x2f7be6);
-      g.add(mesh(new RoundedBoxGeometry(1.05, 0.16, 0.72, 3, 0.06), blue, 0, -0.82, 0));
-      g.add(mesh(new RoundedBoxGeometry(0.18, 0.55, 0.18, 2, 0.05), blue, -0.32, -0.5, -0.1));
-      const arm = new THREE.QuadraticBezierCurve3(new THREE.Vector3(-0.32, -0.25, -0.1), new THREE.Vector3(-0.58, 0.3, -0.1), new THREE.Vector3(-0.02, 0.38, -0.1));
-      g.add(mesh(new THREE.TubeGeometry(arm, 24, 0.09, 12), blue));
-      g.add(mesh(new RoundedBoxGeometry(0.66, 0.07, 0.5, 2, 0.02), DARK, 0.14, -0.42, 0.02));
-      g.add(mesh(new THREE.BoxGeometry(0.42, 0.02, 0.17), toy(0xbfe3ff, { roughness: 0.1 }), 0.16, -0.375, 0.02));
-      const tube = new THREE.Group();
-      tube.add(mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.9, 28), WHITE));
-      tube.add(mesh(new THREE.CylinderGeometry(0.155, 0.155, 0.2, 28), DARK, 0, 0.52, 0));
-      tube.add(mesh(new THREE.CylinderGeometry(0.075, 0.05, 0.24, 20), toy(0xffc93c), 0, -0.55, 0));
-      tube.position.set(0.12, 0.2, 0.02);
-      tube.rotation.z = 0.32;
-      g.add(tube);
-      const knob = mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.07, 24), toy(0xffc93c), -0.43, -0.4, -0.1);
-      knob.rotation.z = Math.PI / 2;
-      g.add(knob);
-      // 슬라이드 위 작은 반짝이
-      const spark = mesh(new THREE.OctahedronGeometry(0.07), new THREE.MeshBasicMaterial({ color: 0xffe066 }), 0.3, -0.2, 0.05);
+      const card = new THREE.Group();
+      const F = 0.04; // 앞면 높이
+      card.add(mesh(new RoundedBoxGeometry(1.6, 1.04, 0.07, 3, 0.07), WHITE));
+      // 위 띠 + 띠 안 글자 줄
+      card.add(mesh(new RoundedBoxGeometry(1.6, 0.26, 0.02, 2, 0.01), toy(0x2f7be6), 0, 0.39, F));
+      card.add(mesh(new RoundedBoxGeometry(0.62, 0.07, 0.02, 2, 0.01), WHITE, 0.2, 0.39, F + 0.015));
+      // 띠 왼쪽 플라스크 로고(작은 원)
+      const logo = mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.02, 24), toy(0xffc93c), -0.6, 0.39, F + 0.02);
+      logo.rotation.x = Math.PI / 2;
+      card.add(logo);
+      // 증명사진 칸 + 연구원 얼굴
+      card.add(mesh(new RoundedBoxGeometry(0.44, 0.56, 0.02, 2, 0.03), toy(0xd8ebff), -0.5, -0.12, F));
+      const face = mesh(new THREE.SphereGeometry(0.12, 20, 16), toy(0xffd9b8), -0.5, -0.05, F + 0.03);
+      face.scale.z = 0.4;
+      card.add(face);
+      card.add(mesh(new RoundedBoxGeometry(0.28, 0.08, 0.04, 2, 0.02), DARK, -0.5, 0.06, F + 0.04));
+      card.add(mesh(new RoundedBoxGeometry(0.32, 0.14, 0.03, 2, 0.06), toy(0x2f7be6), -0.5, -0.28, F + 0.02));
+      // 이름·정보 줄
+      card.add(mesh(new RoundedBoxGeometry(0.62, 0.09, 0.02, 2, 0.012), toy(0x14223d), 0.22, 0.12, F + 0.005));
+      [[0.7, -0.04], [0.56, -0.16], [0.64, -0.28]].forEach(([w, y]) =>
+        card.add(mesh(new RoundedBoxGeometry(w, 0.05, 0.02, 2, 0.01), toy(0xc9dcf2), -0.09 + w / 2 + 0.01, y, F + 0.003)));
+      // 금색 IC칩
+      card.add(mesh(new RoundedBoxGeometry(0.2, 0.15, 0.025, 2, 0.02), toy(0xffc93c, { metalness: 0.4, roughness: 0.3 }), 0.6, -0.36, F + 0.008));
+      g.add(card);
+      // 목걸이 줄 고리
+      const clip = mesh(new THREE.TorusGeometry(0.09, 0.025, 10, 24), toy(0x9fb4d4, { metalness: 0.5, roughness: 0.3 }), 0, 0.62, 0);
+      g.add(clip);
+      // 반짝이
+      const spark = mesh(new THREE.OctahedronGeometry(0.08), new THREE.MeshBasicMaterial({ color: 0xffe066 }), 0.72, 0.62, 0.1);
       g.add(spark);
-      g.position.y = 0.05;
+      g.scale.setScalar(1.05);
+      g.position.y = -0.12;
       return {
         obj: g,
         update(t) {
-          spark.position.y = -0.22 + ((t * 0.35) % 1) * 0.5;
+          card.rotation.y = Math.sin(t * 0.9) * 0.22;
+          card.rotation.z = Math.sin(t * 0.7) * 0.04;
+          card.rotation.x = 0.12;
           spark.rotation.y = t * 3;
-          const s = Math.sin(((t * 0.35) % 1) * Math.PI);
-          spark.scale.setScalar(Math.max(0.01, s));
+          spark.scale.setScalar(0.6 + Math.abs(Math.sin(t * 2)) * 0.6);
         },
       };
     }
@@ -1082,7 +1115,7 @@
       { make: makeGem, color: 0x8c7bff, s: 1.0, yaw: 0 },
       { make: makeController, color: 0x3cc8a0, s: 1.0, yaw: 0.2 },
       { make: makeCalc, color: 0xffb000, s: 0.95, yaw: 0.15 },
-      { make: makeMicroscope, color: 0x4dabf7, s: 1.08, yaw: -0.5 },
+      { make: makeResultCard, color: 0x4dabf7, s: 1.08, yaw: -0.12 },
     ];
 
     const hitMat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, colorWrite: false });
@@ -1149,7 +1182,7 @@
       P.forEach((p, i) => corners[i].root.position.set(...p));
       const xs = P.map((p) => p[0]), ys = P.map((p) => p[1]);
       const halfW = Math.max(...xs.map(Math.abs)) + 1.4;
-      const top = Math.max(...ys) + 1.75;
+      const top = Math.max(...ys) + 2.45; // 플라스크 위 물음표(흔들림·점프 포함)가 잘리지 않을 만큼 (dev.md #83)
       const bottom = Math.min(...ys) - 1.25 - (W < 720 ? 1.05 : 0.95) - 0.55; // 이름표 + 안내 문구 자리
       const halfH = (top - bottom) / 2;
       lookY = (top + bottom) / 2;

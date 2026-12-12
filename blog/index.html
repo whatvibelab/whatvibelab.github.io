@@ -8,10 +8,16 @@
 <link rel="stylesheet" href="../assets/css/common.css" />
 <link rel="stylesheet" href="../assets/css/blog.css" />
 <!-- SEO:START (tools/build-static.js가 생성 — 직접 수정 금지) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jua@5/index.css" />
+<link rel="stylesheet" href="../assets/css/lab.css" />
+<script>(function(){var t=null;try{t=localStorage.getItem("wvl-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();</script>
+<script defer src="../assets/js/bg-fx.js"></script>
+<script defer src="../assets/js/theme.js"></script>
 <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg?v=20260921" />
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
 <link rel="manifest" href="../manifest.webmanifest" />
-<meta name="theme-color" content="#faf6f1" />
+<meta name="theme-color" content="#f1f8ff" />
 <meta name="apple-mobile-web-app-title" content="왓바랩" />
 <meta property="og:site_name" content="왓바랩" />
 <meta property="og:type" content="website" />
@@ -36,11 +42,14 @@
     <!-- SITE-HEADER:START (tools/build-static.js가 생성 — 직접 수정 금지) -->
 <header class="site-header">
       <a class="site-brand" href="../index.html" aria-label="왓바랩 홈"><img class="site-brand-mark" src="../assets/img/logo.svg" alt="" width="22" height="22" /><img class="site-brand-word" src="../assets/img/wordmark.svg" alt="왓바랩" width="66" height="26" /></a>
+      <div class="site-header-r">
       <nav aria-label="사이트 메뉴">
         <a href="../tests/index.html">테스트</a>
         <a href="../blog/index.html">읽을거리</a>
         <a href="../about.html">소개</a>
       </nav>
+      <button type="button" class="site-theme-btn" aria-label="화면 밝기 바꾸기">🌙</button>
+      </div>
     </header>
 <!-- SITE-HEADER:END -->
     <main class="post blog-index">
@@ -61,7 +70,7 @@
         <div class="post-card-list">
           <a class="post-card" href="../blog/notes-malatang-topping/index.html">
             <span class="post-card-title">마라탕 토핑 테스트 제작 노트 — 재료 16가지로 나눈 기준과 궁합 짝</span>
-            <span class="post-card-desc">요즘 화제인 마라탕을 입구로, 재료 바구니를 채우는 방식으로 성향을 나눈 과정을 정리했어요. 재료를 고른 기준, 궁합 짝, 질문 장면을 소개해요.</span>
+            <span class="post-card-desc">요즘 화제인 마라탕을 입구로, 재료 바구니를 채우는 방식으로 유형을 나눈 과정을 정리했어요. 재료를 고른 기준, 궁합 짝, 질문 장면을 소개해요.</span>
             <span class="post-card-meta"><span class="post-badge">제작 노트</span>2026.09.24 · 🌶️</span>
           </a>
           <a class="post-card" href="../blog/notes-cafe-drink/index.html">
@@ -71,7 +80,7 @@
           </a>
           <a class="post-card" href="../blog/notes-cat-type/index.html">
             <span class="post-card-title">고양이 테스트 제작 노트 — 무늬 7가지·묘종 9가지로 나눈 기준</span>
-            <span class="post-card-desc">내가 고양이가 된다면? 상상 속 장면으로 질문을 만들고 무늬와 묘종 16가지에 성향을 짝지은 방법을 정리했어요.</span>
+            <span class="post-card-desc">내가 고양이가 된다면? 상상 속 장면으로 질문을 만들고 무늬와 묘종 16가지에 유형을 짝지은 방법을 정리했어요.</span>
             <span class="post-card-meta"><span class="post-badge">제작 노트</span>2026.09.21 · 🐱 🐾</span>
           </a>
           <a class="post-card" href="../blog/notes-chat-reply/index.html">
@@ -90,7 +99,7 @@
             <span class="post-card-meta"><span class="post-badge">제작 노트</span>2026.09.21 · 💘</span>
           </a>
           <a class="post-card" href="../blog/notes-pizza-seolgi/index.html">
-            <span class="post-card-title">피자설기 테스트 제작 노트 — 토핑 16가지로 성향을 나눈 기준과 궁합 짝</span>
+            <span class="post-card-title">피자설기 테스트 제작 노트 — 토핑 16가지로 유형을 나눈 기준과 궁합 짝</span>
             <span class="post-card-desc">같은 피자설기라도 토핑에 따라 맛이 달라져요. 피자설기 16가지를 고른 기준, 궁합 짝, 질문 장면을 소개해요.</span>
             <span class="post-card-meta"><span class="post-badge">제작 노트</span>2026.09.21 · 🍕</span>
           </a>
@@ -191,7 +200,7 @@
         <a href="../tests/index.html">테스트 모음</a>
         <a href="../about.html">소개</a>
         <a href="../blog/index.html">읽을거리</a>
-        <a href="../archive.html">내 연구실</a>
+        <a href="../archive.html">연구 카드</a>
         <a href="../terms.html">이용약관</a>
         <a href="../privacy.html">개인정보처리방침</a>
       </nav>

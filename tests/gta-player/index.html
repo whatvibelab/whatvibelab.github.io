@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="../../assets/css/common.css" />
 <link rel="stylesheet" href="style.css" />
 <!-- SEO:START (tools/build-static.js가 생성 — 직접 수정 금지) -->
+<script defer src="../../assets/js/theme.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jua@5/index.css" />
 <script>(function(){var t=null;try{t=localStorage.getItem("wvl-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";if(t==="dark"){document.documentElement.classList.add("test-dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.content="#0a1428"}})();</script>
 <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg?v=20260921" />
@@ -41,11 +42,14 @@
     <!-- SITE-HEADER:START (tools/build-static.js가 생성 — 직접 수정 금지) -->
 <header class="site-header">
       <a class="site-brand" href="../../index.html" aria-label="왓바랩 홈"><img class="site-brand-mark" src="../../assets/img/logo.svg" alt="" width="22" height="22" /><img class="site-brand-word" src="../../assets/img/wordmark.svg" alt="왓바랩" width="66" height="26" /></a>
+      <div class="site-header-r">
       <nav aria-label="사이트 메뉴">
         <a href="../../tests/index.html">테스트</a>
         <a href="../../blog/index.html">읽을거리</a>
         <a href="../../about.html">소개</a>
       </nav>
+      <button type="button" class="site-theme-btn" aria-label="화면 밝기 바꾸기">🌙</button>
+      </div>
     </header>
 <!-- SITE-HEADER:END -->
             <a class="home-link" href="../index.html">← 다른 테스트 보기</a>
@@ -121,10 +125,10 @@
 
       <h2>질문 미리보기</h2>
       <ul>
-        <li><strong>1번. 게임에 처음 접속했다. 제일 먼저 하는 건?</strong><br />A. 친구들한테 &quot;들어와!&quot; 단톡부터 보낸다<br />B. 혼자 조용히 도시 한 바퀴 둘러본다</li>
-        <li><strong>6번. 새 미션 지도를 받았다.</strong><br />A. 표시된 길 그대로 간다. 길은 이유가 있어서 있는 거다<br />B. 지붕 위로 가면 더 빠르지 않을까? 새 길을 만든다</li>
-        <li><strong>11번. 팀원이 미션을 망쳤다.</strong><br />A. &quot;어디서 틀렸는지 다시 보자&quot; 원인부터 찾는다<br />B. &quot;괜찮아 괜찮아, 다시 하면 돼!&quot; 기분부터 챙긴다</li>
-        <li><strong>16번. 큰 작전을 앞둔 전날 밤.</strong><br />A. 동선·탈출로·플랜 B까지 정리해 둔다<br />B. 일단 가 보면 어떻게든 된다</li>
+        <li><strong>1번. 게임을 켰다. 제일 먼저 가는 곳은?</strong><br />A. 사람·차 북적이는 번화가로 나간다<br />B. 인적 드문 교외 도로를 혼자 달린다</li>
+        <li><strong>6번. 새 미션 목적지가 지도에 찍혔다.</strong><br />A. GPS 길 안내 그대로 간다. 길은 이유가 있어서 있는 거다<br />B. 골목·기찻길·잔디밭… 나만의 지름길을 만든다</li>
+        <li><strong>11번. 같은 미션을 다섯 번째 실패했다.</strong><br />A. 실패한 구간을 따져 보고 다른 방법으로 다시 한다<br />B. &quot;이건 게임이 이상한 거야!&quot; 억울해서 한참 씩씩댄다</li>
+        <li><strong>16번. 어려운 미션을 시작하기 전.</strong><br />A. 체력·방탄복·탄약 꽉 채우고 저장까지 해 둔다<br />B. 일단 출발한다. 실패하면 다시 하면 되지</li>
       </ul>
 
       <h2>16가지 유형 × 희망편·절망편, 32가지 결과 미리보기</h2>
@@ -138,13 +142,13 @@
         <li>☀️ 희망편: <strong>♟️ 3주 설계, 3분 실행으로 완전범죄할 상</strong> — 모든 변수는 이미 계산해 뒀다<br />작전 하나에 몇 주씩 설계하는 전략가예요.<br />💥 절망편: 📋 완벽한 작전 계획서를 집에 두고 와서 체포될 상 — 계획은 완벽했다. 계획서가 없었을 뿐</li>
         <li>☀️ 희망편: <strong>🎈 미션은 하나도 안 했는데 제일 재밌게 살 상</strong> — 엔딩 같은 거 몰라, 오늘이 재밌으면 돼<br />미션 표시는 무시하고 해변, 놀이공원, 산꼭대기를 돌아다니며 노는 타입이에요.<br />💥 절망편: 🏪 편의점 털러 갔다가 알바랑 친구 돼서 수다 떨다 체포될 상 — 아니 근데 이 형 진짜 웃겨</li>
         <li>☀️ 희망편: <strong>🔧 고물차를 개조해서 경찰을 따돌릴 상</strong> — 말보다 렌치가 빠르다<br />버려진 고물차도 손만 대면 괴물 기계로 바꿔 놓는 정비 장인이에요.<br />💥 절망편: 🔩 튜닝에 빠져서 경찰이 옆에 서 있는 줄도 모를 상 — 잠깐만, 이 나사만 조이고</li>
-        <li>☀️ 희망편: <strong>🫶 팀원 전원을 무사히 탈출시킬 상</strong> — 한 명도 두고 갈 수 없어<br />작전보다 사람을 먼저 챙기는 의리파예요.<br />💥 절망편: 🙇 도망쳐야 하는데 미안해서 못 도망치다 체포될 상 — 아 진짜 죄송해요… 저 먼저 가도 될까요…?</li>
+        <li>☀️ 희망편: <strong>🫶 구급차 미션으로 도시 사람 다 살릴 상</strong> — 다친 사람을 그냥 지나칠 순 없어<br />범죄 도시에서 구급차를 몰며 다친 시민을 병원까지 실어 나르는 타입이에요.<br />💥 절망편: 🙇 도망쳐야 하는데 미안해서 못 도망치다 체포될 상 — 아 진짜 죄송해요… 저 먼저 가도 될까요…?</li>
         <li>☀️ 희망편: <strong>🌅 석양 드라이브만 했는데 힐링 유튜버 될 상</strong> — 총소리 말고 파도 소리를 들어 봐<br />범죄 도시에서 혼자 노을 지는 해변을 달리며 음악 듣는 타입이에요.<br />💥 절망편: 🐈 도주하다 길고양이 구하려고 멈췄다가 체포될 상 — 얘를 두고 어떻게 가…</li>
         <li>☀️ 희망편: <strong>🏙️ 도시 전체를 사업장으로 만드는 회장님 될 상</strong> — 이 도시는 내 회사다<br />미션 하나도 사업처럼 굴리는 타입이에요.<br />💥 절망편: 💰 은행 털다 욕심내서 돈 더 담다가 체포될 상 — 아직 가방에 자리가 있잖아</li>
         <li>☀️ 희망편: <strong>🎨 도시 모든 차를 예쁘게 칠해 줄 상</strong> — 이 차는 민트색이 어울려<br />범죄보다 색깔에 진심인 감성파예요.<br />💥 절망편: 🚶 노을 구경하며 무단횡단하다가 차에 치일 상 — 하늘이 너무 예뻐서 차는 못 봤어</li>
         <li>☀️ 희망편: <strong>📣 완벽한 동선으로 은행 털고 정시 퇴근할 상</strong> — 9시 출근, 9시 3분 금고 개방, 6시 퇴근<br />범죄도 근태 관리하듯 하는 리더예요.<br />💥 절망편: 🚦 도주하면서 신호 다 지키다가 체포될 상 — 빨간불이잖아요. 멈춰야죠</li>
         <li>☀️ 희망편: <strong>🔭 도시의 숨겨진 비밀을 전부 찾아낼 상</strong> — 이 게임, 아직 아무도 모르는 게 있어<br />미션보다 도시가 어떻게 돌아가는지가 궁금한 탐구가예요.<br />💥 절망편: ⛰️ 물리엔진 실험하다 산꼭대기에서 굴러떨어질 상 — 이 각도로 떨어지면 몇 바퀴 구를까?</li>
-        <li>☀️ 희망편: <strong>🎤 온 도시 플레이어를 우리 크루로 모을 상</strong> — 같이 하면 더 재밌잖아!<br />처음 본 사람도 금방 우리 편으로 만드는 리더예요.<br />💥 절망편: 🗣️ 쫓아온 경찰에게 인생 상담해 주다가 체포될 상 — 경찰관님도 요즘 많이 힘드시죠?</li>
+        <li>☀️ 희망편: <strong>🎤 게임 속 친구들 호감도를 전부 만렙 찍을 상</strong> — 같이 하면 더 재밌잖아!<br />게임 속 친구 캐릭터가 부르면 볼링이든 다트든 꼭 같이 가 주는 타입이에요.<br />💥 절망편: 🗣️ 쫓아온 경찰에게 인생 상담해 주다가 체포될 상 — 경찰관님도 요즘 많이 힘드시죠?</li>
       </ul>
 
       <h2>자주 묻는 질문</h2>
@@ -175,7 +179,7 @@
         <a href="../../tests/index.html">테스트 모음</a>
         <a href="../../about.html">소개</a>
         <a href="../../blog/index.html">읽을거리</a>
-        <a href="../../archive.html">내 연구실</a>
+        <a href="../../archive.html">연구 카드</a>
         <a href="../../terms.html">이용약관</a>
         <a href="../../privacy.html">개인정보처리방침</a>
       </nav>
