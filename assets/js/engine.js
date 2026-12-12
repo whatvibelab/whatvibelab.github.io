@@ -17,11 +17,13 @@
   const ARCHIVE_KEY = "musunsang_archive"; // { "<testId>": { code, date } } — 테스트당 최신 결과 1건만 (archive.html이 읽음)
 
   // 내가 직접 완주한 결과만 기록한다(공유 링크로 남의 결과를 보러 온 경우는 저장하지 않음).
-  function saveToArchive(testId, code) {
+  // ending: 희망편·절망편 테스트(config.endings)면 "good"|"bad" — 내 결과 카드(archive.html, dev.md #74)가 쓴다
+  function saveToArchive(testId, code, ending) {
     try {
       const raw = localStorage.getItem(ARCHIVE_KEY);
       const archive = raw ? JSON.parse(raw) : {};
       archive[testId] = { code: code, date: new Date().toISOString().slice(0, 10) };
+      if (ending) archive[testId].ending = ending;
       localStorage.setItem(ARCHIVE_KEY, JSON.stringify(archive));
     } catch (e) {
       /* 시크릿 모드 등 localStorage 접근 불가 시 조용히 무시 */
@@ -355,7 +357,7 @@
           reward = null;
         }
       }
-      if (!shared) saveToArchive(config.meta.id, type);
+      if (!shared) saveToArchive(config.meta.id, type, ending);
       if (window.Profile) window.Profile.renderReward(reward);
       // 공유 링크로 들어온 경우 URL의 닉네임(보낸 사람)을, 아니면 방금
       // 입력한 내 닉네임을 결과 화면 전체에서 이어서 쓴다.

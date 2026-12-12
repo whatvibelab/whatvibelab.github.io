@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>내 연구실 | 왓바랩</title>
-<meta name="description" content="내 연구원의 칭호와 레벨, 출석, 칭호 도감, 상장, 완료한 유형 테스트 결과를 한 곳에서 확인해요. 기록은 이 기기의 브라우저에만 저장돼요." />
+<title>결과 카드 · 내 연구실 | 왓바랩</title>
+<meta name="description" content="지금까지 받은 유형 테스트 결과를 한 장의 결과 카드로 모아 보고, 이미지로 저장하거나 친구에게 링크로 보내요. 옷장·뽑기·가구로 연구원 캐릭터도 꾸밀 수 있어요." />
 <link rel="stylesheet" href="assets/css/common.css" />
 <style>
   .doc { padding: 24px 0 24px; }
@@ -336,6 +336,59 @@
   @media (min-width: 768px) {
     .archive-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   }
+
+  /* ---- 내 결과 카드 (dev.md #74) ---- */
+  .mycard {
+    padding: 20px 18px 14px; border-radius: var(--radius-lg); background: linear-gradient(180deg, #e6f2ff 0%, #ffffff 70%);
+    border: 1px solid #cfe2f7; box-shadow: var(--shadow);
+  }
+  .mycard-head { display: flex; align-items: center; gap: 14px; }
+  .mycard-avatar { flex-shrink: 0; width: 76px; height: 76px; padding: 6px; border-radius: 20px; background: #fff; box-shadow: 0 3px 10px rgba(29,111,220,0.12); display: flex; align-items: center; justify-content: center; font-size: 40px; box-sizing: border-box; }
+  .mycard-avatar-img { width: 64px; height: 64px; image-rendering: pixelated; display: block; }
+  .mycard-who { min-width: 0; }
+  .mycard-kicker { margin: 0; font-size: 12px; font-weight: 800; color: #1d6fdc; }
+  .mycard-name { margin: 2px 0 0; font-size: 22px; font-weight: 900; line-height: 1.25; color: var(--text); word-break: keep-all; }
+  .mycard-sub { margin: 3px 0 0; font-size: 13px; font-weight: 700; color: var(--text-sub); }
+  .mycard-count { margin: 14px 0 4px; font-size: 13px; font-weight: 700; color: #1d6fdc; }
+  .mycard-count b { font-size: 18px; }
+  .mycard-list { list-style: none; margin: 0; padding: 0; }
+  .mycard-row {
+    display: flex; align-items: center; gap: 12px; margin-top: 8px; padding: 10px 12px; border-radius: 16px;
+    background: #fff; border: 1px solid #e3edf8; text-decoration: none; color: var(--text);
+  }
+  .mycard-row:hover { border-color: var(--accent); }
+  .mycard-thumb { flex-shrink: 0; width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+  .mycard-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .mycard-test { font-size: 12px; font-weight: 700; color: var(--text-sub); }
+  .mycard-res { font-size: 14.5px; font-weight: 800; line-height: 1.4; word-break: keep-all; }
+  .mycard-pill { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 800; white-space: nowrap; vertical-align: 1px; }
+  .mycard-pill.is-bad { background: #ffe3e3; color: #c62828; }
+  .mycard-pill.is-good { background: #fff4c7; color: #9a6a00; }
+  .mycard-actions { display: flex; gap: 8px; margin: 14px 0 0; }
+  .mycard-actions .btn { flex: 1; min-width: 0; margin: 0; padding-left: 10px; padding-right: 10px; text-align: center; white-space: nowrap; font-size: 15px; }
+  .mycard-nick { display: flex; flex-direction: column; gap: 6px; margin: 12px 0 0; padding: 12px 14px; border-radius: var(--radius-md); background: var(--card-bg); border: 1px dashed #b9d3ee; }
+  .mycard-nick label { font-size: 13px; font-weight: 800; color: var(--text); }
+  .mycard-nick span { display: flex; gap: 8px; }
+  .mycard-nick input { flex: 1; min-width: 0; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border); font: inherit; font-size: 14px; }
+  .mycard-room {
+    display: flex; align-items: center; gap: 12px; width: 100%; margin: 14px 0 0; padding: 14px 16px; border-radius: var(--radius-md);
+    background: #1f3550; color: #fff; border: 0; font: inherit; text-align: left; cursor: pointer; box-shadow: var(--shadow);
+  }
+  .mycard-room:hover { background: #26446a; }
+  .mycard-room-ico { font-size: 26px; }
+  .mycard-room > span:nth-child(2) { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+  .mycard-room b { font-size: 15px; }
+  .mycard-room small { font-size: 12px; opacity: 0.8; line-height: 1.45; }
+  .mycard-h2 { margin: 26px 0 10px; font-size: 16px; font-weight: 800; color: var(--text); }
+  .mycard-all { display: block; margin: -12px 0 0; text-align: center; }
+  .mycard-done { margin: 22px 0 0; text-align: center; font-size: 14px; font-weight: 700; color: var(--text-sub); }
+  .mycard-empty { padding: 26px 20px; text-align: center; border-radius: var(--radius-lg); background: var(--card-bg); border: 1px dashed #b9d3ee; }
+  .mycard-empty .mycard-avatar { margin: 0 auto 12px; }
+  .mycard-empty-title { margin: 0; font-size: 17px; font-weight: 900; color: var(--text); }
+  .mycard-empty-desc { margin: 8px 0 0; font-size: 13.5px; line-height: 1.7; color: var(--text-sub); }
+  .mycard-cta { margin: 16px 0 0; padding: 16px; border-radius: var(--radius-md); background: var(--card-bg); border: 1px solid var(--border); text-align: center; }
+  .mycard-cta p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--text-sub); }
+  .mycard-cta p b { color: var(--text); font-size: 16px; }
 </style>
 <!-- SEO:START (tools/build-static.js가 생성 — 직접 수정 금지) -->
 <meta name="robots" content="noindex" />
@@ -347,15 +400,15 @@
 <meta property="og:site_name" content="왓바랩" />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="ko_KR" />
-<meta property="og:title" content="내 연구실 | 왓바랩" />
-<meta property="og:description" content="내 연구원의 칭호와 레벨, 출석, 칭호 도감, 상장, 완료한 유형 테스트 결과를 한 곳에서 확인해요. 기록은 이 기기의 브라우저에만 저장돼요." />
+<meta property="og:title" content="결과 카드 · 내 연구실 | 왓바랩" />
+<meta property="og:description" content="지금까지 받은 유형 테스트 결과를 한 장의 결과 카드로 모아 보고, 이미지로 저장하거나 친구에게 링크로 보내요. 옷장·뽑기·가구로 연구원 캐릭터도 꾸밀 수 있어요." />
 <meta property="og:image" content="https://whatvibelab.com/assets/img/og-default.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="canonical" href="https://whatvibelab.com/archive.html" />
 <meta property="og:url" content="https://whatvibelab.com/archive.html" />
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"내 연구실 | 왓바랩","description":"내 연구원의 칭호와 레벨, 출석, 칭호 도감, 상장, 완료한 유형 테스트 결과를 한 곳에서 확인해요. 기록은 이 기기의 브라우저에만 저장돼요.","inLanguage":"ko-KR","isPartOf":{"@type":"WebSite","name":"왓바랩","url":"https://whatvibelab.com/"},"url":"https://whatvibelab.com/archive.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"결과 카드 · 내 연구실 | 왓바랩","description":"지금까지 받은 유형 테스트 결과를 한 장의 결과 카드로 모아 보고, 이미지로 저장하거나 친구에게 링크로 보내요. 옷장·뽑기·가구로 연구원 캐릭터도 꾸밀 수 있어요.","inLanguage":"ko-KR","isPartOf":{"@type":"WebSite","name":"왓바랩","url":"https://whatvibelab.com/"},"url":"https://whatvibelab.com/archive.html"}]}</script>
 <script src="assets/js/analytics-config.js"></script>
 <script src="assets/js/analytics.js"></script>
 <script defer src="assets/js/profile-data.js"></script>
@@ -381,9 +434,8 @@
       <a class="lab-back" id="lab-back" href="index.html"><span aria-hidden="true">←</span> 돌아가기</a>
       <h1>내 연구실</h1>
       <p class="lead">
-        내 연구원의 칭호·레벨·출석·상장과 지금까지 완료한 테스트를 모아 보여드려요.
-        기록은 서버가 아니라 <strong>이 기기의 브라우저에만</strong> 저장돼요. 브라우저 기록을 지우거나
-        다른 기기로 바꾸면 처음부터 시작해요. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>을 확인해 주세요.
+        지금까지 받은 테스트 결과를 한 장의 카드로 모았어요. 이미지로 저장하거나 친구에게 링크로 보내 보세요.
+        기록은 서버가 아니라 <strong>이 기기의 브라우저에만</strong> 저장돼요(<a href="privacy.html">개인정보처리방침</a>).
       </p>
 
       <div id="lab-app"></div>

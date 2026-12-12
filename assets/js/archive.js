@@ -1,7 +1,7 @@
 /* ==========================================================================
-   archive.js — "내 연구실"(archive.html) 전용 스크립트. (dev.md #35 → #52 → #56 게임 방)
-   engine.js가 결과 화면에서 localStorage(musunsang_archive)에 저장해 둔 완료 기록을
-   읽어서 카드 목록 + 인사이트 한 줄로 보여주고, 요약 카드를 이미지로 저장한다.
+   archive.js — "내 연구실"(archive.html) 전용 스크립트. (dev.md #35 → #52 → #56 게임 방 → #74 결과 카드)
+   첫 화면: engine.js가 localStorage(musunsang_archive)에 저장해 둔 완료 기록을 "내 결과 카드"로 보여 주고
+   이미지 저장·링크 공유. ?c= 공유 링크면 친구 카드(읽기 전용). #room 이면 게임 방(옷장·뽑기·가구).
    ========================================================================== */
 
 (function () {
@@ -10,13 +10,6 @@
   const SITE_NAME = "왓바랩";
   const SITE_LOGO_SRC = "assets/img/logo.svg"; // 루트 페이지 기준 경로
   const ARCHIVE_KEY = "musunsang_archive"; // engine.js 와 같은 키
-
-  const AXIS_LABEL = {
-    E: "외향형(E)", I: "내향형(I)",
-    S: "현실형(S)", N: "상상형(N)",
-    T: "논리형(T)", F: "감성형(F)",
-    J: "계획형(J)", P: "즉흥형(P)",
-  };
 
   function loadArchive() {
     try {
@@ -36,43 +29,10 @@
     return null;
   }
 
-  // 완료 개수 + 가장 우세한 축(1~2개)을 한 줄로 요약한다.
-  // 실제 문구는 콘텐츠 세션 확정 전까지의 자리표시자(dev.md #35 참고).
-  function buildInsight(entries) {
-    const total = entries.length;
-    const count = { E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 };
-    entries.forEach((e) => {
-      for (const ch of e.code) if (count[ch] != null) count[ch] += 1;
-    });
-    const axes = [
-      ["E", "I"],
-      ["S", "N"],
-      ["T", "F"],
-      ["J", "P"],
-    ];
-    const dominant = axes
-      .map(([a, b]) => (count[a] >= count[b] ? { letter: a, n: count[a] } : { letter: b, n: count[b] }))
-      .filter((d) => d.n / total > 0.5)
-      .sort((a, b) => b.n / total - a.n / total)
-      .slice(0, 2);
-
-    let sentence = `지금까지 총 <strong>${total}개</strong>의 테스트를 완료했어요.`;
-    if (dominant.length) {
-      const parts = dominant.map((d) => `${d.n}개에서 <strong>${AXIS_LABEL[d.letter]}</strong>`);
-      sentence += ` 그중 ${parts.join(", ")} 결과가 나왔어요.`;
-    }
-    return sentence;
-  }
-
   function escapeHtml(str) {
     const div = document.createElement("div");
     div.textContent = str == null ? "" : String(str);
     return div.innerHTML;
-  }
-
-  function renderEmpty(root) {
-    root.innerHTML =
-      '<p class="archive-empty">아직 완료한 테스트가 없어요.<br />지금 시작해 보세요 → <a href="tests/index.html">테스트 모아보기</a></p>';
   }
 
   // ---------- 내 연구실 (dev.md #52 · #56 게임 방) — profile.js·lab-room.js 가 있을 때만 ----------
@@ -330,7 +290,8 @@
           <li><b>움직이기</b> 바닥을 누르면 그곳까지 걸어가요. PC는 방향키(또는 WASD)로도 움직여요.</li>
           <li><b>쓸 수 있는 물건</b> 위에 <b>말풍선 아이콘</b>이 떠 있고 테두리가 반짝여요. 가까이 가면 말풍선이 노랗게 바뀌어요. 표시가 없는 화분·러그·창문은 장식이에요.</li>
           <li><b>물건 쓰기</b> 물건을 누르면 옆까지 가서 열어요. 가까이 서서 스페이스·엔터를 눌러도 돼요.</li>
-          <li><b>옷장</b> 꾸미기 · <b>달력</b> 출석 · <b>책장</b> 도감 · <b>상장 액자</b> 상장 · <b>책상</b> 연구 기록 · <b>뽑기 기계</b> 아이템 뽑기 · <b>문</b> 나가기</li>
+          <li><b>옷장</b> 꾸미기 · <b>달력</b> 출석 · <b>책장</b> 도감 · <b>상장 액자</b> 상장 · <b>책상</b> 연구 기록 · <b>뽑기 기계</b> 아이템 뽑기 · <b>문</b> 결과 카드로 나가기</li>
+          <li><b>결과 카드</b> 여기서 꾸민 캐릭터가 내 결과 카드에도 그대로 나와요.</li>
           <li><b>가구 옮기기</b> 가구를 누른 채 끌어서 원하는 자리에 놓으면 돼요.</li>
           <li><b>🛠 배치 바꾸기</b> 아래 버튼을 누르면 보관함에서 가구를 꺼내 놓거나, 뒤집기·넣기·처음 배치로 되돌리기를 할 수 있어요. 배치는 이 기기에 저장돼요.</li>
           <li><b>내 정보</b> 왼쪽 아래 이름을 누르면 레벨·경험치·이름 바꾸기가 있어요.</li>
@@ -346,7 +307,8 @@
       body.innerHTML = `
         <p class="lab-help">연구소 밖으로 나갈까요? <small>(ESC를 한 번 더 누르면 연구소에 남아요)</small></p>
         <div class="room-door-actions">
-          <a class="btn btn-primary" href="index.html">홈으로 나가기</a>
+          <button type="button" class="btn btn-primary" id="door-card">🧪 내 결과 카드로</button>
+          <a class="btn btn-secondary" href="index.html">홈으로 나가기</a>
           ${sameSite ? '<button type="button" class="btn btn-secondary" id="door-back">들어오기 전 페이지로</button>' : ""}
           <button type="button" class="btn btn-secondary" id="door-stay">연구소에 더 있을래요</button>
         </div>`;
@@ -357,6 +319,10 @@
           history.go(-2); // 들어올 때 쌓아 둔 한 칸 + 원래 이전 페이지
         };
       document.getElementById("door-stay").onclick = closePanel;
+      document.getElementById("door-card").onclick = () => {
+        leaving = true;
+        location.replace("archive.html"); // #room 없이 다시 열면 결과 카드 화면
+      };
     }
   }
 
@@ -809,15 +775,15 @@
     const archive = loadArchive();
     return Object.keys(archive)
       .map((testId) => {
-        const r = findResult(testId, archive[testId].code);
-        return r ? Object.assign({}, r, { date: archive[testId].date }) : null;
+        const a = archive[testId] || {};
+        return makeEntry(testId, a.code, a.ending, a.date);
       })
       .filter(Boolean)
-      .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+      .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0)); // 최근 완료순
   }
 
   function cardHtml(e) {
-    return `<a class="test-card live" href="${escapeHtml(e.path)}"><div class="test-card-emoji" style="background:#f1e8dd">${escapeHtml(e.emoji)}</div><div class="test-card-body"><p class="test-card-title">${escapeHtml(e.testTitle)}</p><p class="test-card-sub">${escapeHtml(e.name)}</p></div><span class="archive-card-date">${escapeHtml(e.date)}</span></a>`;
+    return `<a class="test-card live" href="${escapeHtml(e.path)}"><div class="test-card-emoji" style="background:${escapeHtml(e.color)}">${escapeHtml(e.testEmoji)}</div><div class="test-card-body"><p class="test-card-title">${escapeHtml(e.testTitle)}</p><p class="test-card-sub">${escapeHtml(e.emoji)} ${escapeHtml(e.name)}${e.ending === "bad" ? " · 💥 절망편" : e.ending === "good" ? " · ☀️ 희망편" : ""}</p></div><span class="archive-card-date">${escapeHtml(e.date)}</span></a>`;
   }
 
   // 내 연구원 이름 = 테스트 닉네임 (dev.md #55). 보기 ↔ 바꾸기
@@ -921,81 +887,391 @@
     }
   }
 
-  function render() {
-    renderLab();
-    const root = document.getElementById("archive-app");
-    if (!root) return;
+  // ---------- 내 결과 카드 (dev.md #74, 2026-12-12 woody A안) ----------
+  // 연구실 첫 화면 = 지금까지 받은 결과를 한 장에 모은 카드. 이미지로 저장하거나 링크로 공유한다.
+  // 게임 방(옷장·뽑기·가구)은 "연구실 꾸미러 가기"(archive.html#room)로 들어간다.
+  // 공유 링크: archive.html?c=testId.CODE[g|b],...&n=이름&t=칭호&lv=레벨&a=아바타(base64url JSON)
+  //   g = 희망편, b = 절망편, 없음 = 결말 없는 테스트(또는 결말 기능 전 기록)
+  const CARD_IMG_MAX = 10; // 이미지 카드에 그리는 결과 줄 수
+  const SHARE_MAX = 80;
 
-    const archive = loadArchive();
-    const entries = Object.keys(archive)
-      .map((testId) => {
-        const r = findResult(testId, archive[testId].code);
-        return r ? Object.assign({}, r, { date: archive[testId].date }) : null;
-      })
-      .filter(Boolean)
-      .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0)); // 최근 완료순
+  function testById(id) {
+    const list = window.TESTS || [];
+    for (let i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+
+  // "나는 어떤 GTA 플레이어일까?" → "GTA 플레이어", "내 이상형은 어떤 상일까?" → "이상형"
+  function shortTitle(title) {
+    const s = String(title || "");
+    let m = s.match(/^나는 어떤 (.+?)일까\??$/);
+    if (m) return m[1];
+    m = s.match(/^내 (.+?)[은는] 어떤 .+?일까\??$/);
+    if (m) return m[1];
+    return s.replace(/\?$/, "");
+  }
+
+  function makeEntry(testId, code, ending, date) {
+    const r = findResult(testId, code);
+    if (!r) return null;
+    const t = testById(testId);
+    const end = r.badName ? (ending === "bad" ? "bad" : ending === "good" ? "good" : "") : "";
+    return {
+      testId: testId,
+      code: code,
+      ending: end,
+      name: end === "bad" ? r.badName : r.name,
+      emoji: end === "bad" ? r.badEmoji || r.emoji : r.emoji,
+      path: r.path,
+      testTitle: r.testTitle,
+      testShort: shortTitle(r.testTitle),
+      testEmoji: t ? t.emoji : r.emoji,
+      color: (t && t.color) || "#e8f1fb",
+      date: date || "",
+    };
+  }
+
+  function liveTests() {
+    return (window.TESTS || []).filter((t) => t.status === "live");
+  }
+
+  function myInfo() {
+    const P = window.Profile;
+    let v = null;
+    try {
+      v = P ? P.view() : null;
+    } catch (e) {
+      v = null;
+    }
+    return {
+      name: P && P.getNick ? P.getNick() : "",
+      title: v ? v.title : "",
+      level: v ? v.level : 0,
+      look: v ? v.look : null,
+    };
+  }
+
+  // ---- 공유 링크 인코딩 ----
+  function b64e(obj) {
+    try {
+      return btoa(unescape(encodeURIComponent(JSON.stringify(obj)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    } catch (e) {
+      return "";
+    }
+  }
+  function b64d(s) {
+    try {
+      s = String(s).replace(/-/g, "+").replace(/_/g, "/");
+      while (s.length % 4) s += "=";
+      return JSON.parse(decodeURIComponent(escape(atob(s))));
+    } catch (e) {
+      return null;
+    }
+  }
+  function cleanLook(o) {
+    if (!o || typeof o !== "object") return null;
+    const str = (v) => (typeof v === "string" && v.length < 48 && /^[\w.\-]+$/.test(v) ? v : undefined);
+    const wear = {};
+    if (o.wear && typeof o.wear === "object") {
+      Object.keys(o.wear).slice(0, 12).forEach((k) => {
+        if (/^[a-z]+$/.test(k) && str(o.wear[k])) wear[k] = o.wear[k];
+      });
+    }
+    return { hair: str(o.hair), coat: str(o.coat), item: str(o.item) || null, wear: wear };
+  }
+  function cardUrl(info, entries) {
+    const url = new URL("archive.html", location.href);
+    url.search = "";
+    url.hash = "";
+    const c = entries
+      .slice(0, SHARE_MAX)
+      .map((e) => e.testId + "." + e.code + (e.ending === "bad" ? "b" : e.ending === "good" ? "g" : ""))
+      .join(",");
+    url.searchParams.set("c", c);
+    if (info.name) url.searchParams.set("n", info.name);
+    if (info.title) url.searchParams.set("t", info.title);
+    if (info.level) url.searchParams.set("lv", String(info.level));
+    if (info.look) {
+      const a = b64e(info.look);
+      if (a) url.searchParams.set("a", a);
+    }
+    return url.toString();
+  }
+  function parseShared() {
+    let q;
+    try {
+      q = new URLSearchParams(location.search);
+    } catch (e) {
+      return null;
+    }
+    const c = q.get("c");
+    if (!c) return null;
+    const entries = [];
+    const seen = {};
+    c.split(",")
+      .slice(0, SHARE_MAX)
+      .forEach((part) => {
+        const m = part.match(/^([a-z0-9-]+)\.([EI][SN][TF][JP])([gb]?)$/);
+        if (!m || seen[m[1]]) return;
+        const e = makeEntry(m[1], m[2], m[3] === "b" ? "bad" : m[3] === "g" ? "good" : "", "");
+        if (e) {
+          seen[m[1]] = 1;
+          entries.push(e);
+        }
+      });
+    if (!entries.length) return null;
+    const lv = parseInt(q.get("lv"), 10);
+    return {
+      info: {
+        name: (q.get("n") || "").trim().slice(0, 12),
+        title: (q.get("t") || "").trim().slice(0, 24),
+        level: lv > 0 && lv < 1000 ? lv : 0,
+        look: cleanLook(b64d(q.get("a") || "")),
+      },
+      entries: entries,
+    };
+  }
+
+  // 16×16 도트 아바타를 크게(픽셀 그대로) 키운 캔버스
+  function bigAvatar(look, size) {
+    const P = window.Profile;
+    if (!P || !P.avatarCanvas) return null;
+    try {
+      const small = P.avatarCanvas("", look || undefined);
+      const big = document.createElement("canvas");
+      big.width = size;
+      big.height = size;
+      const ctx = big.getContext("2d");
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(small, 0, 0, size, size);
+      return big;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function pillHtml(e) {
+    if (e.ending === "bad") return '<span class="mycard-pill is-bad">💥 절망편</span>';
+    if (e.ending === "good") return '<span class="mycard-pill is-good">☀️ 희망편</span>';
+    return "";
+  }
+
+  function endingSummary(entries) {
+    const good = entries.filter((e) => e.ending === "good").length;
+    const bad = entries.filter((e) => e.ending === "bad").length;
+    if (!good && !bad) return "";
+    return ` · ☀️ 희망편 ${good} · 💥 절망편 ${bad}`;
+  }
+
+  function resultCardHtml(info, entries, shared) {
+    const name = info.name || (shared ? "익명의 연구원" : "이름 없는 연구원");
+    const sub = [info.title, info.level ? "Lv." + info.level : ""].filter(Boolean).join(" · ");
+    const total = liveTests().length;
+    const rows = entries
+      .map(
+        (e) =>
+          `<li><a class="mycard-row" href="${escapeHtml(e.path)}"><span class="mycard-thumb" style="background:${escapeHtml(e.color)}">${escapeHtml(e.testEmoji)}</span><span class="mycard-txt"><span class="mycard-test">${escapeHtml(e.testShort)}${pillHtml(e)}</span><span class="mycard-res">${escapeHtml(e.emoji)} ${escapeHtml(e.name)}</span></span></a></li>`
+      )
+      .join("");
+    return `
+      <section class="mycard" aria-label="${escapeHtml(name)}의 결과 카드">
+        <div class="mycard-head">
+          <div class="mycard-avatar" id="mycard-avatar"></div>
+          <div class="mycard-who">
+            <p class="mycard-kicker">🧪 왓바랩 결과 카드</p>
+            <p class="mycard-name">${escapeHtml(name)}</p>
+            ${sub ? `<p class="mycard-sub">${escapeHtml(sub)}</p>` : ""}
+          </div>
+        </div>
+        <p class="mycard-count"><b>${entries.length}</b>${shared || !total ? "개 테스트 결과" : ` / ${total}개 테스트`}${endingSummary(entries)}</p>
+        <ul class="mycard-list">${rows}</ul>
+      </section>`;
+  }
+
+  function testCardsHtml(list) {
+    return list
+      .map(
+        (t) =>
+          `<a class="test-card live" href="${escapeHtml(t.path)}"><div class="test-card-emoji" style="background:${escapeHtml(t.color || "#f1e8dd")}">${escapeHtml(t.emoji)}</div><div class="test-card-body"><p class="test-card-title">${escapeHtml(t.title)}</p><p class="test-card-sub">${escapeHtml(t.subtitle || "")}</p></div></a>`
+      )
+      .join("");
+  }
+
+  function mountAvatar(look) {
+    const box = document.getElementById("mycard-avatar");
+    const c = bigAvatar(look, 96);
+    if (box && c) {
+      c.className = "mycard-avatar-img";
+      box.appendChild(c);
+    } else if (box) {
+      box.textContent = "🧪";
+    }
+  }
+
+  function renderMyCard(root) {
+    const info = myInfo();
+    const entries = completedEntries();
+    const done = {};
+    entries.forEach((e) => (done[e.testId] = 1));
+    const todo = liveTests().filter((t) => !done[t.id]).reverse(); // 최신 테스트 먼저
 
     if (!entries.length) {
-      renderEmpty(root);
+      root.innerHTML = `
+        <div class="mycard-empty">
+          <div class="mycard-avatar" id="mycard-avatar"></div>
+          <p class="mycard-empty-title">아직 카드에 담긴 결과가 없어요</p>
+          <p class="mycard-empty-desc">테스트를 하나 끝낼 때마다 결과가 여기에 한 줄씩 쌓여요.<br />다 모으면 이미지로 저장하거나 친구에게 링크로 보낼 수 있어요.</p>
+        </div>
+        <h2 class="mycard-h2">이것부터 해 보세요</h2>
+        <div class="archive-list">${testCardsHtml(todo.slice(0, 3))}</div>
+        <a class="btn btn-secondary mycard-all" href="tests/index.html">테스트 전체 보기 →</a>
+        ${roomButtonHtml()}`;
+      mountAvatar(info.look);
+      bindRoomButton();
       return;
     }
 
-    const insightHtml = buildInsight(entries);
-
-    const cardsHtml = entries
-      .map(
-        (e) =>
-          `<a class="test-card live" href="${escapeHtml(e.path)}"><div class="test-card-emoji" style="background:#f1e8dd">${escapeHtml(e.emoji)}</div><div class="test-card-body"><p class="test-card-title">${escapeHtml(e.testTitle)}</p><p class="test-card-sub">${escapeHtml(e.name)}</p></div><span class="archive-card-date">${escapeHtml(e.date)}</span></a>`
-      )
-      .join("");
-
     root.innerHTML = `
-      <div class="archive-insight" id="archive-insight">${insightHtml}</div>
-      <div class="archive-list">${cardsHtml}</div>
-      <div class="archive-actions">
-        <button type="button" class="btn btn-primary" id="save-archive-btn">요약 카드 저장 🖼️</button>
+      ${resultCardHtml(info, entries, false)}
+      ${info.name ? "" : '<form class="mycard-nick" id="mycard-nick" autocomplete="off"><label for="mycard-nick-input">이름을 정하면 카드에 나와요</label><span><input id="mycard-nick-input" type="text" placeholder="연구원 이름" /><button type="submit" class="me-name-btn">저장</button></span></form>'}
+      <div class="mycard-actions">
+        <button type="button" class="btn btn-primary" id="mycard-save">🖼️ 이미지 저장</button>
+        <button type="button" class="btn btn-secondary" id="mycard-share">🔗 링크 보내기</button>
       </div>
-    `;
+      ${roomButtonHtml()}
+      ${todo.length ? `<h2 class="mycard-h2">아직 안 해 본 테스트 ${todo.length}개</h2><div class="archive-list">${testCardsHtml(todo.slice(0, 3))}</div><a class="btn btn-secondary mycard-all" href="tests/index.html">테스트 전체 보기 →</a>` : '<p class="mycard-done">🎉 지금 있는 테스트를 전부 해 봤어요! 새 테스트가 나오면 여기에 알려 드릴게요.</p>'}`;
+    mountAvatar(info.look);
+    bindRoomButton();
 
-    const saveBtn = document.getElementById("save-archive-btn");
-    if (saveBtn) saveBtn.onclick = () => saveArchiveCard(entries, insightHtml);
+    const nickForm = document.getElementById("mycard-nick");
+    if (nickForm && window.Profile) {
+      const input = document.getElementById("mycard-nick-input");
+      input.maxLength = window.Profile.NICK_MAX || 12;
+      nickForm.onsubmit = (ev) => {
+        ev.preventDefault();
+        if (!input.value.trim()) return input.focus();
+        window.Profile.setNick(input.value);
+        renderMyCard(root);
+      };
+    }
+    document.getElementById("mycard-save").onclick = () => saveCardImage(info, entries);
+    document.getElementById("mycard-share").onclick = () => shareCard(info, entries);
   }
 
-  // ---------- 요약 카드 이미지 저장 (engine.js의 결과 카드 저장과 같은 방식) ----------
-  function buildSummaryCard(entries, insightHtml) {
+  function renderSharedCard(root, data) {
+    const who = data.info.name ? `${data.info.name}님의 결과 카드` : "친구의 결과 카드";
+    const h1 = document.querySelector("main.doc h1");
+    if (h1) h1.textContent = who;
+    const lead = document.querySelector("main.doc .lead");
+    if (lead) lead.innerHTML = "친구가 왓바랩에서 받은 결과를 모아 보냈어요. 결과를 누르면 그 테스트를 바로 해 볼 수 있어요.";
+    try {
+      document.title = `${who} | ${SITE_NAME}`;
+    } catch (e) {
+      /* 무시 */
+    }
+    const mine = completedEntries().length;
+    root.innerHTML = `
+      ${resultCardHtml(data.info, data.entries, true)}
+      <div class="mycard-cta">
+        <p><b>나는 뭐가 나올까?</b><br />같은 테스트를 해 보고 결과를 비교해 보세요.</p>
+        <div class="mycard-actions">
+          <a class="btn btn-primary" href="${escapeHtml(data.entries[0].path)}">${escapeHtml(data.entries[0].testEmoji)} ${escapeHtml(data.entries[0].testShort)} 해 보기</a>
+          <a class="btn btn-secondary" href="${mine ? "archive.html" : "tests/index.html"}">${mine ? "내 결과 카드 보기 →" : "테스트 전체 보기 →"}</a>
+        </div>
+      </div>`;
+    mountAvatar(data.info.look);
+    if (typeof window.track === "function") window.track("mycard_open_shared", { count: data.entries.length });
+  }
+
+  function roomButtonHtml() {
+    if (!window.Profile || !window.LabRoom) return "";
+    return `<button type="button" class="mycard-room" id="enter-room"><span class="mycard-room-ico" aria-hidden="true">🎮</span><span><b>연구실 꾸미러 가기</b><small>옷장·뽑기·가구로 캐릭터를 꾸미면 결과 카드에도 그대로 나와요</small></span><span aria-hidden="true">→</span></button>`;
+  }
+  function bindRoomButton() {
+    const b = document.getElementById("enter-room");
+    if (b)
+      b.onclick = () => {
+        try {
+          history.replaceState(null, "", "#room");
+        } catch (e) {
+          location.hash = "room";
+        }
+        renderLab();
+      };
+  }
+
+  function render() {
+    const root = document.getElementById("archive-app");
+    if (!root) return;
+    const shared = parseShared();
+    if (shared) {
+      renderSharedCard(root, shared);
+      return;
+    }
+    renderMyCard(root);
+    if (location.hash === "#room") renderLab();
+  }
+
+  // ---------- 결과 카드 이미지 (1080px 폭, html2canvas) ----------
+  function buildCardImage(info, entries) {
     const card = document.createElement("div");
+    const F = "'Pretendard Variable',Pretendard,'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Malgun Gothic',sans-serif";
     card.style.cssText = [
-      "position:fixed", "left:-9999px", "top:0",
-      "width:1080px", "min-height:1350px",
-      "display:flex", "flex-direction:column", "align-items:center",
-      "box-sizing:border-box", "padding:100px 90px",
-      "background:var(--bg)",
-      "font-family:'Pretendard Variable',Pretendard,'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Malgun Gothic',sans-serif",
-      "text-align:center",
+      "position:fixed", "left:-9999px", "top:0", "width:1080px", "min-height:1350px", "box-sizing:border-box",
+      "padding:80px 72px 70px", "background:linear-gradient(180deg,#e6f2ff 0%,#f6faff 60%,#ffffff 100%)",
+      "font-family:" + F, "color:#1c2a3a", "display:flex", "flex-direction:column",
     ].join(";");
-
-    const emojiRow = entries
-      .slice(0, 24)
-      .map((e) => `<span style="font-size:44px;line-height:1;margin:6px;">${e.emoji}</span>`)
+    const name = info.name || "이름 없는 연구원";
+    const sub = [info.title, info.level ? "Lv." + info.level : ""].filter(Boolean).join(" · ");
+    const av = bigAvatar(info.look, 176);
+    const avImg = av ? `<img src="${av.toDataURL("image/png")}" width="176" height="176" alt="" style="display:block;image-rendering:pixelated;" />` : '<div style="font-size:120px;line-height:176px;">🧪</div>';
+    const shown = entries.slice(0, CARD_IMG_MAX);
+    const more = entries.length - shown.length;
+    const pill = (e) =>
+      e.ending === "bad"
+        ? '<span style="flex-shrink:0;padding:8px 18px;border-radius:999px;background:#ffe3e3;color:#c62828;font-size:24px;font-weight:800;">💥 절망편</span>'
+        : e.ending === "good"
+        ? '<span style="flex-shrink:0;padding:8px 18px;border-radius:999px;background:#fff4c7;color:#9a6a00;font-size:24px;font-weight:800;">☀️ 희망편</span>'
+        : "";
+    const rows = shown
+      .map(
+        (e) => `
+        <div style="display:flex;align-items:center;gap:24px;padding:22px 26px;margin-top:16px;border-radius:28px;background:#fff;border:2px solid #dbe8f6;">
+          <div style="flex-shrink:0;width:76px;height:76px;border-radius:22px;background:${escapeHtml(e.color)};display:flex;align-items:center;justify-content:center;font-size:42px;">${escapeHtml(e.testEmoji)}</div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-size:23px;font-weight:700;color:#6b7c90;">${escapeHtml(e.testShort)}</div>
+            <div style="font-size:31px;font-weight:800;line-height:1.35;margin-top:4px;">${escapeHtml(e.emoji)} ${escapeHtml(e.name)}</div>
+          </div>
+          ${pill(e)}
+        </div>`
+      )
       .join("");
-
     card.innerHTML = `
-      <div style="display:flex;align-items:center;gap:14px;font-size:32px;font-weight:800;color:var(--accent-dark);letter-spacing:0.02em;"><img src="${SITE_LOGO_SRC}" width="52" height="52" alt="" style="display:block;" />${SITE_NAME}</div>
-      <div style="font-size:28px;font-weight:700;color:var(--text-sub);margin-top:16px;">내 연구실</div>
-      <div style="font-size:38px;font-weight:800;color:var(--text);line-height:1.6;margin-top:40px;max-width:840px;">${insightHtml.replace(/<\/?strong>/g, "")}</div>
-      <div style="display:flex;flex-wrap:wrap;justify-content:center;max-width:840px;margin-top:44px;">${emojiRow}</div>
-      <div style="font-size:26px;color:var(--text-sub);margin-top:60px;">${SITE_NAME}에서 나도 연구원 되기</div>
-    `;
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <div style="display:flex;align-items:center;gap:14px;font-size:34px;font-weight:800;color:#1d6fdc;"><img src="${SITE_LOGO_SRC}" width="54" height="54" alt="" style="display:block;" />${SITE_NAME}</div>
+        <div style="font-size:26px;font-weight:800;color:#1d6fdc;background:#fff;padding:10px 22px;border-radius:999px;">🧪 결과 카드</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:34px;margin-top:50px;">
+        <div style="flex-shrink:0;padding:14px;border-radius:36px;background:#fff;border:3px solid #cfe2f7;">${avImg}</div>
+        <div>
+          <div style="font-size:58px;font-weight:900;line-height:1.2;">${escapeHtml(name)}</div>
+          ${sub ? `<div style="font-size:30px;font-weight:700;color:#4d6480;margin-top:10px;">${escapeHtml(sub)}</div>` : ""}
+          <div style="font-size:28px;font-weight:700;color:#1d6fdc;margin-top:14px;">테스트 ${entries.length}개${endingSummary(entries)}</div>
+        </div>
+      </div>
+      <div style="margin-top:34px;">${rows}</div>
+      ${more > 0 ? `<div style="text-align:center;font-size:28px;font-weight:700;color:#6b7c90;margin-top:22px;">+ ${more}개 더</div>` : ""}
+      <div style="margin-top:auto;padding-top:44px;text-align:center;font-size:27px;font-weight:700;color:#4d6480;">whatvibelab.com · 나도 내 결과 카드 만들기</div>`;
     return card;
   }
 
-  function saveArchiveCard(entries, insightHtml) {
-    if (typeof window.track === "function") window.track("save_image", { test_id: "archive", result_name: "" });
+  function saveCardImage(info, entries) {
+    if (typeof window.track === "function") window.track("save_image", { test_id: "mycard", result_name: String(entries.length) });
     if (typeof html2canvas === "undefined") {
-      showToast("이미지 생성 기능을 불러오지 못했어요. 새로고침 후 다시 시도해주세요.");
+      showToast("이미지 만들기 기능을 불러오지 못했어요. 새로고침 후 다시 해 주세요.");
       return;
     }
-    const btn = document.getElementById("save-archive-btn");
+    const btn = document.getElementById("mycard-save");
     const original = btn ? btn.textContent : "";
     const reset = () => {
       if (btn) {
@@ -1007,32 +1283,64 @@
       btn.disabled = true;
       btn.textContent = "카드 만드는 중...";
     }
-
-    const card = buildSummaryCard(entries, insightHtml);
+    const card = buildCardImage(info, entries);
     document.body.appendChild(card);
-
     html2canvas(card, { scale: 1, backgroundColor: null })
       .then((canvas) => {
         if (card.parentNode) document.body.removeChild(card);
         canvas.toBlob((blob) => {
-          if (!blob) {
-            showToast("이미지 생성에 실패했어요. 다시 시도해주세요.");
-            reset();
-            return;
-          }
-          deliverCardImage(blob);
+          if (!blob) showToast("이미지를 만들지 못했어요. 다시 해 주세요.");
+          else deliverCardImage(blob);
           reset();
         }, "image/png");
       })
       .catch(() => {
         if (card.parentNode) document.body.removeChild(card);
-        showToast("이미지 생성에 실패했어요. 다시 시도해주세요.");
+        showToast("이미지를 만들지 못했어요. 다시 해 주세요.");
         reset();
       });
   }
 
+  function shareCard(info, entries) {
+    if (typeof window.track === "function") window.track("share_link", { test_id: "mycard", result_name: String(entries.length) });
+    const url = cardUrl(info, entries);
+    const who = info.name || "나";
+    const text = `${who}의 왓바랩 결과 카드 🧪 테스트 ${entries.length}개 결과를 모아 봤어. 너는 뭐가 나올까?`;
+    if (navigator.share) {
+      navigator.share({ title: `${who}의 결과 카드 | ${SITE_NAME}`, text: text, url: url }).catch(() => {
+        /* 취소 등은 무시 */
+      });
+      return;
+    }
+    copyText(text + "\n" + url);
+  }
+
+  function copyText(text) {
+    const done = () => showToast("카드 링크를 복사했어요! 친구에게 붙여 넣어 보내 보세요 🔗");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, () => fallbackCopy(text, done));
+    } else fallbackCopy(text, done);
+  }
+  function fallbackCopy(text, done) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;left:-9999px;top:0;";
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch (e) {
+      ok = false;
+    }
+    document.body.removeChild(ta);
+    if (ok) done();
+    else window.prompt("아래 링크를 복사해 보내 주세요", text);
+  }
+
   function deliverCardImage(blob) {
-    const fileName = `${SITE_NAME}_내연구실.png`;
+    const fileName = `${SITE_NAME}_결과카드.png`;
     let file = null;
     try {
       file = new File([blob], fileName, { type: "image/png" });
@@ -1042,7 +1350,7 @@
 
     if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
       navigator
-        .share({ files: [file], title: "내 연구실" })
+        .share({ files: [file], title: "내 결과 카드" })
         .catch(() => {
           /* 사용자가 공유를 취소한 경우 등은 무시 */
         });

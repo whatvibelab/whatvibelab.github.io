@@ -1186,7 +1186,7 @@
       <div class="reward-level"><span class="me-lv">Lv.${reward.level}</span><span class="xp-bar"><i style="width:${pct}%"></i></span></div>
       <p class="reward-next">${esc(reward.title)} · 다음 레벨까지 ${reward.toNext}</p>
       ${lines.join("")}
-      <a class="reward-link" href="${ROOT}archive.html">내 연구실 보기 →</a>
+      <a class="reward-link" href="${ROOT}archive.html">🧪 내 결과 카드에 담겼어요 →</a>
     `;
     el.querySelector(".reward-avatar").appendChild(avatarCanvas("reward-avatar-img"));
     el.hidden = false;
