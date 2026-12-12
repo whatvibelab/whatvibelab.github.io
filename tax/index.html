@@ -332,7 +332,17 @@
           <div><label>2006~2016년생</label><div class="stepper" data-step="kidsOld"><button type="button" data-d="-1" aria-label="빼기">−</button><output>0명</output><button type="button" data-d="1" aria-label="더하기">+</button></div></div>
           <div><label>2017년 이후 출생</label><div class="stepper" data-step="kidsYoung"><button type="button" data-d="-1" aria-label="빼기">−</button><output>0명</output><button type="button" data-d="1" aria-label="더하기">+</button></div></div>
         </div>
-        <div class="q-note">자녀세액공제는 2006~2016년생만, 기본공제(1명 150만 원)와 카드 한도 늘어나는 건 모든 자녀가 받아요.</div>
+        <div class="q-note">자녀세액공제는 2006~2016년생만(2026년분은 9세 이상, 2017년생 제외), 기본공제(1명 150만 원)와 카드 한도 늘어나는 건 모든 자녀가 받아요.</div>
+      </div>
+      <div class="q">
+        <div class="q-title">올해 출산·입양 <span class="q-opt">2026년에 태어났거나 입양 신고한 아이</span></div>
+        <div class="chips" data-pick="birth">
+          <button class="chip" type="button" data-v="0" aria-pressed="true">없어요</button>
+          <button class="chip" type="button" data-v="1">첫째</button>
+          <button class="chip" type="button" data-v="2">둘째</button>
+          <button class="chip" type="button" data-v="3">셋째 이상</button>
+        </div>
+        <div class="q-note">출산·입양 세액공제 첫째 30만·둘째 50만·셋째 이상 70만 원. 아이는 위 '2017년 이후 출생'에도 넣어 주세요.</div>
       </div>
       <div class="q">
         <div class="q-title">부모님 등 모시는 가족 <span class="q-opt">만 60세 이상 · 연 소득 100만 원 이하(근로소득만이면 연봉 500만 원 이하)</span></div>
@@ -524,7 +534,7 @@
 
     const credits = (special) => {
       const out = {};
-      out.child = childCredit(x.kidsOld);
+      out.child = childCredit(x.kidsOld) + [0, 300000, 500000, 700000][x.birth || 0];
       const pRate = g <= 55e6 ? 0.15 : 0.12;
       out.pension = (Math.min(Math.min(x.pension, 6e6) + x.irp, 9e6)) * pRate;
       const h = x.hometown;
@@ -566,7 +576,7 @@
   }
 
   // ================= 입력 =================
-  const st = { spouse: 0, kidsOld: 0, kidsYoung: 0, parents: 0, elders: 0, home: "none", married: 0 };
+  const st = { spouse: 0, kidsOld: 0, kidsYoung: 0, parents: 0, elders: 0, home: "none", married: 0, birth: 0 };
   const num = (s) => { const v = parseFloat(String(s || "").replace(/[^\d.]/g, "")); return isFinite(v) ? v : 0; };
   const fmtInput = (el) => {
     const raw = el.value.replace(/[^\d]/g, "");
@@ -859,7 +869,7 @@
       acts.push({
         score: x.home === "nohome" ? gs : 1, ic: "🏠", key: x.home === "nohome" ? "sub" : null,
         t: "주택청약 통장 채우기",
-        d: `무주택 세대주이고 연봉 7천만 원 이하면, 올해 넣은 돈 300만 원까지의 <b>40%</b>를 소득에서 빼 줘요. 은행에 '무주택 확인서'를 내야 해요.` + (x.home === "nohome" ? "" : " <b>(위에서 '무주택 세대주'를 고르면 금액을 계산해 드려요)</b>"),
+        d: `무주택 세대주(또는 그 배우자)이고 연봉 7천만 원 이하면, 올해 넣은 돈 300만 원까지의 <b>40%</b>를 소득에서 빼 줘요. 은행에 '무주택 확인서'를 내야 해요.` + (x.home === "nohome" ? "" : " <b>(위에서 '무주택 세대주'를 고르면 금액을 계산해 드려요)</b>"),
         gain: gs, gainLabel: x.home === "nohome" ? `${man(left)} 원 채우면` : "",
         body: x.home === "nohome" ? slider({ key: "sub", field: "sub", max: left, step: 1e5 }) : "",
       });
