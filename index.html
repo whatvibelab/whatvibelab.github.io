@@ -457,7 +457,7 @@
     <div class="hero-text">
       <span class="eyebrow"><span class="dot"></span>LAB OPEN · 실험실 가동 중</span>
       <h1>오늘은 어떤 <span class="hl">바이브</span>를<br class="m-only" /> 실험해 볼까?</h1>
-      <p class="lead">떠다니는 실험체를 눌러 보세요. 유형 테스트부터 “나는 상위 몇 %일까?”, 네컷 포즈 뽑기, 점심 룰렛까지 재미로 하는 작은 실험을 모아 둔 연구소예요.</p>
+      <p class="lead">떠다니는 실험체를 눌러 보세요. 유형 테스트부터 “나는 상위 몇 %일까?”, 연말정산 미리보기, 네컷 포즈 뽑기까지 재미있고 쓸모 있는 작은 실험을 모아 둔 연구소예요.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="tests/index.html">🧪 테스트 모음 보기</a>
         <button class="btn btn-ghost" type="button" id="random-btn">🎲 아무 실험이나 해 볼래요</button>
@@ -471,7 +471,7 @@
         <a class="tag" href="#c-pose" data-soon data-i="1" style="--c:#ec5f8f"><span class="code">EXP-02</span><span class="name">네컷 포즈 뽑기</span><span class="st">준비 중</span></a>
         <a class="tag" href="rarity/index.html" data-i="2" style="--c:#7563f0"><span class="code">EXP-03</span><span class="name">나는 상위 몇 %일까?</span><span class="st on">운영 중</span></a>
         <a class="tag" href="#c-games" data-soon data-i="3" style="--c:#1fa682"><span class="code">EXP-04</span><span class="name">게임 코너</span><span class="st">준비 중</span></a>
-        <a class="tag" href="#c-lunch" data-soon data-i="4" style="--c:#e08a00"><span class="code">EXP-05</span><span class="name">점심 룰렛</span><span class="st">준비 중</span></a>
+        <a class="tag" href="tax/index.html" data-i="4" style="--c:#e08a00"><span class="code">EXP-05</span><span class="name">연말정산 미리보기</span><span class="st on">운영 중</span></a>
         <a class="tag" href="archive.html" data-i="5" style="--c:#2b8ee0"><span class="code">EXP-06</span><span class="name">내 연구실</span><span class="st on">운영 중</span></a>
       </div>
       <div class="stage-toast" id="stage-toast" role="status" aria-live="polite"></div>
@@ -526,14 +526,14 @@
           </div>
           <span class="go">곧 열려요</span>
         </div>
-        <div class="corner soon" id="c-lunch" style="--c:#e08a00">
-          <div class="corner-top"><span class="code">EXP-05</span><span class="chip">준비 중</span></div>
+        <a class="corner" id="c-tax" href="tax/index.html" style="--c:#e08a00">
+          <div class="corner-top"><span class="code">EXP-05</span><span class="chip on">운영 중</span></div>
           <div class="corner-main">
-            <span class="corner-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><circle cx="16" cy="17" r="11" /><path d="M16 6v22M5 17h22M8.2 9.2l15.6 15.6M23.8 9.2L8.2 24.8" opacity=".55" /><path d="M13 2.5h6L16 7z" fill="currentColor" /><circle cx="16" cy="17" r="2.4" fill="currentColor" /></svg></span>
-            <div><h3>점심 룰렛 · 구내식당 지도</h3><p>메뉴가 안 정해질 땐 룰렛을 돌려 보세요. 구내식당이 어디 있는지 한눈에 보는 지도도 함께 있어요.</p></div>
+            <span class="corner-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><rect x="6" y="3" width="17" height="24" rx="3" /><rect x="9" y="6.5" width="11" height="5" rx="1" /><path d="M10 16h1M14.5 16h1M19 16h0M10 20h1M14.5 20h1M10 24h1M14.5 24h1" /><circle cx="24" cy="23" r="5.2" fill="var(--bg, #fff)" /><path d="M21.8 21.2l1.1 3.6 1.1-2.6 1.1 2.6 1.1-3.6M21.4 22.9h5.2" stroke-width="1.6" /></svg></span>
+            <div><h3>연말정산 미리보기</h3><p>연봉과 올해 쓴 돈을 대략 넣으면 예상 환급액과, 12월 31일 전에 하면 환급이 늘어나는 것을 알려 줘요. 입력한 내용은 저장되지 않아요.</p></div>
           </div>
-          <span class="go">곧 열려요</span>
-        </div>
+          <span class="go">내 환급 미리 보기 →</span>
+        </a>
         <a class="corner" id="c-lab" href="archive.html" style="--c:#2b8ee0">
           <div class="corner-top"><span class="code">EXP-06</span><span class="chip on">운영 중</span></div>
           <div class="corner-main">
@@ -606,7 +606,7 @@
               <span id="st-room">연구실 꾸미기</span>
               <span>네컷 포즈</span>
               <span>상위 몇 %</span>
-              <span>점심 룰렛</span>
+              <span>연말정산</span>
             </div>
           </div>
           <div class="id-cta"><a class="btn btn-primary" href="archive.html">🔬 내 연구실 들어가기</a></div>
@@ -622,7 +622,7 @@
         <span class="kicker">LAB NOTES · 연구소 소개</span>
         <h2>왓바랩은 이런 곳이에요</h2>
       </div>
-      <p class="about-lead">왓바랩(What Vibe Lab)은 “나는 어떤 바이브일까?”를 재미로 실험해 보는 놀이 연구소예요. 유형 테스트에서 시작해 상위 몇 % 측정, 포즈 뽑기, 미니 게임처럼 가볍게 즐길 수 있는 실험을 하나씩 늘려 가고 있어요.</p>
+      <p class="about-lead">왓바랩(What Vibe Lab)은 “나는 어떤 바이브일까?”를 재미로 실험해 보는 놀이 연구소예요. 유형 테스트에서 시작해 상위 몇 % 측정, 연말정산 미리보기, 포즈 뽑기, 미니 게임처럼 가볍게 즐길 수 있는 실험을 하나씩 늘려 가고 있어요.</p>
       <div class="notes">
         <div class="note"><span class="k">NOTE 01</span><h3>재미로 하는 실험</h3><p>심리 진단이 아니라 나를 닮은 것을 찾아보는 놀이예요. 친구와 결과를 비교하며 즐겨 주세요.</p></div>
         <div class="note"><span class="k">NOTE 02</span><h3>나쁜 결과는 없어요</h3><p>16가지 결과는 모두 저마다의 매력이 있어요. 어떤 결과도 정답이나 오답이 아니에요.</p></div>
@@ -1000,32 +1000,41 @@
       return { obj: g, update() {} };
     }
 
-    // EXP-05 점심 룰렛 (계속 빙글빙글)
-    function makeRoulette() {
+    // EXP-05 연말정산 미리보기 — 계산기 + 위로 톡톡 튀며 도는 금화 (dev.md #69)
+    function makeCalc() {
       const g = new THREE.Group();
-      const spin = new THREE.Group();
-      const cols = [0xffc93c, 0xfff6e0, 0xff8a6b, 0xfff6e0, 0x3cc8a0, 0xfff6e0, 0x4dabf7, 0xfff6e0];
-      cols.forEach((c, i) => {
-        const seg = mesh(new THREE.CylinderGeometry(0.85, 0.85, 0.16, 10, 1, false, (i * Math.PI) / 4, Math.PI / 4), toy(c, { roughness: 0.45 }));
-        seg.rotation.x = Math.PI / 2;
-        spin.add(seg);
-        const a = (i * Math.PI) / 4;
-        spin.add(mesh(new THREE.SphereGeometry(0.04, 10, 8), toy(0xffffff), Math.sin(a) * 0.78, Math.cos(a) * 0.78, 0.1));
-      });
-      spin.add(mesh(new THREE.TorusGeometry(0.86, 0.065, 14, 72), toy(0xffffff)));
-      spin.add(mesh(new THREE.SphereGeometry(0.15, 24, 16), toy(0xffc93c), 0, 0, 0.08));
-      g.add(spin);
-      const pointer = mesh(new THREE.ConeGeometry(0.14, 0.32, 24), toy(0xe8505b), 0, 0.98, 0.12);
-      pointer.rotation.z = Math.PI;
-      g.add(pointer);
-      g.add(mesh(new THREE.SphereGeometry(0.08, 16, 12), toy(0xe8505b), 0, 1.12, 0.12));
-      g.rotation.x = -0.12;
-      let ang = 0;
+      const amber = toy(0xffb000);
+      g.add(mesh(new RoundedBoxGeometry(1.08, 1.46, 0.34, 4, 0.14), amber));
+      // 화면 + 초록 숫자 막대
+      g.add(mesh(new RoundedBoxGeometry(0.84, 0.36, 0.06, 2, 0.04), DARK, 0, 0.4, 0.17));
+      const glow = new THREE.MeshBasicMaterial({ color: 0x7dffb6 });
+      [[-0.22, 0.12], [-0.02, 0.12], [0.18, 0.12], [0.3, 0.06]].forEach(([x, w]) => g.add(mesh(new THREE.BoxGeometry(w, 0.13, 0.02), glow, x, 0.4, 0.205)));
+      // 버튼 4줄 × 3칸 (맨 아래 오른쪽은 빨간 = 버튼)
+      for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
+        const last = r === 2 && c === 2;
+        g.add(mesh(new RoundedBoxGeometry(0.2, 0.15, 0.07, 2, 0.03), last ? toy(0xe8505b) : WHITE, -0.28 + c * 0.28, 0.0 - r * 0.24, 0.18));
+      }
+      // 금화
+      const coin = new THREE.Group();
+      const gold = toy(0xffd23c, { roughness: 0.25, metalness: 0.35 });
+      const face = mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.08, 40), gold);
+      face.rotation.x = Math.PI / 2;
+      coin.add(face);
+      const rim = mesh(new THREE.TorusGeometry(0.3, 0.035, 12, 48), toy(0xf0a800, { roughness: 0.3, metalness: 0.35 }));
+      coin.add(rim);
+      // 동전 가운데 ₩ 느낌의 막대 두 개
+      [0.05, -0.05].forEach((y) => coin.add(mesh(new THREE.BoxGeometry(0.26, 0.035, 0.1), toy(0xf0a800), 0, y, 0)));
+      coin.position.set(0.66, 0.92, 0.3);
+      g.add(coin);
+      g.rotation.z = -0.08;
+      let ang = 0, hop = 0;
       return {
         obj: g,
         update(t, dt, hot) {
-          ang += dt * (hot ? 5.5 : 0.9);
-          spin.rotation.z = -ang;
+          ang += dt * (hot ? 7 : 1.6);
+          coin.rotation.y = ang;
+          hop = hot ? Math.abs(Math.sin(t * 6)) * 0.22 : Math.abs(Math.sin(t * 1.8)) * 0.08;
+          coin.position.y = 0.92 + hop;
         },
       };
     }
@@ -1070,7 +1079,7 @@
       { make: makeCamera, color: 0xff8fb1, s: 0.95, yaw: -0.25 },
       { make: makeGem, color: 0x8c7bff, s: 1.0, yaw: 0 },
       { make: makeController, color: 0x3cc8a0, s: 1.0, yaw: 0.2 },
-      { make: makeRoulette, color: 0xffb000, s: 0.95, yaw: 0 },
+      { make: makeCalc, color: 0xffb000, s: 0.95, yaw: 0.15 },
       { make: makeMicroscope, color: 0x4dabf7, s: 1.08, yaw: -0.5 },
     ];
 
