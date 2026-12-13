@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://whatvibelab.com/sitemap.xml
+
+#DaumWebMasterTool:1e5be047800a10965d296132fc68675a2d010489c755f6a0d4a97e11c5bfd77c:h+rRsvmyQ8w7MS4gL3m1Cw==
