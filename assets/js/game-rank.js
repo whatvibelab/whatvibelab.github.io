@@ -149,8 +149,122 @@
     return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
   };
 
+  const available = () => !!(window.WVL_FIREBASE_CONFIG && window.WVL_FIREBASE_CONFIG.apiKey);
+
+  /* ---------- 게임 페이지 공용 화면: 닉네임 위젯 · 랭킹 판 · 결과 창 한 줄 ----------
+   * 필요한 마크업: .nick-widget(여러 개 가능), #rank > #rank-kind/#rank-level 칩, #rank-desc, #rank-list, 판 #board
+   * opts: { game, levelName: {1:"입문",...}, timeDesc, toast(msg) }
+   * 반환: { load(), submit(g, { ms, moves, timed }, after), line(g) → { text, ok } | null }
+   *   g 는 게임 상태 객체(g.level, g.undos, g.endMs 를 읽고 g.rank 에 결과를 적는다)
+   */
+  function mountUI(opts) {
+    const $ = (s) => document.querySelector(s);
+    const $$ = (s) => [...document.querySelectorAll(s)];
+    const toast = opts.toast || (() => {});
+    const LV = opts.levelName;
+    function syncNick() {
+      const auto = isAutoNick();
+      $$(".nick-show").forEach((e) => (e.textContent = getNick()));
+      $$(".nick-msg").forEach((e) => {
+        e.classList.remove("err");
+        e.textContent = auto ? "랜덤으로 지어 둔 이름이에요. 내 이름으로 바꾸면 랭킹에서 찾기 쉬워요! 바꿔도 기록은 그대로예요." : "바꿔도 지금까지의 기록은 그대로 이어져요.";
+      });
+    }
+    $$(".nick-widget").forEach((w) => {
+      const form = w.querySelector(".nick-form"), input = w.querySelector(".nick-input"), msg = w.querySelector(".nick-msg");
+      w.querySelector(".nick-edit").addEventListener("click", () => { form.hidden = false; input.value = getNick(); input.focus(); input.select(); });
+      w.querySelector(".nick-cancel").addEventListener("click", () => { form.hidden = true; syncNick(); });
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const res = await setNick(input.value);
+        if (res.error) { msg.textContent = res.error; msg.classList.add("err"); return; }
+        form.hidden = true;
+        syncNick();
+        toast("이름을 바꿨어요");
+        load();
+      });
+    });
+    syncNick();
+
+    const rk = { kind: "time", level: 2 };
+    const DESC = { time: opts.timeDesc || "가장 빨리 이긴 기록이에요 (대국 시작부터, 무르기 없이). 사람마다 최고 기록 하나.", wins: "이긴 판이 많은 순서예요 (무르기 없이 이긴 판만)." };
+    function chips(id, key, parse) {
+      const box = $(id);
+      if (!box) return;
+      const sync = () => box.querySelectorAll(".chip").forEach((b) => b.setAttribute("aria-pressed", String(parse(b.dataset.v) === rk[key])));
+      box.addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (!b) return; rk[key] = parse(b.dataset.v); sync(); load(); });
+      sync();
+    }
+    chips("#rank-kind", "kind", String);
+    chips("#rank-level", "level", Number);
+    let loaded = false;
+    const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    function load() {
+      const list = $("#rank-list");
+      if (!list) return;
+      $("#rank-desc").textContent = DESC[rk.kind];
+      if (!available()) { list.innerHTML = '<li class="rank-empty">랭킹은 곧 열려요 🏗️</li>'; return; }
+      loaded = true;
+      list.innerHTML = '<li class="rank-empty">랭킹을 불러오는 중…</li>';
+      const want = rk.kind + rk.level;
+      top(opts.game, rk.level, rk.kind, 20).then(({ rows, me }) => {
+        if (rk.kind + rk.level !== want) return;
+        if (!rows.length) { list.innerHTML = '<li class="rank-empty">아직 기록이 없어요. 첫 번째 주인공이 되어 보세요!</li>'; return; }
+        const medal = ["🥇", "🥈", "🥉"];
+        list.innerHTML = rows.map((r, i) => {
+          const val = rk.kind === "time" ? `${fmtTime(r.ms)}<small>${r.moves}수</small>` : `${r.wins}승`;
+          return `<li class="${r.uid === me ? "me" : ""}"><span class="no">${medal[i] || i + 1}</span><span class="nm">${esc(r.nick)}${r.uid === me ? "<small>나</small>" : ""}</span><span class="val">${val}</span></li>`;
+        }).join("");
+      }).catch(() => { list.innerHTML = '<li class="rank-empty">랭킹을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</li>'; });
+    }
+    // 랭킹 판이 화면에 보일 때 처음 불러옴 (Firebase 는 그때 내려받음)
+    const panel = $("#rank");
+    if (panel && "IntersectionObserver" in window) {
+      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting) && !loaded) { io.disconnect(); load(); } }, { rootMargin: "200px" });
+      io.observe(panel);
+    } else load();
+    // 넓은 화면: 랭킹 판 윗변을 판 윗변과 같은 높이에 맞추고, 스크롤하면 화면 위(24px)까지 같이 올라갔다가 거기서 따라다님 (woody)
+    const wide = window.matchMedia("(min-width: 1300px)");
+    let queued = false;
+    function place() {
+      queued = false;
+      if (!panel) return;
+      if (!wide.matches) { panel.style.top = ""; return; }
+      const b = $("#board");
+      if (b) panel.style.top = Math.max(24, Math.round(b.getBoundingClientRect().top)) + "px";
+    }
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(place); } };
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    if ("ResizeObserver" in window) new ResizeObserver(queue).observe(document.body);
+    place();
+
+    function submit(g, rec, after) {
+      if (g.undos) { g.rank = { state: "undo" }; return; }
+      if (!available()) { g.rank = { state: "off" }; return; }
+      g.rank = { state: "sending" };
+      submitWin(opts.game, g.level, rec)
+        .then((res) => { g.rank = Object.assign({ state: "ok", timed: !!rec.timed }, res); })
+        .catch(() => { g.rank = { state: "fail" }; })
+        .then(() => { if (after) after(); load(); });
+    }
+    function line(g) {
+      const r = g.rank;
+      if (!r) return null;
+      const t = g.endMs ? `⏱️ ${fmtTime(g.endMs)} · ` : "";
+      const text =
+        r.state === "undo" ? (opts.undoText || "무르기를 써서 이번 판은 랭킹에 안 올라가요")
+        : r.state === "off" ? "랭킹은 곧 열려요"
+        : r.state === "sending" ? `${t}랭킹에 올리는 중…`
+        : r.state === "fail" ? "랭킹에 올리지 못했어요 (인터넷 연결을 확인해 주세요)"
+        : `${t}🏆 ${getNick()} · ${LV[g.level]} ${r.wins}승` + (r.timed ? (r.best ? " · 내 최고 기록!" : ` · 최고 기록 ${fmtTime(r.bestMs)}`) : "");
+      return { text, ok: r.state === "ok" };
+    }
+    return { load, submit, line, place };
+  }
+
   window.WVLRank = {
-    get available() { return !!(window.WVL_FIREBASE_CONFIG && window.WVL_FIREBASE_CONFIG.apiKey); },
-    getNick, setNick, isAutoNick, cleanNick, randomNick, submitWin, top, fmtTime,
+    get available() { return available(); },
+    getNick, setNick, isAutoNick, cleanNick, randomNick, submitWin, top, fmtTime, mountUI,
   };
 })();

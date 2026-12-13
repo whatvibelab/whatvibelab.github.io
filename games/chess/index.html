@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>무료 체스 게임 — 인터넷 체스, 다운로드 없이 바로 두기 | 왓바랩</title>
+<meta name="description" content="다운로드·회원가입 없이 바로 하는 무료 체스 게임. 인터넷 체스를 컴퓨터와 1:1로 두고, 초보부터 고수까지 실력에 맞게 골라 보세요." />
+<!-- 체스 (planning/dev.md #93). 규칙·컴퓨터 = chess-engine.js(Web Worker), 화면 = chess.js, 공용 = assets/css/game.css·assets/js/game-common.js·game-rank.js -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jua@5/index.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<script>
+  (function () {
+    let t = null;
+    try { t = localStorage.getItem("wvl-theme"); } catch (e) {}
+    if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<link rel="stylesheet" href="../../assets/css/game.css" />
+<style>
+  /* 체스만 쓰는 것: 파란 체스판·기물 (공용 화면은 assets/css/game.css) */
+  :root { --lt: #eaf2fd; --dk: #7ea6db; --frame: #2f5fa8; --coord: #dfeaff; --wp: #ffffff; --wp-edge: #1b2a45; --bp: #1b2440; --bp-edge: #e9f1ff; }
+  :root[data-theme="dark"] { --lt: #b9cbe6; --dk: #50729f; --frame: #1a3566; --coord: #b9cdf0; --wp: #ffffff; --wp-edge: #0d1628; --bp: #141a2e; --bp-edge: #c9d8f2; }
+  #board .frame { fill: var(--frame); }
+  #board .sq.lt { fill: var(--lt); }
+  #board .sq.dk { fill: var(--dk); }
+  #board .coord { fill: var(--coord); font: 700 13px "Pretendard Variable", Pretendard, sans-serif; pointer-events: none; }
+  #board .pc text { font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "Apple Symbols", "DejaVu Sans", "Arial Unicode MS", serif; font-size: 50px; pointer-events: none; paint-order: stroke; stroke-linejoin: round; }
+  #board .pc.w text { fill: var(--wp); stroke: var(--wp-edge); stroke-width: 2.6px; filter: drop-shadow(0 2px 1.5px rgba(10, 25, 60, 0.4)); }
+  #board .pc.b text { fill: var(--bp); stroke: var(--bp-edge); stroke-width: 1.6px; filter: drop-shadow(0 2px 1.5px rgba(10, 25, 60, 0.45)); }
+  #board .pc.k text { font-size: 56px; }
+  #board .kring { fill: rgba(255, 196, 40, 0.18); stroke: #f2b01e; stroke-width: 3; }
+  #board .last { fill: rgba(255, 214, 79, 0.45); }
+  #board .selsq { fill: rgba(31, 166, 130, 0.45); }
+  #board .hintsq { fill: rgba(31, 166, 130, 0.55); stroke: #1fa682; stroke-width: 3; animation: blink 0.9s 3; }
+  #board .hit { stroke-dasharray: none; stroke-width: 5; opacity: 0.85; }
+  .cp { display: inline-grid; place-items: center; width: 26px; height: 26px; margin: 1px; border-radius: 6px; background: var(--lt); font: 20px/1 "Segoe UI Symbol", "Noto Sans Symbols 2", "Apple Symbols", "DejaVu Sans", serif; }
+  .cp.w { color: #fff; -webkit-text-stroke: 1px #1b2a45; }
+  .cp.b { color: #1b2440; }
+  .promo { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(10, 20, 40, 0.45); border-radius: 18px; z-index: 6; animation: fade 0.2s; }
+  .promo-card { background: var(--surface); border-radius: 20px; padding: 16px 16px 10px; text-align: center; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3); }
+  .promo-card h3 { font-family: var(--display); font-weight: 400; font-size: 21px; margin: 0 0 10px; }
+  .promo-row { display: flex; gap: 8px; }
+  .promo-row button { width: 70px; border: 1.5px solid var(--line); background: var(--lt); border-radius: 14px; padding: 8px 4px 6px; cursor: pointer; color: var(--ink); font: inherit; }
+  .promo-row button span { display: block; font: 40px/1.1 "Segoe UI Symbol", "Noto Sans Symbols 2", "Apple Symbols", "DejaVu Sans", serif; }
+  .promo-row button.w span { color: #fff; -webkit-text-stroke: 1.4px #1b2a45; }
+  .promo-row button.b span { color: #1b2440; }
+  .promo-row small { font-weight: 800; font-size: 12px; }
+  #promo-cancel { margin-top: 8px; border: 0; background: none; color: var(--ink-sub); font: inherit; font-size: 13px; cursor: pointer; }
+</style>
+<!-- SEO:START (tools/build-static.js가 생성 — 직접 수정 금지) -->
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg?v=20260921" />
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png" />
+<link rel="manifest" href="../../manifest.webmanifest" />
+<meta name="theme-color" content="#f1f8ff" />
+<meta name="apple-mobile-web-app-title" content="왓바랩" />
+<meta property="og:site_name" content="왓바랩" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:title" content="무료 체스 게임 — 인터넷 체스, 다운로드 없이 바로 두기 | 왓바랩" />
+<meta property="og:description" content="다운로드·회원가입 없이 바로 하는 무료 체스 게임. 인터넷 체스를 컴퓨터와 1:1로 두고, 초보부터 고수까지 실력에 맞게 골라 보세요." />
+<meta property="og:image" content="https://whatvibelab.com/assets/img/og-default.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="canonical" href="https://whatvibelab.com/games/chess/" />
+<meta property="og:url" content="https://whatvibelab.com/games/chess/" />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"무료 체스 게임 — 인터넷 체스, 다운로드 없이 바로 두기 | 왓바랩","description":"다운로드·회원가입 없이 바로 하는 무료 체스 게임. 인터넷 체스를 컴퓨터와 1:1로 두고, 초보부터 고수까지 실력에 맞게 골라 보세요.","inLanguage":"ko-KR","isPartOf":{"@type":"WebSite","name":"왓바랩","alternateName":["What Vibe Lab","왓 바이브 랩"],"url":"https://whatvibelab.com/"},"url":"https://whatvibelab.com/games/chess/"}]}</script>
+<script defer src="../../assets/js/bg-fx.js"></script>
+<script src="../../assets/js/analytics-config.js"></script>
+<script src="../../assets/js/analytics.js"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1429945929826005" crossorigin="anonymous"></script>
+<!-- SEO:END -->
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a href="../../index.html" aria-label="왓바랩 홈"><img class="mark" src="../../assets/img/logo.svg" alt="" /><img class="word" src="../../assets/img/wordmark.svg" alt="왓바랩" /></a>
+    <button class="theme-btn" id="theme-btn" type="button" aria-label="화면 밝기 바꾸기">🌙</button>
+  </header>
+  <p class="crumb"><a href="../index.html">← 게임 코너</a></p>
+
+  <section class="hero">
+    <span class="eyebrow">인터넷 체스 · 컴퓨터 체스 · 다운로드 없이</span>
+    <h1>무료 <span class="hl">체스 게임</span></h1>
+    <p class="lead">다운로드도 회원가입도 없이 인터넷에서 바로 두는 체스예요. 초보부터 고수까지 컴퓨터 실력을 고르고, 백이나 흑으로 대국을 시작해 보세요.</p>
+  </section>
+
+  <div class="card setup" id="setup">
+    <h2 class="setup-h">대국 설정</h2>
+    <div class="opts">
+      <div>
+        <div class="q-title">내 편</div>
+        <div class="chips" id="side-chips">
+          <button class="chip" type="button" data-v="1" aria-pressed="true">⚪ 백 (먼저 둠)</button>
+          <button class="chip" type="button" data-v="-1" aria-pressed="false">⚫ 흑</button>
+        </div>
+      </div>
+      <div>
+        <div class="q-title">컴퓨터 실력</div>
+        <div class="chips" id="level-chips">
+          <button class="chip" type="button" data-v="1" aria-pressed="false">🐣 입문</button>
+          <button class="chip" type="button" data-v="2" aria-pressed="true">🙂 보통</button>
+          <button class="chip" type="button" data-v="3" aria-pressed="false">🧠 고수</button>
+        </div>
+      </div>
+      <div class="full">
+        <div class="nick-widget">
+          <span class="nick-label">랭킹 이름</span><b class="nick-show"></b><button class="nick-edit" type="button">✏️ 바꾸기</button>
+          <form class="nick-form" hidden><input class="nick-input" type="text" maxlength="12" placeholder="2~12글자" autocomplete="off" /><button type="submit">저장</button><button class="nick-cancel" type="button">취소</button></form>
+          <p class="nick-msg"></p>
+        </div>
+      </div>
+    </div>
+    <button class="start-btn" id="btn-start" type="button">▶ 대국 시작</button>
+    <p class="opt-note">편과 실력은 대국이 끝날 때까지 바뀌지 않아요. 소리는 판 위 버튼으로 언제든 끄고 켤 수 있어요.</p>
+  </div>
+
+  <section id="game">
+    <div class="newbar"><button id="btn-new" class="btn-new" type="button">🔄 새 대국</button></div>
+    <div class="status">
+      <div>
+        <div id="st-turn">내 차례예요</div>
+        <div id="st-info"></div>
+      </div>
+      <div class="st-side"><button class="snd" id="btn-sound" type="button" aria-label="소리 끄기">🔊</button><span id="st-time">⏱️ 0:00</span><span id="st-moves">0수</span><span id="st-score">백 39 : 39 흑</span></div>
+    </div>
+    <div class="board-box">
+      <svg id="board" role="img" aria-label="체스판. 내 기물을 누르고 갈 칸을 누르면 움직여요."></svg>
+      <div class="promo" id="promo" hidden>
+        <div class="promo-card">
+          <h3>폰을 무엇으로 바꿀까요?</h3>
+          <div class="promo-row"></div>
+          <button id="promo-cancel" type="button">취소</button>
+        </div>
+      </div>
+      <div class="result" id="result" hidden>
+        <div class="res-card">
+          <div id="res-emoji">🎉</div>
+          <h2 id="res-title">이겼어요!</h2>
+          <p id="res-sub"></p>
+          <p id="res-rank" class="res-rank" hidden></p>
+          <div class="res-btns">
+            <button class="main" id="res-again" type="button">다시 한 판</button>
+            <button id="res-up" type="button">🧠 더 센 컴퓨터와 하기</button>
+            <button id="res-down" type="button">🐣 한 단계 쉬운 컴퓨터와 하기</button>
+            <button id="res-share" type="button">📤 친구에게 자랑하기</button>
+            <button id="res-setup" type="button">⚙️ 설정 바꿔서 새 대국</button>
+            <button id="res-close" type="button">판 다시 보기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="caps">
+      <div><b>내가 잡은 기물</b><span id="cap-me"></span></div>
+      <div><b>컴퓨터가 잡은 기물</b><span id="cap-ai"></span></div>
+    </div>
+    <div class="ctrl">
+      <button id="btn-undo" type="button">↩️ 무르기</button>
+      <button id="btn-hint" type="button">💡 힌트</button>
+      <button id="btn-resign" type="button">🏳️ 기권</button>
+    </div>
+    <div class="stats" id="stats" aria-label="내 전적"></div>
+  </section>
+
+  <section class="rank" id="rank">
+    <div class="rank-h">
+      <h2>🏆 체스 랭킹</h2>
+      <div class="nick-widget">
+        <span class="nick-label">랭킹 이름</span><b class="nick-show"></b><button class="nick-edit" type="button">✏️ 바꾸기</button>
+        <form class="nick-form" hidden><input class="nick-input" type="text" maxlength="12" placeholder="2~12글자" autocomplete="off" /><button type="submit">저장</button><button class="nick-cancel" type="button">취소</button></form>
+        <p class="nick-msg"></p>
+      </div>
+    </div>
+    <div class="rank-tabs">
+      <div class="chips" id="rank-kind">
+        <button class="chip" type="button" data-v="time" aria-pressed="true">⏱️ 타임어택</button>
+        <button class="chip" type="button" data-v="wins" aria-pressed="false">🏆 승리 수</button>
+      </div>
+      <div class="chips" id="rank-level">
+        <button class="chip" type="button" data-v="1" aria-pressed="false">🐣 입문</button>
+        <button class="chip" type="button" data-v="2" aria-pressed="true">🙂 보통</button>
+        <button class="chip" type="button" data-v="3" aria-pressed="false">🧠 고수</button>
+      </div>
+    </div>
+    <p class="rank-desc" id="rank-desc"></p>
+    <ol class="rank-list" id="rank-list"><li class="rank-empty">랭킹을 불러오는 중…</li></ol>
+  </section>
+
+  <div class="ad-slot" data-ad-slot="chess-bottom" hidden></div>
+
+  <section class="guide">
+    <h2>체스 규칙 한눈에 보기</h2>
+    <p>체스는 가로세로 8칸, 모두 64칸 판에서 백과 흑이 16개씩 기물을 갖고 두는 게임이에요. 백이 먼저 두고 번갈아 한 수씩 움직이며, 상대 킹이 공격받는데(체크) 피할 방법이 하나도 없게 만들면(체크메이트) 이겨요.</p>
+    <ul class="pieces">
+      <li><b>♚ 킹</b>모든 방향으로 한 칸씩 움직여요. 잡히면 끝나는 가장 중요한 기물이라, 공격받는 칸으로는 갈 수 없어요. 판에서는 금색 고리로 표시돼서 퀸(♛)과 바로 구분돼요.</li>
+      <li><b>♛ 퀸</b>가로·세로·대각선으로 막히지 않은 만큼 쭉 가요. 가장 센 기물(9점)이에요.</li>
+      <li><b>♜ 룩</b>가로·세로로 막히지 않은 만큼 쭉 가요(5점).</li>
+      <li><b>♝ 비숍</b>대각선으로 막히지 않은 만큼 쭉 가요. 처음 놓인 칸 색깔에서 벗어나지 못해요(3점).</li>
+      <li><b>♞ 나이트</b>L자(두 칸 곧게 + 옆으로 한 칸)로 움직이고, 체스에서 유일하게 다른 기물을 뛰어넘어요(3점).</li>
+      <li><b>♟ 폰</b>앞으로 한 칸(처음엔 두 칸까지) 가고, 잡을 때만 대각선 앞으로 가요. 끝 줄에 닿으면 퀸·룩·비숍·나이트 중 하나로 바뀌어요(승진).</li>
+      <li><b>캐슬링</b>킹과 룩이 한 번도 안 움직였고 사이가 비어 있으면, 킹이 룩 쪽으로 두 칸 가고 룩이 킹을 넘어 옆에 붙어요. 킹을 두 칸 옮기면 돼요.</li>
+      <li><b>앙파상</b>상대 폰이 처음에 두 칸 뛰어 내 폰 바로 옆에 오면, 바로 다음 수에 한 칸만 온 것처럼 대각선으로 잡을 수 있어요.</li>
+    </ul>
+    <h2 style="margin-top:26px">처음 두는 분을 위한 팁</h2>
+    <ol class="tips">
+      <li>초반에는 가운데 폰(e·d 줄)을 먼저 움직이고, 나이트와 비숍을 빨리 꺼내세요.</li>
+      <li>킹은 일찍 캐슬링해서 구석으로 숨겨 두면 안전해요.</li>
+      <li>기물을 옮기기 전에 '이 칸을 상대가 공격하고 있나?'를 꼭 확인하세요. 공짜로 기물을 내주는 실수가 가장 흔해요.</li>
+      <li>막힐 때는 💡 힌트로 컴퓨터가 추천하는 수를 볼 수 있어요(힌트나 무르기를 쓴 판은 랭킹에 안 올라가요).</li>
+      <li>입문 컴퓨터부터 이겨 보고 단계를 올려 보세요.</li>
+    </ol>
+  </section>
+
+  <section class="faq">
+    <h2>자주 묻는 질문</h2>
+    <details><summary>컴퓨터는 얼마나 잘 두나요?</summary><p>입문은 바로 앞 한 수만 보고 자주 엉뚱한 수를 두는, 체스를 처음 배우는 사람도 이길 수 있는 수준이에요. 보통은 기물을 잘 지키고 잡는 수준, 고수는 몇 수 앞까지 읽어서 체크메이트를 노리는 수준이에요. 모든 계산은 내 휴대폰·컴퓨터 브라우저 안에서 하고, 고수는 한 수에 최대 2초 정도 생각해요.</p></details>
+    <details><summary>비기는 경우는 언제인가요?</summary><p>둘 차례인데 체크도 아니면서 둘 수 있는 수가 없을 때(스테일메이트), 같은 국면이 세 번 나왔을 때, 50수 동안 아무것도 잡지 않고 폰도 움직이지 않았을 때, 남은 기물로는 체크메이트가 불가능할 때(킹끼리만 남은 경우 등) 비겨요.</p></details>
+    <details><summary>폰이 끝 줄에 닿으면 어떻게 하나요?</summary><p>판 위에 퀸·룩·비숍·나이트를 고르는 창이 떠요. 대부분은 가장 센 퀸을 고르면 돼요.</p></details>
+    <details><summary>랭킹은 어떻게 올라가나요?</summary><p>컴퓨터를 이기면 자동으로 랭킹에 올라가요. 타임어택은 난이도별로 대국을 시작해서 체크메이트로 이길 때까지 걸린 시간이 짧은 순서, 승리 수는 난이도별로 이긴 판이 많은 순서예요. 무르기나 힌트를 한 번이라도 쓴 판은 랭킹에 올라가지 않아요.</p></details>
+    <details><summary>닉네임은 꼭 정해야 하나요?</summary><p>아니요. 처음 오면 '느긋한 수달 27'처럼 랜덤 이름을 붙여 드려서, 그대로 두어도 랭킹에 올라가요. 원하면 언제든 바꿀 수 있고, 바꿔도 지금까지의 기록은 그대로 이어져요. 장기·체스·바둑 모두 같은 이름을 써요.</p></details>
+    <details><summary>두던 판과 전적은 어디에 저장되나요?</summary><p>두던 판과 난이도별 승·무·패 기록은 지금 쓰는 기기의 브라우저에 저장돼요. 이긴 판의 랭킹 기록(닉네임, 걸린 시간, 수, 승리 수)만 랭킹 서버(Google Firebase)에 올라가요. 이름·연락처 같은 개인정보는 받지 않아요.</p></details>
+  </section>
+
+  <div class="foot"><a href="../index.html">게임 코너</a>·<a href="../../index.html">왓바랩 메인</a>·<a href="../../tests/index.html">유형 테스트 모음</a>·<a href="../../privacy.html">개인정보처리방침</a></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../assets/js/firebase-config.js"></script>
+<script src="../../assets/js/game-rank.js"></script>
+<script src="../../assets/js/game-common.js"></script>
+<script src="chess-engine.js"></script>
+<script src="chess.js"></script>
+<script src="../../assets/js/ad-config.js"></script>
+<script src="../../assets/js/ads.js"></script>
+</body>
+</html>

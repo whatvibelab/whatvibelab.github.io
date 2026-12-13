@@ -605,107 +605,20 @@
   }
   function hideResult() { $("#result").hidden = true; }
 
-  // ---------- 랭킹 (dev.md #92) ----------
+  // ---------- 랭킹 (dev.md #92 — 닉네임·랭킹 판·위치 맞추기는 game-rank.js mountUI 공용) ----------
   const R = window.WVLRank;
+  const rankUI = R ? R.mountUI({ game: "janggi", levelName: LEVEL_NAME, timeDesc: "외통으로 가장 빨리 이긴 기록이에요 (대국 시작부터, 무르기 없이). 사람마다 최고 기록 하나.", toast }) : null;
+  window.WVL_PLACE_RANK = rankUI ? rankUI.place : null;
   function submitRank() {
-    if (!R || g.over.result !== "win") return;
-    if (g.undos) { g.rank = { state: "undo" }; return; }
-    if (!R.available) { g.rank = { state: "off" }; return; }
-    g.rank = { state: "sending" };
-    const timed = g.over.reason === "mate" && !!g.endMs;
-    R.submitWin("janggi", g.level, { ms: g.endMs, moves: Math.ceil(g.moves.length / 2), timed })
-      .then((res) => { g.rank = Object.assign({ state: "ok", timed }, res); })
-      .catch(() => { g.rank = { state: "fail" }; })
-      .then(() => { save(); renderResRank(); loadRank(); });
+    if (!rankUI || g.over.result !== "win") return;
+    rankUI.submit(g, { ms: g.endMs, moves: Math.ceil(g.moves.length / 2), timed: g.over.reason === "mate" && !!g.endMs }, () => { save(); renderResRank(); });
   }
   function renderResRank() {
-    const el = $("#res-rank"), rk = g.rank;
-    if (!rk || !g.over || g.over.result !== "win") { el.hidden = true; return; }
-    el.hidden = false;
-    el.classList.toggle("ok", rk.state === "ok");
-    const t = g.endMs && R ? `⏱️ ${R.fmtTime(g.endMs)} · ` : "";
-    el.textContent =
-      rk.state === "undo" ? "무르기를 써서 이번 판은 랭킹에 안 올라가요"
-      : rk.state === "off" ? "랭킹은 곧 열려요"
-      : rk.state === "sending" ? `${t}랭킹에 올리는 중…`
-      : rk.state === "fail" ? "랭킹에 올리지 못했어요 (인터넷 연결을 확인해 주세요)"
-      : `${t}🏆 ${R.getNick()} · ${LEVEL_NAME[g.level]} ${rk.wins}승` + (rk.timed ? (rk.best ? " · 내 최고 기록!" : ` · 최고 기록 ${R.fmtTime(rk.bestMs)}`) : "");
+    const el = $("#res-rank");
+    const ln = rankUI && g.over && g.over.result === "win" ? rankUI.line(g) : null;
+    el.hidden = !ln;
+    if (ln) { el.textContent = ln.text; el.classList.toggle("ok", ln.ok); }
   }
-  // 닉네임 위젯 (설정 카드·랭킹 판 두 곳)
-  function syncNick() {
-    if (!R) return;
-    const auto = R.isAutoNick();
-    $$(".nick-show").forEach((e) => (e.textContent = R.getNick()));
-    $$(".nick-msg").forEach((e) => {
-      e.classList.remove("err");
-      e.textContent = auto ? "랜덤으로 지어 둔 이름이에요. 내 이름으로 바꾸면 랭킹에서 찾기 쉬워요! 바꿔도 기록은 그대로예요." : "바꿔도 지금까지의 기록은 그대로 이어져요.";
-    });
-  }
-  $$(".nick-widget").forEach((w) => {
-    const form = w.querySelector(".nick-form"), input = w.querySelector(".nick-input"), msg = w.querySelector(".nick-msg");
-    w.querySelector(".nick-edit").addEventListener("click", () => { form.hidden = false; input.value = R ? R.getNick() : ""; input.focus(); input.select(); });
-    w.querySelector(".nick-cancel").addEventListener("click", () => { form.hidden = true; syncNick(); });
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const res = await R.setNick(input.value);
-      if (res.error) { msg.textContent = res.error; msg.classList.add("err"); return; }
-      form.hidden = true;
-      syncNick();
-      toast("이름을 바꿨어요");
-      loadRank();
-    });
-  });
-  syncNick();
-  // 랭킹 판
-  const rk = { kind: "time", level: 2 };
-  const DESC = { time: "외통으로 가장 빨리 이긴 기록이에요 (대국 시작부터, 무르기 없이). 사람마다 최고 기록 하나.", wins: "이긴 판이 많은 순서예요 (무르기 없이 이긴 판만)." };
-  function rankChips(id, key, parse) {
-    const box = $(id);
-    const sync = () => box.querySelectorAll(".chip").forEach((b) => b.setAttribute("aria-pressed", String(parse(b.dataset.v) === rk[key])));
-    box.addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (!b) return; rk[key] = parse(b.dataset.v); sync(); loadRank(); });
-    sync();
-  }
-  rankChips("#rank-kind", "kind", String);
-  rankChips("#rank-level", "level", Number);
-  let rankLoaded = false;
-  function loadRank() {
-    const list = $("#rank-list");
-    $("#rank-desc").textContent = DESC[rk.kind];
-    if (!R || !R.available) { list.innerHTML = '<li class="rank-empty">랭킹은 곧 열려요 🏗️</li>'; return; }
-    rankLoaded = true;
-    list.innerHTML = '<li class="rank-empty">랭킹을 불러오는 중…</li>';
-    const want = rk.kind + rk.level;
-    R.top("janggi", rk.level, rk.kind, 20).then(({ rows, me }) => {
-      if (rk.kind + rk.level !== want) return;
-      if (!rows.length) { list.innerHTML = '<li class="rank-empty">아직 기록이 없어요. 첫 번째 주인공이 되어 보세요!</li>'; return; }
-      const medal = ["🥇", "🥈", "🥉"];
-      const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-      list.innerHTML = rows.map((r, i) => {
-        const val = rk.kind === "time" ? `${R.fmtTime(r.ms)}<small>${r.moves}수</small>` : `${r.wins}승`;
-        return `<li class="${r.uid === me ? "me" : ""}"><span class="no">${medal[i] || i + 1}</span><span class="nm">${esc(r.nick)}${r.uid === me ? "<small>나</small>" : ""}</span><span class="val">${val}</span></li>`;
-      }).join("");
-    }).catch(() => { list.innerHTML = '<li class="rank-empty">랭킹을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</li>'; });
-  }
-  // 랭킹 판이 화면에 보일 때 처음 불러옴 (Firebase 는 그때 내려받음)
-  if ("IntersectionObserver" in window) {
-    const rio = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting) && !rankLoaded) { rio.disconnect(); loadRank(); } }, { rootMargin: "200px" });
-    rio.observe($("#rank"));
-  } else loadRank();
-  // 넓은 화면: 랭킹 판 윗변을 장기판 윗변과 같은 높이에 맞추고, 스크롤하면 화면 위(24px)에 닿을 때까지 같이 올라갔다가 거기서 따라다님
-  const wide = window.matchMedia("(min-width: 1300px)");
-  let placeQueued = false;
-  function placeRank() {
-    placeQueued = false;
-    const el = $("#rank");
-    if (!wide.matches) { el.style.top = ""; return; }
-    el.style.top = Math.max(24, Math.round($("#board").getBoundingClientRect().top)) + "px";
-  }
-  const queuePlace = () => { if (!placeQueued) { placeQueued = true; requestAnimationFrame(placeRank); } };
-  window.WVL_PLACE_RANK = placeRank;
-  window.addEventListener("scroll", queuePlace, { passive: true });
-  window.addEventListener("resize", queuePlace);
-  if ("ResizeObserver" in window) new ResizeObserver(queuePlace).observe(document.body);
-  placeRank();
   // 시간 표시
   setInterval(() => {
     if (!g) return;
