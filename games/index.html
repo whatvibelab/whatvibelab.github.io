@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>무료 게임 코너 — 장기·체스·바둑 컴퓨터 대전, 설치 없이 | 왓바랩</title>
+<meta name="description" content="설치 없이 브라우저에서 바로 하는 무료 게임 모음. 장기를 컴퓨터와 두고, 체스·바둑도 곧 열려요. 장르별로 골라 보세요." />
+<!-- 게임 코너 (planning/dev.md #91). 장르별 묶음: 새 게임은 해당 장르 .game-grid 에 카드 추가, 새 장르는 section.genre 하나 + 맨 위 장르 칩 하나 -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jua@5/index.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<script>
+  (function () {
+    let t = null;
+    try { t = localStorage.getItem("wvl-theme"); } catch (e) {}
+    if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f1f8ff; --surface: #fff; --ink: #14223d; --ink-sub: #526384;
+    --line: #d6e5f6; --accent: #1d6fdc; --accent-soft: #e1f0ff; --green: #1fa682; --green-soft: #ddf5ec;
+    --chip-bg: #fff; --chip-on-bg: #1d6fdc; --chip-on-ink: #fff;
+    --shadow: 0 10px 30px rgba(21, 87, 181, 0.08); --shadow-hot: 0 16px 36px rgba(21, 87, 181, 0.16);
+    --display: "Jua", "Pretendard Variable", Pretendard, sans-serif;
+    --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0a1428; --surface: #12203c; --ink: #eaf3ff; --ink-sub: #9fb4d4;
+    --line: #233657; --accent: #6cb8ff; --accent-soft: #17305a; --green: #4fd1ab; --green-soft: #133a33;
+    --chip-bg: #12203c; --chip-on-bg: #5ab8ff; --chip-on-ink: #06142b;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.35); --shadow-hot: 0 16px 36px rgba(0, 0, 0, 0.5);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Pretendard Variable", Pretendard, "Noto Sans KR", sans-serif; color: var(--ink); background-color: var(--bg); -webkit-font-smoothing: antialiased; word-break: keep-all; }
+  [hidden] { display: none !important; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 18px 40px; position: relative; z-index: 1; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+  header a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+  header img.mark { width: 30px; height: 30px; }
+  header img.word { height: 28px; width: auto; }
+  .theme-btn { border: 1px solid var(--line); background: var(--surface); color: var(--ink); width: 38px; height: 38px; border-radius: 50%; cursor: pointer; font-size: 16px; }
+  .ad-slot { max-width: 728px; margin: 22px auto 0; display: grid; place-items: center; }
+
+  .hero { text-align: center; padding: 18px 0 4px; }
+  .eyebrow { display: inline-block; font: 700 11px/1 var(--mono); letter-spacing: 0.16em; color: var(--green); background: var(--green-soft); border-radius: 999px; padding: 7px 12px; }
+  h1 { font-family: var(--display); font-weight: 400; font-size: clamp(30px, 7.4vw, 46px); line-height: 1.2; margin: 14px 0 10px; }
+  h1 .hl { color: var(--green); }
+  .lead { color: var(--ink-sub); font-size: 15.5px; line-height: 1.65; margin: 0 auto; max-width: 560px; }
+
+  .genre-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin: 22px 0 4px; }
+  .chip { border: 1.5px solid var(--line); background: var(--chip-bg); color: var(--ink); border-radius: 999px; padding: 9px 15px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .chip:hover { border-color: var(--accent); }
+  .chip[aria-pressed="true"] { background: var(--chip-on-bg); border-color: var(--chip-on-bg); color: var(--chip-on-ink); }
+  .chip small { font-weight: 700; opacity: 0.75; margin-left: 3px; }
+
+  .genre { margin-top: 26px; }
+  .genre-h { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .genre-h h2 { font-family: var(--display); font-weight: 400; font-size: 26px; margin: 0; }
+  .genre-h p { margin: 0; font-size: 13.5px; color: var(--ink-sub); }
+  .game-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 12px; }
+  @media (max-width: 760px) { .game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 480px) { .game-grid { grid-template-columns: 1fr; } }
+  /* 게임 카드 = 눌러 보고 싶은 양각 버튼 (woody 2026-12-13): 그림 2/3 · 글 1/3, 아랫면 두께(--edge)가 있어 누르면 쑥 들어감 */
+  .game {
+    --c: var(--green);
+    --edge: color-mix(in srgb, var(--c) 72%, #0b1530);
+    position: relative; display: flex; flex-direction: column; gap: 8px; padding: 8px;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 88%, #fff) 0%, var(--surface) 55%);
+    border: 1.5px solid color-mix(in srgb, var(--c) 45%, var(--line)); border-radius: 22px;
+    text-decoration: none; color: inherit;
+    box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55), inset 0 -2px 0 rgba(0, 0, 0, 0.06), 0 6px 0 var(--edge), 0 12px 22px rgba(20, 40, 90, 0.22);
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  [data-theme="dark"] .game { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -2px 0 rgba(0, 0, 0, 0.25), 0 6px 0 var(--edge), 0 12px 22px rgba(0, 0, 0, 0.45); }
+  a.game:hover { transform: translateY(-3px); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55), inset 0 -2px 0 rgba(0, 0, 0, 0.06), 0 9px 0 var(--edge), 0 18px 28px rgba(20, 40, 90, 0.26); }
+  a.game:active { transform: translateY(5px); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.4), 0 1px 0 var(--edge), 0 3px 8px rgba(20, 40, 90, 0.2); }
+  a.game:hover .thumb svg { transform: scale(1.06); }
+  .thumb {
+    position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 15px;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08), 0 2px 0 rgba(255, 255, 255, 0.6), 0 -1px 0 rgba(0, 0, 0, 0.08);
+  }
+  .thumb::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 38%, rgba(0, 0, 0, 0) 70%, rgba(0, 0, 0, 0.14) 100%);
+    box-shadow: inset 0 2px 1px rgba(255, 255, 255, 0.45), inset 0 -3px 2px rgba(0, 0, 0, 0.12); }
+  .thumb svg { display: block; width: 100%; height: 100%; transition: transform 0.3s ease; }
+  .thumb .st { position: absolute; top: 10px; right: 10px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18); }
+  .st { font-size: 11.5px; font-weight: 800; border-radius: 999px; padding: 5px 10px; background: rgba(255, 255, 255, 0.92); color: #526384; }
+  .st.on { background: #1fa682; color: #fff; }
+  .game-body { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 8px; padding: 2px 8px 6px; flex: 1; }
+  .game h3 { margin: 0; font-size: 19px; font-weight: 800; }
+  .game p { grid-column: 1 / -1; grid-row: 2; margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink-sub);
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .game .go { grid-column: 2; grid-row: 1; font-size: 13px; font-weight: 800; color: var(--c); white-space: nowrap; }
+  .game.soon { --edge: color-mix(in srgb, var(--line) 80%, #8a97b5); border-color: var(--line); }
+  .game.soon .thumb svg { filter: saturate(0.55) brightness(0.97); }
+  .game.soon .go { color: var(--ink-sub); }
+
+  .about { margin-top: 36px; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 18px 20px; }
+  .about h2 { font-family: var(--display); font-weight: 400; font-size: 23px; margin: 0 0 6px; }
+  .about ul { margin: 6px 0 0; padding-left: 20px; color: var(--ink-sub); font-size: 14.5px; line-height: 1.75; }
+  .foot { text-align: center; font-size: 13px; color: var(--ink-sub); margin-top: 30px; display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 8px; }
+  .foot a { color: var(--ink-sub); }
+</style>
+<!-- SEO:START (tools/build-static.js가 생성 — 직접 수정 금지) -->
+<link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg?v=20260921" />
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+<link rel="manifest" href="../manifest.webmanifest" />
+<meta name="theme-color" content="#f1f8ff" />
+<meta name="apple-mobile-web-app-title" content="왓바랩" />
+<meta property="og:site_name" content="왓바랩" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:title" content="무료 게임 코너 — 장기·체스·바둑 컴퓨터 대전, 설치 없이 | 왓바랩" />
+<meta property="og:description" content="설치 없이 브라우저에서 바로 하는 무료 게임 모음. 장기를 컴퓨터와 두고, 체스·바둑도 곧 열려요. 장르별로 골라 보세요." />
+<meta property="og:image" content="https://whatvibelab.com/assets/img/og-default.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="canonical" href="https://whatvibelab.com/games/" />
+<meta property="og:url" content="https://whatvibelab.com/games/" />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"무료 게임 코너 — 장기·체스·바둑 컴퓨터 대전, 설치 없이 | 왓바랩","description":"설치 없이 브라우저에서 바로 하는 무료 게임 모음. 장기를 컴퓨터와 두고, 체스·바둑도 곧 열려요. 장르별로 골라 보세요.","inLanguage":"ko-KR","isPartOf":{"@type":"WebSite","name":"왓바랩","alternateName":["What Vibe Lab","왓 바이브 랩"],"url":"https://whatvibelab.com/"},"url":"https://whatvibelab.com/games/"}]}</script>
+<script defer src="../assets/js/bg-fx.js"></script>
+<script src="../assets/js/analytics-config.js"></script>
+<script src="../assets/js/analytics.js"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1429945929826005" crossorigin="anonymous"></script>
+<!-- SEO:END -->
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a href="../index.html" aria-label="왓바랩 홈"><img class="mark" src="../assets/img/logo.svg" alt="" /><img class="word" src="../assets/img/wordmark.svg" alt="왓바랩" /></a>
+    <button class="theme-btn" id="theme-btn" type="button" aria-label="화면 밝기 바꾸기">🌙</button>
+  </header>
+
+  <section class="hero">
+    <span class="eyebrow">EXP-04 · 게임 코너</span>
+    <h1>설치 없이 바로,<br /><span class="hl">게임랩</span></h1>
+    <p class="lead">왓바랩이 직접 만든 게임을 장르별로 모아 뒀어요. 가입도 설치도 없이 휴대폰·컴퓨터 브라우저에서 바로 컴퓨터와 한 판 겨뤄 보세요.</p>
+  </section>
+
+  <nav class="genre-nav" id="genre-nav" aria-label="장르 고르기">
+    <button class="chip" type="button" data-g="all" aria-pressed="true">전체</button>
+    <button class="chip" type="button" data-g="board" aria-pressed="false">♟️ 보드게임<small>3</small></button>
+  </nav>
+
+  <section class="genre" data-g="board" id="board-games">
+    <div class="genre-h">
+      <h2>♟️ 보드게임</h2>
+      <p>판 위에서 머리를 쓰는 전략 게임 · 컴퓨터와 1:1 대국</p>
+    </div>
+    <div class="game-grid">
+      <a class="game" href="janggi/index.html" style="--c:#1fa682">
+        <div class="thumb"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="장기판과 장기 기물"><defs><linearGradient id="jw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e2b4"/><stop offset="1" stop-color="#e2b66d"/></linearGradient><filter id="jsh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="2.2" flood-color="#5a3a10" flood-opacity=".4"/></filter></defs><rect width="320" height="180" fill="url(#jw)"/><g stroke="#6b4a1f" stroke-width="1.6" opacity=".7"><line x1="40" y1="10" x2="40" y2="170"/><line x1="80" y1="10" x2="80" y2="170"/><line x1="120" y1="10" x2="120" y2="170"/><line x1="160" y1="10" x2="160" y2="170"/><line x1="200" y1="10" x2="200" y2="170"/><line x1="240" y1="10" x2="240" y2="170"/><line x1="280" y1="10" x2="280" y2="170"/><line x1="20" y1="30" x2="300" y2="30"/><line x1="20" y1="70" x2="300" y2="70"/><line x1="20" y1="110" x2="300" y2="110"/><line x1="20" y1="150" x2="300" y2="150"/><line x1="120" y1="30" x2="200" y2="110"/><line x1="200" y1="30" x2="120" y2="110"/></g><g filter="url(#jsh)"><polygon points="188.6,81.9 171.9,98.6 148.1,98.6 131.4,81.9 131.4,58.1 148.1,41.4 171.9,41.4 188.6,58.1" fill="#fff8ea" stroke="#cf2f27" stroke-opacity=".55" stroke-width="2.5"/><text x="160" y="71" text-anchor="middle" dominant-baseline="central" font-size="30" font-weight="800" fill="#cf2f27" font-family="Noto Serif KR, Batang, serif">漢</text></g><g filter="url(#jsh)"><polygon points="103.1,119.6 89.6,133.1 70.4,133.1 56.9,119.6 56.9,100.4 70.4,86.9 89.6,86.9 103.1,100.4" fill="#fff8ea" stroke="#1658c4" stroke-opacity=".55" stroke-width="2.5"/><text x="80" y="111" text-anchor="middle" dominant-baseline="central" font-size="24" font-weight="800" fill="#1658c4" font-family="Noto Serif KR, Batang, serif">車</text></g><g filter="url(#jsh)"><polygon points="263.1,159.6 249.6,173.1 230.4,173.1 216.9,159.6 216.9,140.4 230.4,126.9 249.6,126.9 263.1,140.4" fill="#fff8ea" stroke="#1658c4" stroke-opacity=".55" stroke-width="2.5"/><text x="240" y="151" text-anchor="middle" dominant-baseline="central" font-size="24" font-weight="800" fill="#1658c4" font-family="Noto Serif KR, Batang, serif">包</text></g><g filter="url(#jsh)" transform="translate(-160 8)"><polygon points="260.3,38.4 248.4,50.3 231.6,50.3 219.7,38.4 219.7,21.6 231.6,9.7 248.4,9.7 260.3,21.6" fill="#fff8ea" stroke="#cf2f27" stroke-opacity=".55" stroke-width="2.5"/><text x="240" y="31" text-anchor="middle" dominant-baseline="central" font-size="21" font-weight="800" fill="#cf2f27" font-family="Noto Serif KR, Batang, serif">馬</text></g></svg><span class="st on">운영 중</span></div>
+        <div class="game-body">
+          <h3>장기</h3>
+          <p>초와 한으로 나뉘어 상대 궁을 외통으로 모는 우리 전통 장기. 입문·보통·고수 컴퓨터와 대국해요.</p>
+          <span class="go">장기 두러 가기 →</span>
+        </div>
+      </a>
+      <div class="game soon" style="--c:#1d6fdc">
+        <div class="thumb"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="체스판과 체스 말"><defs><filter id="csh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#0b1a3a" flood-opacity=".35"/></filter></defs><rect x="0" y="-10" width="40" height="40" fill="#eaf1ff"/><rect x="40" y="-10" width="40" height="40" fill="#7fa6e0"/><rect x="80" y="-10" width="40" height="40" fill="#eaf1ff"/><rect x="120" y="-10" width="40" height="40" fill="#7fa6e0"/><rect x="160" y="-10" width="40" height="40" fill="#eaf1ff"/><rect x="200" y="-10" width="40" height="40" fill="#7fa6e0"/><rect x="240" y="-10" width="40" height="40" fill="#eaf1ff"/><rect x="280" y="-10" width="40" height="40" fill="#7fa6e0"/><rect x="0" y="30" width="40" height="40" fill="#7fa6e0"/><rect x="40" y="30" width="40" height="40" fill="#eaf1ff"/><rect x="80" y="30" width="40" height="40" fill="#7fa6e0"/><rect x="120" y="30" width="40" height="40" fill="#eaf1ff"/><rect x="160" y="30" width="40" height="40" fill="#7fa6e0"/><rect x="200" y="30" width="40" height="40" fill="#eaf1ff"/><rect x="240" y="30" width="40" height="40" fill="#7fa6e0"/><rect x="280" y="30" width="40" height="40" fill="#eaf1ff"/><rect x="0" y="70" width="40" height="40" fill="#eaf1ff"/><rect x="40" y="70" width="40" height="40" fill="#7fa6e0"/><rect x="80" y="70" width="40" height="40" fill="#eaf1ff"/><rect x="120" y="70" width="40" height="40" fill="#7fa6e0"/><rect x="160" y="70" width="40" height="40" fill="#eaf1ff"/><rect x="200" y="70" width="40" height="40" fill="#7fa6e0"/><rect x="240" y="70" width="40" height="40" fill="#eaf1ff"/><rect x="280" y="70" width="40" height="40" fill="#7fa6e0"/><rect x="0" y="110" width="40" height="40" fill="#7fa6e0"/><rect x="40" y="110" width="40" height="40" fill="#eaf1ff"/><rect x="80" y="110" width="40" height="40" fill="#7fa6e0"/><rect x="120" y="110" width="40" height="40" fill="#eaf1ff"/><rect x="160" y="110" width="40" height="40" fill="#7fa6e0"/><rect x="200" y="110" width="40" height="40" fill="#eaf1ff"/><rect x="240" y="110" width="40" height="40" fill="#7fa6e0"/><rect x="280" y="110" width="40" height="40" fill="#eaf1ff"/><rect x="0" y="150" width="40" height="40" fill="#eaf1ff"/><rect x="40" y="150" width="40" height="40" fill="#7fa6e0"/><rect x="80" y="150" width="40" height="40" fill="#eaf1ff"/><rect x="120" y="150" width="40" height="40" fill="#7fa6e0"/><rect x="160" y="150" width="40" height="40" fill="#eaf1ff"/><rect x="200" y="150" width="40" height="40" fill="#7fa6e0"/><rect x="240" y="150" width="40" height="40" fill="#eaf1ff"/><rect x="280" y="150" width="40" height="40" fill="#7fa6e0"/><g filter="url(#csh)" font-family="Segoe UI Symbol, DejaVu Sans, Noto Sans Symbols2, serif" text-anchor="middle"><text x="112" y="150" font-size="118" fill="#16203a">♞︎</text><text x="216" y="146" font-size="104" fill="#ffffff" stroke="#16203a" stroke-width="3" paint-order="stroke">♛︎</text></g></svg><span class="st">준비 중</span></div>
+        <div class="game-body">
+          <h3>체스</h3>
+          <p>킹을 체크메이트로 잡는 세계에서 가장 유명한 보드게임. 컴퓨터와 겨루는 체스를 준비하고 있어요.</p>
+          <span class="go">곧 열려요</span>
+        </div>
+      </div>
+      <div class="game soon" style="--c:#7563f0">
+        <div class="thumb"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="바둑판과 흑돌·백돌"><defs><radialGradient id="gb" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#6b6f78"/><stop offset=".45" stop-color="#22252b"/><stop offset="1" stop-color="#050608"/></radialGradient><radialGradient id="gwt" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#eef1f5"/><stop offset="1" stop-color="#c3cad4"/></radialGradient><linearGradient id="gw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#efcf8e"/><stop offset="1" stop-color="#d9ac5e"/></linearGradient><filter id="gsh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="1" dy="3" stdDeviation="2" flood-color="#3d2606" flood-opacity=".45"/></filter></defs><rect width="320" height="180" fill="url(#gw)"/><g stroke="#5a3d16" stroke-width="1.4" opacity=".75"><line x1="28" y1="8" x2="28" y2="172"/><line x1="61" y1="8" x2="61" y2="172"/><line x1="94" y1="8" x2="94" y2="172"/><line x1="127" y1="8" x2="127" y2="172"/><line x1="160" y1="8" x2="160" y2="172"/><line x1="193" y1="8" x2="193" y2="172"/><line x1="226" y1="8" x2="226" y2="172"/><line x1="259" y1="8" x2="259" y2="172"/><line x1="292" y1="8" x2="292" y2="172"/><line x1="12" y1="24" x2="308" y2="24"/><line x1="12" y1="57" x2="308" y2="57"/><line x1="12" y1="90" x2="308" y2="90"/><line x1="12" y1="123" x2="308" y2="123"/><line x1="12" y1="156" x2="308" y2="156"/></g><circle cx="94" cy="57" r="3.2" fill="#5a3d16"/><circle cx="94" cy="123" r="3.2" fill="#5a3d16"/><circle cx="226" cy="57" r="3.2" fill="#5a3d16"/><circle cx="226" cy="123" r="3.2" fill="#5a3d16"/><circle cx="127" cy="57" r="15.5" fill="url(#gb)" filter="url(#gsh)"/><circle cx="160" cy="57" r="15.5" fill="url(#gwt)" filter="url(#gsh)"/><circle cx="160" cy="90" r="15.5" fill="url(#gb)" filter="url(#gsh)"/><circle cx="193" cy="90" r="15.5" fill="url(#gwt)" filter="url(#gsh)"/><circle cx="127" cy="90" r="15.5" fill="url(#gwt)" filter="url(#gsh)"/><circle cx="193" cy="57" r="15.5" fill="url(#gb)" filter="url(#gsh)"/><circle cx="160" cy="123" r="15.5" fill="url(#gb)" filter="url(#gsh)"/><circle cx="94" cy="90" r="15.5" fill="url(#gb)" filter="url(#gsh)"/><circle cx="226" cy="123" r="15.5" fill="url(#gwt)" filter="url(#gsh)"/></svg><span class="st">준비 중</span></div>
+        <div class="game-body">
+          <h3>바둑</h3>
+          <p>돌을 놓아 더 많은 집을 짓는 게임. 처음 배우기 좋은 9줄 판으로 컴퓨터와 두는 바둑을 준비하고 있어요.</p>
+          <span class="go">곧 열려요</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ad-slot" data-ad-slot="games-bottom" hidden></div>
+
+  <section class="about">
+    <h2>게임 코너 이용 안내</h2>
+    <ul>
+      <li>모든 게임은 무료이고, 회원가입이나 앱 설치 없이 브라우저에서 바로 할 수 있어요.</li>
+      <li>컴퓨터 상대의 계산은 내 휴대폰·컴퓨터 안에서 해요. 두던 판과 전적은 이 기기에 저장돼요.</li>
+      <li>모든 게임에 난이도별 🏆 랭킹이 있어요. 가장 빨리 이긴 <b>타임어택</b>과 가장 많이 이긴 <b>승리 수</b> 두 가지예요. 가입 없이 랜덤 닉네임으로 바로 올라가고, 닉네임을 바꿔도 기록은 이어져요.</li>
+      <li>게임마다 규칙 설명과 초보자 팁을 함께 적어 뒀어요. 처음이라면 가장 쉬운 단계의 컴퓨터부터 도전해 보세요.</li>
+      <li>새 게임은 장르별로 계속 늘어나요. 준비 중인 게임은 열리는 대로 이곳에 먼저 올라와요.</li>
+    </ul>
+  </section>
+
+  <div class="foot"><a href="../index.html">왓바랩 메인</a>·<a href="../tests/index.html">유형 테스트 모음</a>·<a href="../pose/index.html">AI 네컷 포즈 점수</a>·<a href="../privacy.html">개인정보처리방침</a></div>
+</div>
+
+<script>
+  (function () {
+    // 장르 칩: 누른 장르만 보이기
+    const nav = document.getElementById("genre-nav");
+    nav.addEventListener("click", (e) => {
+      const b = e.target.closest(".chip");
+      if (!b) return;
+      const g = b.dataset.g;
+      nav.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", String(c === b)));
+      document.querySelectorAll("section.genre").forEach((s) => (s.hidden = g !== "all" && s.dataset.g !== g));
+    });
+    // 밝기 버튼
+    const tb = document.getElementById("theme-btn");
+    const sync = () => (tb.textContent = document.documentElement.dataset.theme === "dark" ? "☀️" : "🌙");
+    sync();
+    tb.addEventListener("click", () => {
+      const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem("wvl-theme", next); } catch (e) {}
+      sync();
+    });
+  })();
+</script>
+<script src="../assets/js/ad-config.js"></script>
+<script src="../assets/js/ads.js"></script>
+</body>
+</html>
