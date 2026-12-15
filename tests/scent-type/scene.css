@@ -1,0 +1,42 @@
+/* scent-type 풍경 — 자동 생성: tools/scenes/build.py (직접 수정하지 말 것). 배치는 assets/css/test-scene.css */
+:root { --scene-ink: #3f4312; }
+#screen-intro #start-btn {
+  background-image: url("scene/left.svg"), url("scene/right.svg"), url("scene/floor.svg"), url("scene/back.svg"), none, linear-gradient(180deg, #dfe3a8 0%, #ecefc6 50%, #eff3d4 100%);
+}
+body:has(#screen-intro:not([hidden]))::before,
+body:has(#screen-result:not([hidden]) .result-ending)::before {
+  background-image:
+    url("scene/left.svg"),
+    url("scene/right.svg"),
+    url("scene/floor.svg"),
+    url("scene/back.svg"),
+    none,
+    none,
+    linear-gradient(180deg, #dfe3a8 0, #ecefc6 calc((var(--hz) - 112px) * 0.55), #eff3d4 calc(var(--hz) - 112px)),
+    linear-gradient(#f0eed6, #f0eed6);
+}
+html.test-dark body:has(#screen-intro:not([hidden]))::before,
+html.test-dark body:has(#screen-result:not([hidden]) .result-ending)::before {
+  background-image:
+    url("scene/left-n.svg"),
+    url("scene/right-n.svg"),
+    url("scene/floor-n.svg"),
+    url("scene/back-n.svg"),
+    none,
+    none,
+    linear-gradient(180deg, #222328 0, #3f423e calc((var(--hz) - 112px) * 0.55), #6f755f calc(var(--hz) - 112px)),
+    linear-gradient(#717062, #717062);
+}
+html body:has(#screen-result:not([hidden]) .result-ending.is-bad)::before {
+  background-image:
+    url("scene/left-n.svg"),
+    url("scene/right-n.svg"),
+    url("scene/floor-n.svg"),
+    url("scene/back-n.svg"),
+    none,
+    none,
+    linear-gradient(180deg, #14161c 0, #252a33 calc((var(--hz) - 112px) * 0.55), #6f755f calc(var(--hz) - 112px)),
+    linear-gradient(#717062, #717062);
+}
+body:has(#screen-result:not([hidden]) .result-ending)::after { background-image: url("scene/good.svg"); }
+body:has(#screen-result:not([hidden]) .result-ending.is-bad)::after { background-image: url("scene/bad.svg"); }

@@ -1,0 +1,42 @@
+/* petmatch 풍경 — 자동 생성: tools/scenes/build.py (직접 수정하지 말 것). 배치는 assets/css/test-scene.css */
+:root { --scene-ink: #1b4460; }
+#screen-intro #start-btn {
+  background-image: url("scene/left.svg"), url("scene/right.svg"), url("scene/floor.svg"), url("scene/back.svg"), url("scene/mid.svg"), linear-gradient(180deg, #b5d6e3 0%, #d3e8e4 50%, #f2f5df 100%);
+}
+body:has(#screen-intro:not([hidden]))::before,
+body:has(#screen-result:not([hidden]) .result-ending)::before {
+  background-image:
+    url("scene/left.svg"),
+    url("scene/right.svg"),
+    url("scene/floor.svg"),
+    url("scene/back.svg"),
+    url("scene/mid.svg"),
+    radial-gradient(circle at 50% 72%, rgba(255, 255, 255, 0.75) 0, transparent 190px),
+    linear-gradient(180deg, #b5d6e3 0%, #d3e8e4 50%, #f2f5df 100%),
+    linear-gradient(#c9dfb0, #c9dfb0);
+}
+html.test-dark body:has(#screen-intro:not([hidden]))::before,
+html.test-dark body:has(#screen-result:not([hidden]) .result-ending)::before {
+  background-image:
+    url("scene/left-n.svg"),
+    url("scene/right-n.svg"),
+    url("scene/floor-n.svg"),
+    url("scene/back-n.svg"),
+    url("scene/mid-n.svg"),
+    radial-gradient(circle at 50% 72%, rgba(255, 226, 160, 0.34) 0, transparent 190px),
+    linear-gradient(180deg, #162036 0%, #2c3d52 50%, #74745a 100%),
+    linear-gradient(#596a52, #596a52);
+}
+html body:has(#screen-result:not([hidden]) .result-ending.is-bad)::before {
+  background-image:
+    url("scene/left-n.svg"),
+    url("scene/right-n.svg"),
+    url("scene/floor-n.svg"),
+    url("scene/back-n.svg"),
+    url("scene/mid-n.svg"),
+    radial-gradient(circle at 50% 72%, rgba(150, 175, 255, 0.26) 0, transparent 180px),
+    linear-gradient(180deg, #101520 0%, #202838 50%, #464c4f 100%),
+    linear-gradient(#596a52, #596a52);
+}
+body:has(#screen-result:not([hidden]) .result-ending)::after { background-image: url("scene/good.svg"); }
+body:has(#screen-result:not([hidden]) .result-ending.is-bad)::after { background-image: url("scene/bad.svg"); }

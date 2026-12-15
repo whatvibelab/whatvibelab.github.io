@@ -1,0 +1,79 @@
+/* ==========================================================================
+   test-scene.css — 테스트 풍경 테마 공용 틀 (dev.md #97, 2026-12-15 woody: "다른 테스트도 이런 느낌으로")
+   여기에는 "배치"만 있다. 그림·색은 각 테스트의 scene.css(tools/scenes/build.py 가 생성)가
+   background-image 와 --scene-ink 로 넣는다. GTA·데빌스 플랜은 먼저 만든 자기 파일을 그대로 쓴다.
+   층 순서(위→아래): 왼쪽 소품, 오른쪽 소품, 바닥(받침대 포함), 뒷배경, 해·달(없으면 none), 빛, 하늘, 바닥색
+   ========================================================================== */
+body { position: relative; overflow-x: clip; }
+.site-header, .home-link { position: relative; z-index: 1; }
+:root {
+  --hz: 206px; /* 바닥이 시작되는 높이 */
+  --ph: clamp(112px, 15vw, 178px); /* 양쪽 소품 높이 */
+  --px: clamp(-14px, calc(7vw - 40px), 120px); /* 소품이 화면 끝에서 떨어진 거리 */
+}
+
+/* ---- 시작 버튼 ---- */
+#screen-intro #start-btn {
+  min-height: 132px;
+  border-radius: 26px;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  color: #fff;
+  -webkit-text-stroke: 6px var(--scene-ink);
+  paint-order: stroke fill;
+  background-color: var(--accent);
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat-x, no-repeat, no-repeat;
+  background-position: left -10px bottom 4px, right -10px bottom 4px, center bottom -144px, center bottom 23px, center bottom 24px, center;
+  background-size: auto 92px, auto 92px, 2000px 184px, 291px 104px, 582px 187px, 100% 100%;
+}
+#screen-intro #start-btn:hover { filter: brightness(1.05) saturate(1.06); }
+@media (max-width: 350px) { #screen-intro #start-btn { font-size: 22px; gap: 5px; -webkit-text-stroke-width: 5px; } }
+
+/* ---- 시작 화면·결과 화면 배경 (질문 화면에는 안 나온다) ---- */
+body:has(#screen-result:not([hidden]) .result-ending) { --hz: 262px; }
+body:has(#screen-intro:not([hidden]))::before,
+body:has(#screen-result:not([hidden]) .result-ending)::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--hz) + 170px);
+  z-index: -1;
+  pointer-events: none;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat-x, no-repeat, no-repeat, no-repeat, no-repeat;
+  background-position:
+    left var(--px) top calc(var(--hz) + 18px - var(--ph)),
+    right var(--px) top calc(var(--hz) + 18px - var(--ph)),
+    center top calc(var(--hz) - 14px),
+    center top calc(var(--hz) - 112px),
+    center top calc(var(--hz) - 206px),
+    center top,
+    center top,
+    center top var(--hz);
+  background-size: auto var(--ph), auto var(--ph), 2000px 184px, 320px 114px, 640px 206px, 100% var(--hz), 100% var(--hz), 100% 170px;
+  -webkit-mask-image: linear-gradient(#000 calc(var(--hz) + 8px), transparent calc(var(--hz) + 145px));
+  mask-image: linear-gradient(#000 calc(var(--hz) + 8px), transparent calc(var(--hz) + 145px));
+}
+/* 쏟아지는 조각들: 희망편은 축하, 절망편은 궂은 날 */
+body:has(#screen-result:not([hidden]) .result-ending)::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--hz) + 20px);
+  z-index: -1;
+  pointer-events: none;
+  background: center top / 360px 280px repeat-x;
+  -webkit-mask-image: linear-gradient(transparent 92px, #000 118px, #000 calc(var(--hz) - 22px), transparent calc(var(--hz) + 12px));
+  mask-image: linear-gradient(transparent 92px, #000 118px, #000 calc(var(--hz) - 22px), transparent calc(var(--hz) + 12px));
+  animation: scene-fall 1.4s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+@keyframes scene-fall { from { transform: translateY(-90px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  body:has(#screen-result:not([hidden]) .result-ending)::after { animation: none !important; }
+}
+/* 밝은 화면의 절망편: 글씨가 어두우니 밤 풍경을 바닥선에서 끝낸다 */
+html:not(.test-dark) body:has(#screen-result:not([hidden]) .result-ending.is-bad)::before {
+  -webkit-mask-image: linear-gradient(#000 calc(var(--hz) - 4px), transparent calc(var(--hz) + 16px));
+  mask-image: linear-gradient(#000 calc(var(--hz) - 4px), transparent calc(var(--hz) + 16px));
+}
+html:not(.test-dark) body:has(#screen-result:not([hidden]) .result-ending.is-bad) :is(.site-header nav a, .home-link) { color: #f1e8ff; }
+/* 밝은 화면: 하늘색 위에서도 메뉴 글자가 잘 보이게 */
+html:not(.test-dark) body:has(:is(#screen-intro:not([hidden]), #screen-result:not([hidden]) .result-ending.is-good)) :is(.site-header nav a, .home-link) { color: color-mix(in srgb, var(--scene-ink) 82%, #fff); }

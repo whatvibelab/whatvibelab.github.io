@@ -1,0 +1,42 @@
+/* butter-dessert 풍경 — 자동 생성: tools/scenes/build.py (직접 수정하지 말 것). 배치는 assets/css/test-scene.css */
+:root { --scene-ink: #6b4505; }
+#screen-intro #start-btn {
+  background-image: url("scene/left.svg"), url("scene/right.svg"), url("scene/floor.svg"), url("scene/back.svg"), none, linear-gradient(180deg, #ffe08a 0%, #ffeab0 50%, #fff4d2 100%);
+}
+body:has(#screen-intro:not([hidden]))::before,
+body:has(#screen-result:not([hidden]) .result-ending)::before {
+  background-image:
+    url("scene/left.svg"),
+    url("scene/right.svg"),
+    url("scene/floor.svg"),
+    url("scene/back.svg"),
+    none,
+    radial-gradient(circle at 50% 72%, rgba(255, 255, 255, 0.75) 0, transparent 190px),
+    linear-gradient(180deg, #ffe08a 0%, #ffeab0 50%, #fff4d2 100%),
+    linear-gradient(#fff8e2, #fff8e2);
+}
+html.test-dark body:has(#screen-intro:not([hidden]))::before,
+html.test-dark body:has(#screen-result:not([hidden]) .result-ending)::before {
+  background-image:
+    url("scene/left-n.svg"),
+    url("scene/right-n.svg"),
+    url("scene/floor-n.svg"),
+    url("scene/back-n.svg"),
+    none,
+    radial-gradient(circle at 50% 72%, rgba(255, 226, 160, 0.34) 0, transparent 190px),
+    linear-gradient(180deg, #292321 0%, #4b3f33 50%, #8d7346 100%),
+    linear-gradient(#857958, #857958);
+}
+html body:has(#screen-result:not([hidden]) .result-ending.is-bad)::before {
+  background-image:
+    url("scene/left-n.svg"),
+    url("scene/right-n.svg"),
+    url("scene/floor-n.svg"),
+    url("scene/back-n.svg"),
+    none,
+    radial-gradient(circle at 50% 72%, rgba(150, 175, 255, 0.26) 0, transparent 180px),
+    linear-gradient(180deg, #161619 0%, #282930 50%, #4d4b4a 100%),
+    linear-gradient(#857958, #857958);
+}
+body:has(#screen-result:not([hidden]) .result-ending)::after { background-image: url("scene/good.svg"); }
+body:has(#screen-result:not([hidden]) .result-ending.is-bad)::after { background-image: url("scene/bad.svg"); }

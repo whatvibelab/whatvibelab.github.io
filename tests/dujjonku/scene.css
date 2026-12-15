@@ -1,0 +1,42 @@
+/* dujjonku 풍경 — 자동 생성: tools/scenes/build.py (직접 수정하지 말 것). 배치는 assets/css/test-scene.css */
+:root { --scene-ink: #3f2412; }
+#screen-intro #start-btn {
+  background-image: url("scene/left.svg"), url("scene/right.svg"), url("scene/floor.svg"), url("scene/back.svg"), none, linear-gradient(180deg, #dcb98c 0%, #ecd5b0 50%, #faeed8 100%);
+}
+body:has(#screen-intro:not([hidden]))::before,
+body:has(#screen-result:not([hidden]) .result-ending)::before {
+  background-image:
+    url("scene/left.svg"),
+    url("scene/right.svg"),
+    url("scene/floor.svg"),
+    url("scene/back.svg"),
+    none,
+    radial-gradient(circle at 50% 72%, rgba(255, 255, 255, 0.75) 0, transparent 190px),
+    linear-gradient(180deg, #dcb98c 0%, #ecd5b0 50%, #faeed8 100%),
+    linear-gradient(#f5e4c9, #f5e4c9);
+}
+html.test-dark body:has(#screen-intro:not([hidden]))::before,
+html.test-dark body:has(#screen-result:not([hidden]) .result-ending)::before {
+  background-image:
+    url("scene/left-n.svg"),
+    url("scene/right-n.svg"),
+    url("scene/floor-n.svg"),
+    url("scene/back-n.svg"),
+    none,
+    radial-gradient(circle at 50% 72%, rgba(255, 226, 160, 0.34) 0, transparent 190px),
+    linear-gradient(180deg, #211c27 0%, #3f353c 50%, #846750 100%),
+    linear-gradient(#75675a, #75675a);
+}
+html body:has(#screen-result:not([hidden]) .result-ending.is-bad)::before {
+  background-image:
+    url("scene/left-n.svg"),
+    url("scene/right-n.svg"),
+    url("scene/floor-n.svg"),
+    url("scene/back-n.svg"),
+    none,
+    radial-gradient(circle at 50% 72%, rgba(150, 175, 255, 0.26) 0, transparent 180px),
+    linear-gradient(180deg, #12131a 0%, #252632 50%, #4a484c 100%),
+    linear-gradient(#75675a, #75675a);
+}
+body:has(#screen-result:not([hidden]) .result-ending)::after { background-image: url("scene/good.svg"); }
+body:has(#screen-result:not([hidden]) .result-ending.is-bad)::after { background-image: url("scene/bad.svg"); }

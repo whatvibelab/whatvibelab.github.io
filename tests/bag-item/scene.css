@@ -1,0 +1,42 @@
+/* bag-item 풍경 — 자동 생성: tools/scenes/build.py (직접 수정하지 말 것). 배치는 assets/css/test-scene.css */
+:root { --scene-ink: #3f2687; }
+#screen-intro #start-btn {
+  background-image: url("scene/left.svg"), url("scene/right.svg"), url("scene/floor.svg"), url("scene/back.svg"), none, linear-gradient(180deg, #cdbcf5 0%, #e0d5fa 50%, #f7eefb 100%);
+}
+body:has(#screen-intro:not([hidden]))::before,
+body:has(#screen-result:not([hidden]) .result-ending)::before {
+  background-image:
+    url("scene/left.svg"),
+    url("scene/right.svg"),
+    url("scene/floor.svg"),
+    url("scene/back.svg"),
+    none,
+    radial-gradient(circle at 50% 72%, rgba(255, 255, 255, 0.75) 0, transparent 190px),
+    linear-gradient(180deg, #cdbcf5 0%, #e0d5fa 50%, #f7eefb 100%),
+    linear-gradient(#ece6f8, #ece6f8);
+}
+html.test-dark body:has(#screen-intro:not([hidden]))::before,
+html.test-dark body:has(#screen-result:not([hidden]) .result-ending)::before {
+  background-image:
+    url("scene/left-n.svg"),
+    url("scene/right-n.svg"),
+    url("scene/floor-n.svg"),
+    url("scene/back-n.svg"),
+    none,
+    radial-gradient(circle at 50% 72%, rgba(255, 226, 160, 0.34) 0, transparent 190px),
+    linear-gradient(180deg, #19133c 0%, #2d2263 50%, #72478e 100%),
+    linear-gradient(#635a84, #635a84);
+}
+html body:has(#screen-result:not([hidden]) .result-ending.is-bad)::before {
+  background-image:
+    url("scene/left-n.svg"),
+    url("scene/right-n.svg"),
+    url("scene/floor-n.svg"),
+    url("scene/back-n.svg"),
+    none,
+    radial-gradient(circle at 50% 72%, rgba(150, 175, 255, 0.26) 0, transparent 180px),
+    linear-gradient(180deg, #111123 0%, #21213e 50%, #46405e 100%),
+    linear-gradient(#635a84, #635a84);
+}
+body:has(#screen-result:not([hidden]) .result-ending)::after { background-image: url("scene/good.svg"); }
+body:has(#screen-result:not([hidden]) .result-ending.is-bad)::after { background-image: url("scene/bad.svg"); }
