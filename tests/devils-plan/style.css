@@ -4,18 +4,75 @@
    ========================================================================== */
 
 :root {
-  --bg: #f7f3fb;
+  --bg: #fdf6f7;
   --card-bg: #ffffff;
   --text: #2a1f36;
-  --text-sub: #8d7fa0;
+  --text-sub: #80647a;
   --accent: #c2185b;
   --accent-dark: #951246;
   --accent-soft: #fbe1ec;
-  --border: #ece3f2;
+  --border: #f3dfe5;
   --shadow: 0 10px 26px rgba(0, 0, 0, 0.1);
 }
 
 .intro-emoji,
 .result-emoji {
   filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.16));
+}
+
+/* ---- 저택 게임장 테마 (dev.md #95, 2026-12-15 woody: "GTA처럼 이런 느낌으로") ----
+   그림(img/*.svg)은 전부 직접 그린 것. 커튼·촛대·아치·체크 바닥 같은 일반 소재만 쓰고,
+   프로그램의 로고·세트·출연자·포스터는 쓰지 않는다. */
+#screen-intro #start-btn {
+  --accent: #d8325f;
+  min-height: 132px;
+  border-radius: 26px;
+  border: 2px solid #f2c25b;
+  color: #fff;
+  -webkit-text-stroke: 6px #4a0a24;
+  paint-order: stroke fill;
+  background:
+    url("img/valance.svg") center top / 44px 20px repeat-x,
+    url("img/curtain-left.svg") left bottom / auto 100% no-repeat,
+    url("img/curtain-right.svg") right bottom / auto 100% no-repeat,
+    url("img/stage.svg") center bottom / auto 100% no-repeat,
+    linear-gradient(180deg, #3a0a22 0%, #74183c 74%, #5a1231 74%, #4a0d29 100%);
+}
+#screen-intro #start-btn:hover { filter: brightness(1.08) saturate(1.08); }
+@media (max-width: 350px) { #screen-intro #start-btn { font-size: 22px; gap: 5px; -webkit-text-stroke-width: 5px; } }
+
+/* 시작 화면 배경: 촛불 켜진 홀 + 조명 아래 원형 테이블. --hz = 바닥이 시작되는 높이. 질문 화면에는 안 나온다. */
+body { position: relative; overflow-x: clip; }
+.site-header, .home-link { position: relative; z-index: 1; }
+:root {
+  --hz: 206px;
+  --ch: clamp(132px, 17vw, 196px); /* 촛대 높이 */
+  --cx: clamp(-8px, calc(6vw - 32px), 110px); /* 촛대가 화면 끝에서 떨어진 거리 */
+  --hall: url("img/hall-light.svg");
+  --floor: url("img/floor-light.svg");
+  --wall: linear-gradient(180deg, #f6c3d2 0%, #fbdcdf 50%, #f3c6d3 100%);
+}
+html.test-dark {
+  --hall: url("img/hall-dark.svg");
+  --floor: url("img/floor-dark.svg");
+  --wall: linear-gradient(180deg, #12081a 0%, #2a0c24 50%, #3a0f2b 100%);
+}
+body:has(#screen-intro:not([hidden]))::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--hz) + 170px);
+  z-index: -1;
+  pointer-events: none;
+  background:
+    url("img/pieces.svg") center top calc(var(--hz) - 116px) / 330px 130px no-repeat,
+    url("img/table.svg") center top calc(var(--hz) - 12px) / 220px 60px no-repeat,
+    url("img/candles.svg") left var(--cx) top calc(var(--hz) + 22px - var(--ch)) / auto var(--ch) no-repeat,
+    url("img/candles.svg") right var(--cx) top calc(var(--hz) + 22px - var(--ch)) / auto var(--ch) no-repeat,
+    url("img/spot.svg") center top calc(var(--hz) - 206px) / 320px 230px no-repeat,
+    var(--hall) center top calc(var(--hz) - 112px) / 160px 112px repeat-x,
+    var(--floor) center top var(--hz) / 2400px 170px no-repeat,
+    var(--wall) center top / 100% var(--hz) no-repeat;
+  -webkit-mask-image: linear-gradient(#000 calc(var(--hz) + 6px), transparent calc(var(--hz) + 150px));
+  mask-image: linear-gradient(#000 calc(var(--hz) + 6px), transparent calc(var(--hz) + 150px));
 }

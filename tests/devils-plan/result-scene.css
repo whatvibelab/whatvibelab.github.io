@@ -1,0 +1,61 @@
+/* ==========================================================================
+   result-scene.css — 데빌스 플랜 결과 화면 배경 (dev.md #95)
+   희망편 = 시작 화면과 같은 홀 + 쏟아지는 금빛 조각, 절망편 = 달빛 드는 감옥 + 철창이 한 번 내려옴.
+   style.css 의 변수(--hz 등)를 쓴다. 빼고 싶으면 index.html 의 <link> 한 줄만 지우면 된다.
+   ========================================================================== */
+body:has(#screen-result:not([hidden]) .result-ending) { --hz: 262px; }
+body:has(#screen-result:not([hidden]) .result-ending)::before,
+body:has(#screen-result:not([hidden]) .result-ending)::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--hz) + 170px);
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(#000 calc(var(--hz) + 4px), transparent calc(var(--hz) + 130px));
+  mask-image: linear-gradient(#000 calc(var(--hz) + 4px), transparent calc(var(--hz) + 130px));
+}
+/* 희망편 */
+body:has(#screen-result:not([hidden]) .result-ending)::before {
+  background:
+    url("img/candles.svg") left var(--cx) top calc(var(--hz) + 14px - var(--ch)) / auto var(--ch) no-repeat,
+    url("img/candles.svg") right var(--cx) top calc(var(--hz) + 14px - var(--ch)) / auto var(--ch) no-repeat,
+    url("img/spot.svg") center top / 400px 290px no-repeat,
+    var(--hall) center top calc(var(--hz) - 112px) / 160px 112px repeat-x,
+    var(--floor) center top var(--hz) / 2400px 170px no-repeat,
+    var(--wall) center top / 100% var(--hz) no-repeat;
+}
+body:has(#screen-result:not([hidden]) .result-ending.is-good)::after {
+  background: url("img/piece-rain.svg") center top / 360px 280px repeat-x;
+  -webkit-mask-image: linear-gradient(transparent 92px, #000 118px, #000 calc(var(--hz) - 20px), transparent calc(var(--hz) + 14px));
+  mask-image: linear-gradient(transparent 92px, #000 118px, #000 calc(var(--hz) - 20px), transparent calc(var(--hz) + 14px));
+  animation: dp-rain 1.4s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+@keyframes dp-rain { from { transform: translateY(-90px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* 절망편: 감옥 */
+body:has(#screen-result:not([hidden]) .result-ending.is-bad)::before {
+  background:
+    linear-gradient(180deg, rgba(9, 8, 22, 0.85) 0, rgba(9, 8, 22, 0.1) 130px, rgba(9, 8, 22, 0.35) var(--hz), transparent var(--hz)),
+    url("img/cell-window.svg") center top calc(var(--hz) - 146px) / 130px 140px no-repeat,
+    radial-gradient(ellipse 260px 200px at 50% calc(var(--hz) - 70px), rgba(120, 160, 255, 0.5), transparent 100%),
+    linear-gradient(180deg, #14112a 0%, #171430 40%, #0a1428 100%) center top var(--hz) / 100% 170px no-repeat,
+    url("img/stone.svg") center top / 160px 96px;
+}
+body:has(#screen-result:not([hidden]) .result-ending.is-bad)::after {
+  height: var(--hz);
+  background: url("img/bars.svg") center bottom / 56px 180px repeat-x;
+  -webkit-mask-image: none;
+  mask-image: none;
+  animation: dp-bars 0.75s cubic-bezier(0.5, 0, 0.9, 0.6) 0.35s both;
+}
+@keyframes dp-bars { 0% { transform: translateY(-102%); } 70% { transform: none; } 82% { transform: translateY(-9px); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  body:has(#screen-result:not([hidden]) .result-ending)::after { animation: none !important; }
+}
+/* 밝은 화면의 절망편: 글씨가 어두우니 감옥을 바닥선에서 끝낸다 */
+html:not(.test-dark) body:has(#screen-result:not([hidden]) .result-ending.is-bad)::before {
+  -webkit-mask-image: linear-gradient(#000 calc(var(--hz) - 6px), transparent calc(var(--hz) + 16px));
+  mask-image: linear-gradient(#000 calc(var(--hz) - 6px), transparent calc(var(--hz) + 16px));
+}
+html:not(.test-dark) body:has(#screen-result:not([hidden]) .result-ending.is-bad) :is(.site-header nav a, .home-link) { color: #f1e8ff; }
