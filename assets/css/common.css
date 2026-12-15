@@ -320,6 +320,42 @@ button {
 
 /* "오늘의 무슨상"(dev.md #36) — 검색창 아래 작은 카드. 테스트마다 이모지·문구 길이가 달라
    로딩 시(hub.js가 다시 뽑을 때) 레이아웃이 흔들리지 않도록 최소 높이를 준다. */
+/* 테스트 모음 맨 위 큰 추천 카드 (dev.md #94) — 그림은 .art-{테스트 id} 로 테스트마다 따로 */
+.feature-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
+  min-height: 220px;
+  margin: 0 0 14px;
+  padding: 22px 24px;
+  border-radius: var(--radius-lg);
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  color: #fff;
+  overflow: hidden;
+  box-shadow: 0 14px 32px rgba(80, 40, 130, 0.28);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.feature-card[hidden] { display: none; }
+.feature-card:hover { transform: translateY(-2px); box-shadow: 0 18px 38px rgba(80, 40, 130, 0.36); }
+.feature-card:active { transform: scale(0.99); }
+.feature-label { padding: 4px 11px; border-radius: 999px; background: rgba(255, 255, 255, 0.92); color: #5b2f96; font-size: 12px; font-weight: 800; }
+.feature-title { font-family: "Jua", "Pretendard Variable", Pretendard, sans-serif; font-weight: 400; font-size: clamp(25px, 6.6vw, 34px); line-height: 1.2; word-break: keep-all; text-shadow: 0 2px 8px rgba(50, 20, 95, 0.6); }
+.feature-text { max-width: 420px; font-size: 14px; font-weight: 600; line-height: 1.5; word-break: keep-all; text-shadow: 0 1px 5px rgba(50, 20, 95, 0.75); }
+.feature-go { margin-top: 4px; padding: 10px 18px; border-radius: 999px; background: #fff; color: #5b2f96; font-size: 14px; font-weight: 800; box-shadow: 0 5px 14px rgba(50, 20, 95, 0.3); }
+.feature-card.art-gta-player {
+  background:
+    linear-gradient(90deg, rgba(74, 37, 131, 0.82) 0%, rgba(74, 37, 131, 0.6) 55%, rgba(74, 37, 131, 0) 92%),
+    url("../../tests/gta-player/img/palm-right.svg") right bottom / auto 100% no-repeat,
+    radial-gradient(circle at 74% 100%, #fff6e2 0, #ffe0b4 70px, transparent 72px) top / 100% calc(100% - 48px) no-repeat,
+    url("../../tests/gta-player/img/skyline.svg") right bottom 48px / 480px 60px repeat-x,
+    linear-gradient(180deg, #a98be0, #8f74d6) bottom / 100% 48px no-repeat,
+    linear-gradient(180deg, #b79af0 0%, #d3a8ee 34%, #f3b3d6 58%, #ffc9ae 78%);
+}
+@media (prefers-reduced-motion: reduce) { .feature-card, .feature-card:hover { transform: none; transition: none; } }
+
 .today-pick {
   display: flex;
   align-items: center;

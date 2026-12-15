@@ -190,6 +190,7 @@
     const clearBtn = document.getElementById("hub-search-clear");
     const status = document.getElementById("hub-search-status");
     const empty = document.getElementById("hub-search-empty");
+    const feature = document.getElementById("feature-card");
 
     // 초성만 있는 낱말은 낱말 단위로만 맞춘다(전체 글을 이어 붙여 찾으면 엉뚱한 글자 사이에서도 걸리므로).
     // 다만 제목은 붙여서도 맞춰 "ㅁㄹㅌㅌㅍ"처럼 여러 낱말을 이어 쓴 초성도 찾는다.
@@ -221,6 +222,7 @@
         if (ok) shown += 1;
       });
       clearBtn.hidden = !raw;
+      if (feature) feature.hidden = !!raw; // 검색 중에는 큰 추천 카드를 숨긴다
       if (!raw) {
         status.textContent = "";
         empty.hidden = true;

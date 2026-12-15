@@ -378,8 +378,11 @@ window.TESTS = [
   {
     id: "gta-player",
     emoji: "🚓",
-    color: "#d9efdf",
+    color: "#eadcfb",
     title: "나는 어떤 GTA 플레이어일까?",
+    // 테스트 모음 맨 위 큰 추천 카드(dev.md #94). 한 테스트에만 둔다 — 바꿀 때 이 블록을 새 테스트로 옮기고
+    // common.css 에 .feature-card.art-{id} 그림만 추가하면 된다.
+    feature: { label: "연구소 추천", text: "은행 털기, 추격전… 위기의 순간 선택이 희망편과 절망편을 갈라요" },
     subtitle: "은행 털기·추격전 속 선택으로 알아보는 희망편·절망편 GTA 플레이어 유형 테스트",
     path: "tests/gta-player/index.html",
     status: "live",

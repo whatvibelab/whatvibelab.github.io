@@ -4,18 +4,79 @@
    ========================================================================== */
 
 :root {
-  --bg: #f4f6f2;
+  /* 2026-12-15: 초록 → 노을빛 연보라·분홍 (dev.md #94) */
+  --bg: #faf5fd;
   --card-bg: #ffffff;
-  --text: #1f2a22;
-  --text-sub: #7f8c80;
-  --accent: #2f9e57;
-  --accent-dark: #1f7a40;
-  --accent-soft: #dcf2e3;
-  --border: #e2ebe4;
-  --shadow: 0 10px 26px rgba(0, 0, 0, 0.1);
+  --text: #2a1b40;
+  --text-sub: #6f5d88;
+  --accent: #8a4fd0;
+  --accent-dark: #6c35ad;
+  --accent-soft: #f0e2fb;
+  --border: #eadff3;
+  --shadow: 0 10px 26px rgba(90, 40, 130, 0.12);
 }
 
 .intro-emoji,
 .result-emoji {
   filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.16));
+}
+
+/* 시작 버튼 = 노을 진 바닷가 도시 (dev.md #94, 2026-12-15 woody: "연보라 그라데이션 + 야자수, 분위기만 오마주").
+   그림(img/*.svg)은 전부 직접 그린 것 — 게임 원본 이미지·로고·인물은 쓰지 않는다. */
+#screen-intro #start-btn {
+  --accent: #a97be0; /* 버튼 둘레 빛(공용 start-pulse)도 연보라로 */
+  min-height: 132px;
+  border-radius: 26px;
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  color: #fff;
+  -webkit-text-stroke: 6px #4a2583;
+  paint-order: stroke fill;
+  background:
+    url("img/palm-left.svg") left bottom / auto 100% no-repeat,
+    url("img/palm-right.svg") right bottom / auto 100% no-repeat,
+    url("img/city.svg") center bottom / auto 100% no-repeat,
+    linear-gradient(180deg, #b79af0 0%, #d3a8ee 38%, #f3b3d6 66%, #ffc9ae 100%);
+}
+#screen-intro #start-btn:hover { filter: brightness(1.05) saturate(1.08); }
+@media (max-width: 350px) { #screen-intro #start-btn { font-size: 22px; gap: 5px; -webkit-text-stroke-width: 5px; } } /* 아주 좁은 화면에서도 한 줄로 */
+
+/* ---- 시작 화면 배경: 위쪽은 노을 바닷가, 아래로 갈수록 원래 바탕색 (dev.md #94 1번) ----
+   --hz = 수평선 높이(화면 맨 위부터). 질문 화면에서는 안 나온다(읽기 편하게). */
+body { position: relative; overflow-x: clip; }
+.site-header, .home-link { position: relative; z-index: 1; }
+:root {
+  --hz: 212px;
+  --ph: clamp(196px, 24vw, 320px); /* 야자수 높이 */
+  --px: clamp(-26px, calc((100vw - 700px) / 20 - 26px), 0px); /* 폰에서는 화면 밖으로 조금 나가게, PC에서는 화면 끝에 딱 붙게 */
+  --palm-l: url("img/palm-left-day.svg"); /* 배경용은 밑동이 서서히 사라지는 그림 */
+  --palm-r: url("img/palm-right-day.svg");
+  --city: url("img/skyline.svg");
+  --sun: radial-gradient(circle at 50% 100%, #fffaf0 0, #ffe2b8 82px, rgba(255, 226, 184, 0.45) 84px, transparent 150px);
+  --sky: linear-gradient(180deg, #c3a9f5 0%, #dcb2ef 45%, #f7bcd8 78%, #ffd2b6 100%);
+  --sea: linear-gradient(180deg, #d0aaf0 0%, #e9d3f8 45%, #faf5fd 100%);
+}
+html.test-dark {
+  --palm-l: url("img/palm-left-night.svg");
+  --palm-r: url("img/palm-right-night.svg");
+  --city: url("img/skyline-dusk.svg");
+  --sun: radial-gradient(circle at 50% 100%, #ffe9c4 0, #ffb37f 82px, rgba(255, 170, 130, 0.4) 84px, transparent 170px);
+  --sky: linear-gradient(180deg, #2c1a5e 0%, #5d3494 42%, #b4589f 76%, #f08d86 100%);
+  --sea: linear-gradient(180deg, #54318c 0%, #24194f 45%, #0a1428 100%);
+}
+body:has(#screen-intro:not([hidden]))::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--hz) + 270px);
+  z-index: -1;
+  pointer-events: none;
+  background:
+    var(--palm-l) left var(--px) top calc(var(--hz) + 58px - var(--ph)) / auto var(--ph) no-repeat,
+    var(--palm-r) right var(--px) top calc(var(--hz) + 58px - var(--ph)) / auto var(--ph) no-repeat,
+    var(--city) center top calc(var(--hz) - 70px) / 560px 70px repeat-x,
+    var(--sun) center top / 100% var(--hz) no-repeat,
+    var(--sky) center top / 100% var(--hz) no-repeat,
+    var(--sea) center top var(--hz) / 100% 270px no-repeat;
+  -webkit-mask-image: linear-gradient(#000 calc(var(--hz) + 10px), transparent);
+  mask-image: linear-gradient(#000 calc(var(--hz) + 10px), transparent);
 }

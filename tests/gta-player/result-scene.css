@@ -1,0 +1,52 @@
+/* ==========================================================================
+   result-scene.css — GTA 결과 화면 배경 (dev.md #94 3번)
+   희망편 = 시작 화면과 같은 노을, 절망편 = 같은 도시의 밤 + 빨강·파랑 사이렌 불빛.
+   style.css 의 변수(--hz 등)를 쓴다. 빼고 싶으면 index.html 의 <link> 한 줄만 지우면 된다.
+   ========================================================================== */
+body:has(#screen-result:not([hidden]) .result-ending)::before,
+body:has(#screen-result:not([hidden]) .result-ending.is-bad)::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--hz) + 270px);
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(#000 calc(var(--hz) + 6px), transparent);
+  mask-image: linear-gradient(#000 calc(var(--hz) + 6px), transparent);
+}
+body:has(#screen-result:not([hidden]) .result-ending)::before {
+  background:
+    var(--palm-l) left var(--px) top calc(var(--hz) + 58px - var(--ph)) / auto var(--ph) no-repeat,
+    var(--palm-r) right var(--px) top calc(var(--hz) + 58px - var(--ph)) / auto var(--ph) no-repeat,
+    var(--city) center top calc(var(--hz) - 70px) / 560px 70px repeat-x,
+    var(--sun) center top / 100% var(--hz) no-repeat,
+    var(--sky) center top / 100% var(--hz) no-repeat,
+    var(--sea) center top var(--hz) / 100% 270px no-repeat;
+}
+body:has(#screen-result:not([hidden]) .result-ending) { --hz: 258px; }
+
+/* 절망편: 밤 + 사이렌 */
+body:has(#screen-result:not([hidden]) .result-ending.is-bad) {
+  --palm-l: url("img/palm-left-night.svg");
+  --palm-r: url("img/palm-right-night.svg");
+  --city: url("img/skyline-night.svg");
+  --sun: linear-gradient(transparent, transparent);
+  --sky: linear-gradient(180deg, #0d0a28 0%, #23164d 48%, #4d2460 80%, #7a3358 100%);
+  --sea: linear-gradient(180deg, #2b1a52 0%, #161338 45%, #0a1428 100%);
+}
+body:has(#screen-result:not([hidden]) .result-ending.is-bad)::after {
+  background:
+    radial-gradient(ellipse 46% 150px at 14% var(--hz), rgba(255, 52, 72, 0.75), transparent 100%),
+    radial-gradient(ellipse 46% 150px at 86% var(--hz), rgba(52, 110, 255, 0.8), transparent 100%);
+  animation: gta-siren 2.8s ease-in-out infinite; /* 천천히 밝아졌다 어두워짐(깜빡임 아님 — 눈부심·광과민 배려) */
+}
+@keyframes gta-siren { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { body:has(.result-ending.is-bad)::after { animation: none !important; } }
+
+/* 밝은 화면의 절망편: 글씨가 어두우니 밤 풍경을 수평선 바로 아래에서 끝낸다 */
+html:not(.test-dark) body:has(#screen-result:not([hidden]) .result-ending.is-bad)::before,
+html:not(.test-dark) body:has(#screen-result:not([hidden]) .result-ending.is-bad)::after {
+  -webkit-mask-image: linear-gradient(#000 calc(var(--hz) - 4px), transparent calc(var(--hz) + 22px));
+  mask-image: linear-gradient(#000 calc(var(--hz) - 4px), transparent calc(var(--hz) + 22px));
+}
+html:not(.test-dark) body:has(#screen-result:not([hidden]) .result-ending.is-bad) :is(.site-header nav a, .home-link) { color: #f1e8ff; }
