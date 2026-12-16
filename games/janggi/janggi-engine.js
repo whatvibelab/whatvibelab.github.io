@@ -214,6 +214,7 @@
     };
 
     function qs(side, alpha, beta, ply) {
+      if (opts.naive) return evaluate(b) * side;
       if ((++nodes & 2047) === 0 && Date.now() > deadline) throw new Abort();
       const stand = evaluate(b) * side;
       if (stand >= beta) return stand;
@@ -290,6 +291,7 @@
       let v = scores.get(m);
       if (seen[keyAfter(b, side, m)]) v -= 60;
       if (noise && Math.abs(v) < MATE - 1000) v += rnd() * noise;
+      if (opts.miss && b[m % 90]) v -= 5000; // 잡을 수 있는 걸 못 봄
       if (v > bestV) { bestV = v; best = m; }
     }
     return { move: best, score: scores.get(best), depth: done, nodes };
@@ -306,12 +308,14 @@
     return k;
   }
 
-  // 난이도: 1 입문 · 2 보통 · 3 고수
-  // 입문(2026-12-13 woody "너무 어렵다"): 1수 앞만 읽고, 흔들림을 크게(마·포 정도는 놓침), 4번 중 1번은 아무 수나 둔다
+  // 난이도 번호 = 컴퓨터 세기(랭킹 판 번호와 같아서 바꾸지 않는다): 4 입문 · 5 중급 · 1 고급(옛 입문) · 2 지옥(옛 보통) · 3 힌트 전용(옛 고수) — dev.md #100
+  // 1번(2026-12-13 woody "너무 어렵다"): 1수 앞만 읽고, 흔들림을 크게(마·포 정도는 놓침), 4번 중 1번은 아무 수나 둔다
   const LEVELS = {
     1: { depth: 1, timeMs: 300, noise: 650, blunder: 0.25 },
     2: { depth: 3, timeMs: 1200, noise: 40 },
     3: { depth: 6, timeMs: 1800, noise: 0 },
+    4: { depth: 1, timeMs: 300, noise: 750, blunder: 0.32, naive: 0.65, miss: 0.35 },
+    5: { depth: 1, timeMs: 300, noise: 680, blunder: 0.28, naive: 0.3, miss: 0.16 },
   };
   function think(board, side, level, seen) {
     const b = Int8Array.from(board);
@@ -320,7 +324,7 @@
       const ms = legalMoves(b, side);
       if (ms.length) return { move: ms[Math.floor(Math.random() * ms.length)], score: 0, depth: 0 };
     }
-    return search(b, side, { depth: o.depth, timeMs: o.timeMs, noise: o.noise, seen: seen || {} });
+    return search(b, side, { depth: o.depth, timeMs: o.timeMs, noise: o.noise, seen: seen || {}, naive: Math.random() < (o.naive || 0), miss: Math.random() < (o.miss || 0) });
   }
 
   const api = { K, A, E, H, R, C, P, PASS, POINTS, SETUPS, initialBoard, gen, legalMoves, inCheck, points, evaluate, think, key, inPal, row, col };

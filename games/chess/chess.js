@@ -10,13 +10,13 @@
   const GLYPH = { 1: "♟︎", 2: "♞︎", 3: "♝︎", 4: "♜︎", 5: "♛︎", 6: "♚︎" };
   const NAME = { 1: "폰", 2: "나이트", 3: "비숍", 4: "룩", 5: "퀸", 6: "킹" };
   const PTS = { 1: 1, 2: 3, 3: 3, 4: 5, 5: 9, 6: 0 };
-  const LEVEL_NAME = { 1: "입문", 2: "보통", 3: "고수" };
+  const LV = window.WVLLevels, LEVEL_NAME = LV.name; // 난이도 이름·순서 = game-rank.js
   const SIDE_NAME = { 1: "백", "-1": "흑" };
   const STORE = "wvl-chess", STATS = "wvl-chess-stats";
   const tak = () => W.tak({ tone: 1500, thump: 210 });
 
   // ---------- 상태 ----------
-  const opt = { player: 1, level: 2 };
+  const opt = { player: 1, level: LV.def };
   let g = null; // { player, level, moves: [], over, undos, hints, startedAt, endMs }
   let pos, seen, caps, lastMove = -1;
   let sel = -1, targets = [], thinking = false, reqId = 0, phase = "setup";
@@ -214,7 +214,7 @@
   // ---------- 컴퓨터 ----------
   let worker = null, pending = null, thinkStart = 0;
   try {
-    worker = new Worker("chess-engine.js");
+    worker = new Worker("chess-engine.js?v=20");
     worker.onmessage = (e) => onThink(e.data);
     worker.onerror = () => { worker = null; if (pending) thinkHere(); };
   } catch (e) { worker = null; }
@@ -329,7 +329,7 @@
     thinking = true;
     thinkStart = Date.now();
     renderStatus();
-    ask(Math.max(2, g.level), "hint");
+    ask(LV.hint, "hint");
   });
   W.armButton($("#btn-resign"), "정말 기권?", () => true, () => {
     if (!g || g.over) return;
@@ -390,7 +390,7 @@
   }
   function renderStats() {
     const s = W.store.get(STATS) || {};
-    $("#stats").innerHTML = [1, 2, 3].map((lv) => {
+    $("#stats").innerHTML = LV.order.map((lv) => {
       const r = s[lv] || { w: 0, l: 0, d: 0 };
       return `<span><b>${LEVEL_NAME[lv]}</b> ${r.w}승 ${r.d || 0}무 ${r.l}패</span>`;
     }).join("");
@@ -426,8 +426,8 @@
     const extra = [g.undos ? `무르기 ${g.undos}번` : "", g.hints ? `힌트 ${g.hints}번` : ""].filter(Boolean).join(" · ");
     $("#res-sub").textContent = `${WHY[o.reason](win)} · ${n}수${extra ? " · " + extra : ""}`;
     renderResRank();
-    $("#res-up").hidden = !(win && g.level < 3);
-    $("#res-down").hidden = !(o.result === "lose" && g.level > 1);
+    $("#res-up").hidden = !(win && LV.step(g.level, 1));
+    $("#res-down").hidden = !(o.result === "lose" && LV.step(g.level, -1));
     $("#result").hidden = false;
   }
   function hideResult() { $("#result").hidden = true; }
@@ -454,8 +454,8 @@
   }, 500);
 
   $("#res-again").addEventListener("click", newGame);
-  $("#res-up").addEventListener("click", () => { opt.level = Math.min(3, g.level + 1); syncLevel(); newGame(); });
-  $("#res-down").addEventListener("click", () => { opt.level = Math.max(1, g.level - 1); syncLevel(); newGame(); });
+  $("#res-up").addEventListener("click", () => { opt.level = LV.step(g.level, 1) || g.level; syncLevel(); newGame(); });
+  $("#res-down").addEventListener("click", () => { opt.level = LV.step(g.level, -1) || g.level; syncLevel(); newGame(); });
   $("#res-close").addEventListener("click", hideResult);
   $("#res-setup").addEventListener("click", () => { enterSetup(); $("#setup").scrollIntoView({ behavior: "smooth", block: "start" }); });
   $("#res-share").addEventListener("click", async () => {
@@ -470,6 +470,7 @@
   // ---------- 시작 ----------
   const saved = W.store.get(STORE);
   if (saved && saved.opt) Object.assign(opt, saved.opt);
+  LV.fix(opt);
   chips("#side-chips", "player");
   const syncLevel = chips("#level-chips", "level");
   if (saved && saved.g && Array.isArray(saved.g.moves)) {

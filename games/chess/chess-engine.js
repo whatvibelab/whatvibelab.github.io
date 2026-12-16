@@ -249,6 +249,7 @@
       return idx.map((i) => ms[i]);
     }
     function quiesce(p, alpha, beta, ply) {
+      if (opts.naive) return evaluate(p);
       if ((++nodes & 2047) === 0 && Date.now() > deadline) throw new Abort();
       const stand = evaluate(p);
       if (stand >= beta) return stand;
@@ -320,16 +321,20 @@
     for (const m of root) {
       let v = scores.get(m);
       if (noise && Math.abs(v) < MATE - 1000) v += rnd() * noise;
+      if (opts.miss && pos.b[mTo(m)]) v -= 5000; // 잡을 수 있는 걸 못 봄
       if (v > bestV) { bestV = v; best = m; }
     }
     return { move: best, score: scores.get(best), depth: done, nodes };
   }
 
-  // 난이도: 1 입문 · 2 보통 · 3 고수 (입문은 장기처럼 1수 앞만 + 크게 흔들림 + 4번 중 1번 아무 수)
+  // 난이도 번호 = 컴퓨터 세기(랭킹 판 번호와 같아서 바꾸지 않는다): 4 입문 · 5 중급 · 1 고급(옛 입문) · 2 지옥(옛 보통) · 3 힌트 전용(옛 고수) — dev.md #100
+  // (1번은 장기처럼 1수 앞만 + 크게 흔들림 + 4번 중 1번 아무 수)
   const LEVELS = {
     1: { depth: 1, timeMs: 300, noise: 300, blunder: 0.25 },
     2: { depth: 3, timeMs: 1200, noise: 35 },
     3: { depth: 5, timeMs: 2000, noise: 0 },
+    4: { depth: 1, timeMs: 300, noise: 380, blunder: 0.35, naive: 0.8, miss: 0.5 },
+    5: { depth: 1, timeMs: 300, noise: 330, blunder: 0.3, naive: 0.4, miss: 0.25 },
   };
   function think(pos, level, seen) {
     const o = LEVELS[level] || LEVELS[2];
@@ -343,7 +348,7 @@
         return { move: pool[Math.floor(Math.random() * pool.length)], score: 0, depth: 0 };
       }
     }
-    return search(p, { depth: o.depth, timeMs: o.timeMs, noise: o.noise, seen: seen || {} });
+    return search(p, { depth: o.depth, timeMs: o.timeMs, noise: o.noise, seen: seen || {}, naive: Math.random() < (o.naive || 0), miss: Math.random() < (o.miss || 0) });
   }
 
   const api = { P, N, B, R, Q, K, VAL, MATE, initial, gen, make, legalMoves, inCheck, attacked, status, key, material, evaluate, think, row, col, mv, mFrom, mTo, mPromo };

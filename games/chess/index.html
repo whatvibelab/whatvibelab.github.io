@@ -17,7 +17,7 @@
     document.documentElement.dataset.theme = t;
   })();
 </script>
-<link rel="stylesheet" href="../../assets/css/game.css" />
+<link rel="stylesheet" href="../../assets/css/game.css?v=20" />
 <style>
   /* 체스만 쓰는 것: 파란 체스판·기물 (공용 화면은 assets/css/game.css) */
   :root { --lt: #eaf2fd; --dk: #7ea6db; --frame: #2f5fa8; --coord: #dfeaff; --wp: #ffffff; --wp-edge: #1b2a45; --bp: #1b2440; --bp-edge: #e9f1ff; }
@@ -84,7 +84,7 @@
   <section class="hero">
     <span class="eyebrow">인터넷 체스 · 컴퓨터 체스 · 다운로드 없이</span>
     <h1>무료 <span class="hl">체스 게임</span></h1>
-    <p class="lead">다운로드도 회원가입도 없이 인터넷에서 바로 두는 체스예요. 초보부터 고수까지 컴퓨터 실력을 고르고, 백이나 흑으로 대국을 시작해 보세요.</p>
+    <p class="lead">다운로드도 회원가입도 없이 인터넷에서 바로 두는 체스예요. 입문부터 지옥까지 컴퓨터 난이도를 고르고, 백이나 흑으로 대국을 시작해 보세요.</p>
   </section>
 
   <div class="card setup" id="setup">
@@ -100,9 +100,10 @@
       <div>
         <div class="q-title">컴퓨터 실력</div>
         <div class="chips" id="level-chips">
-          <button class="chip" type="button" data-v="1" aria-pressed="false">🐣 입문</button>
-          <button class="chip" type="button" data-v="2" aria-pressed="true">🙂 보통</button>
-          <button class="chip" type="button" data-v="3" aria-pressed="false">🧠 고수</button>
+          <button class="chip" type="button" data-v="4" aria-pressed="true">🐣 입문</button>
+          <button class="chip" type="button" data-v="5" aria-pressed="false">🙂 중급</button>
+          <button class="chip" type="button" data-v="1" aria-pressed="false">🧠 고급</button>
+          <button class="chip" type="button" data-v="2" aria-pressed="false">🔥 지옥</button>
         </div>
       </div>
       <div class="full">
@@ -179,9 +180,10 @@
         <button class="chip" type="button" data-v="wins" aria-pressed="false">🏆 승리 수</button>
       </div>
       <div class="chips" id="rank-level">
-        <button class="chip" type="button" data-v="1" aria-pressed="false">🐣 입문</button>
-        <button class="chip" type="button" data-v="2" aria-pressed="true">🙂 보통</button>
-        <button class="chip" type="button" data-v="3" aria-pressed="false">🧠 고수</button>
+        <button class="chip" type="button" data-v="4" aria-pressed="true">🐣 입문</button>
+        <button class="chip" type="button" data-v="5" aria-pressed="false">🙂 중급</button>
+        <button class="chip" type="button" data-v="1" aria-pressed="false">🧠 고급</button>
+        <button class="chip" type="button" data-v="2" aria-pressed="false">🔥 지옥</button>
       </div>
     </div>
     <p class="rank-desc" id="rank-desc"></p>
@@ -215,7 +217,7 @@
 
   <section class="faq">
     <h2>자주 묻는 질문</h2>
-    <details><summary>컴퓨터는 얼마나 잘 두나요?</summary><p>입문은 바로 앞 한 수만 보고 자주 엉뚱한 수를 두는, 체스를 처음 배우는 사람도 이길 수 있는 수준이에요. 보통은 기물을 잘 지키고 잡는 수준, 고수는 몇 수 앞까지 읽어서 체크메이트를 노리는 수준이에요. 모든 계산은 내 휴대폰·컴퓨터 브라우저 안에서 하고, 고수는 한 수에 최대 2초 정도 생각해요.</p></details>
+    <details><summary>컴퓨터는 얼마나 잘 두나요?</summary><p>입문은 체스 규칙을 막 익힌 사람이 상대하기 좋은 수준이에요. 바로 앞만 보고 두고, 잡을 수 있는 기물도 자주 놓쳐요. 중급은 그보다 실수가 적고, 고급은 잡을 수 있는 기물을 잘 놓치지 않아요. 지옥은 몇 수 앞까지 읽어서 체크메이트를 노려요. 모든 계산은 내 휴대폰·컴퓨터 브라우저 안에서 하고, 지옥은 한 수에 최대 1초 남짓 생각해요.</p></details>
     <details><summary>비기는 경우는 언제인가요?</summary><p>둘 차례인데 체크도 아니면서 둘 수 있는 수가 없을 때(스테일메이트), 같은 국면이 세 번 나왔을 때, 50수 동안 아무것도 잡지 않고 폰도 움직이지 않았을 때, 남은 기물로는 체크메이트가 불가능할 때(킹끼리만 남은 경우 등) 비겨요.</p></details>
     <details><summary>폰이 끝 줄에 닿으면 어떻게 하나요?</summary><p>판 위에 퀸·룩·비숍·나이트를 고르는 창이 떠요. 대부분은 가장 센 퀸을 고르면 돼요.</p></details>
     <details><summary>랭킹은 어떻게 올라가나요?</summary><p>컴퓨터를 이기면 자동으로 랭킹에 올라가요. 타임어택은 난이도별로 대국을 시작해서 체크메이트로 이길 때까지 걸린 시간이 짧은 순서, 승리 수는 난이도별로 이긴 판이 많은 순서예요. 무르기나 힌트를 한 번이라도 쓴 판은 랭킹에 올라가지 않아요.</p></details>
@@ -228,10 +230,10 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="../../assets/js/firebase-config.js"></script>
-<script src="../../assets/js/game-rank.js"></script>
-<script src="../../assets/js/game-common.js"></script>
-<script src="chess-engine.js"></script>
-<script src="chess.js"></script>
+<script src="../../assets/js/game-rank.js?v=20"></script>
+<script src="../../assets/js/game-common.js?v=20"></script>
+<script src="chess-engine.js?v=20"></script>
+<script src="chess.js?v=20"></script>
 <script src="../../assets/js/ad-config.js"></script>
 <script src="../../assets/js/ads.js"></script>
 </body>

@@ -13,13 +13,13 @@
     hanja: { 1: ["楚", "漢"], 2: "士", 3: "象", 4: "馬", 5: "車", 6: "包", 7: ["卒", "兵"] },
   };
   const KO = { 1: "궁", 2: "사", 3: "상", 4: "마", 5: "차", 6: "포", 7: "졸" };
-  const LEVEL_NAME = { 1: "입문", 2: "보통", 3: "고수" };
+  const LV = window.WVLLevels, LEVEL_NAME = LV.name; // 난이도 이름·순서 = game-rank.js
   const SIDE_NAME = { 1: "초", "-1": "한" };
   const MAX_PLY = 200; // 200수가 넘으면 점수로 판정 (한은 덤 1.5점)
   const STORE = "wvl-janggi", STATS = "wvl-janggi-stats";
 
   // ---------- 상태 ----------
-  const opt = { player: 1, level: 2, setup: 0, hanja: true }; // 고른 설정 (다음 대국에 적용)
+  const opt = { player: 1, level: LV.def, setup: 0, hanja: true }; // 고른 설정 (다음 대국에 적용)
   let g = null; // 지금 대국: { player, level, cho, han, moves: [], over: null, undos }
   let board, side, caps; // moves 를 처음부터 다시 둬서 만든다
   let sel = -1, targets = [], thinking = false, reqId = 0, lastMove = -1;
@@ -369,7 +369,7 @@
   // ---------- 컴퓨터 ----------
   let worker = null;
   try {
-    worker = new Worker("janggi-engine.js");
+    worker = new Worker("janggi-engine.js?v=20");
     worker.onmessage = (e) => onThink(e.data);
     worker.onerror = () => { worker = null; if (thinking) thinkHere(); };
   } catch (e) { worker = null; }
@@ -564,7 +564,7 @@
   }
   function renderStats() {
     const s = store.get(STATS) || {};
-    $("#stats").innerHTML = [1, 2, 3]
+    $("#stats").innerHTML = LV.order
       .map((lv) => {
         const r = s[lv] || { w: 0, l: 0 };
         return `<span><b>${LEVEL_NAME[lv]}</b> ${r.w}승 ${r.l}패</span>`;
@@ -599,8 +599,8 @@
     $("#res-title").textContent = win ? `${LEVEL_NAME[g.level]} 컴퓨터를 이겼어요!` : `${LEVEL_NAME[g.level]} 컴퓨터에게 졌어요`;
     $("#res-sub").textContent = `${why} · ${n}수${g.undos ? ` · 무르기 ${g.undos}번` : ""}`;
     renderResRank();
-    $("#res-up").hidden = !(win && g.level < 3);
-    $("#res-down").hidden = !(!win && g.level > 1);
+    $("#res-up").hidden = !(win && LV.step(g.level, 1));
+    $("#res-down").hidden = !(!win && LV.step(g.level, -1));
     $("#result").hidden = false;
   }
   function hideResult() { $("#result").hidden = true; }
@@ -628,8 +628,8 @@
   }, 500);
 
   $("#res-again").addEventListener("click", newGame);
-  $("#res-up").addEventListener("click", () => { opt.level = Math.min(3, g.level + 1); syncLevel(); newGame(); });
-  $("#res-down").addEventListener("click", () => { opt.level = Math.max(1, g.level - 1); syncLevel(); newGame(); });
+  $("#res-up").addEventListener("click", () => { opt.level = LV.step(g.level, 1) || g.level; syncLevel(); newGame(); });
+  $("#res-down").addEventListener("click", () => { opt.level = LV.step(g.level, -1) || g.level; syncLevel(); newGame(); });
   $("#res-close").addEventListener("click", hideResult);
   $("#res-setup").addEventListener("click", () => { enterSetup(); $("#setup").scrollIntoView({ behavior: "smooth", block: "start" }); });
   $("#res-share").addEventListener("click", async () => {
@@ -668,6 +668,7 @@
   // ---------- 시작 ----------
   const saved = store.get(STORE);
   if (saved && saved.opt) Object.assign(opt, saved.opt);
+  LV.fix(opt);
   chips("#side-chips", "player", Number);
   const syncLevel = chips("#level-chips", "level", Number);
   chips("#setup-chips", "setup", Number);

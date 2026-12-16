@@ -188,3 +188,7 @@ body.phase-setup .newbar { display: none; }
 .faq p { color: var(--ink-sub); font-size: 14px; line-height: 1.7; margin: 8px 0 2px; }
 .foot { text-align: center; font-size: 13px; color: var(--ink-sub); margin-top: 30px; display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 8px; }
 .foot a { color: var(--ink-sub); }
+
+/* 난이도 네 개는 좁은 곳(휴대폰, 넓은 화면의 옆 랭킹 판)에서도 한 줄에 */
+@media (max-width: 480px) { #level-chips, #rank-level { display: grid; grid-template-columns: repeat(4, 1fr); } #level-chips .chip, #rank-level .chip { padding: 9px 2px; font-size: 13px; white-space: nowrap; } }
+@media (min-width: 1300px) { #rank-level { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; } #rank-level .chip { padding: 7px 0; font-size: 12px; white-space: nowrap; } }

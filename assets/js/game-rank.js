@@ -9,6 +9,21 @@
  * 쓰는 법: WVLRank.getNick() / WVLRank.setNick(name) / WVLRank.submitWin(game, level, { ms, moves, timed })
  *          WVLRank.top(game, level, "time" | "wins", n) → { rows: [{ uid, nick, ms?, moves?, wins? }], me: uid|null }
  */
+/* 난이도 이름·순서 — 모든 게임 공용 (planning/dev.md #100).
+ * 번호는 컴퓨터 세기이자 랭킹 판·전적 번호라서 바꾸지 않는다: 4 입문 · 5 중급 · 1 고급(옛 입문) · 2 지옥(옛 보통) · 3 힌트 전용(옛 고수) */
+(function () {
+  "use strict";
+  const order = [4, 5, 1, 2], def = 4;
+  window.WVLLevels = {
+    order, def, hint: 3,
+    name: { 4: "입문", 5: "중급", 1: "고급", 2: "지옥", 3: "옛 고수" },
+    // 한 단계 위(+1)/아래(-1) 난이도. 없으면 null
+    step(lv, d) { const i = order.indexOf(lv); return order[(i < 0 ? order.length : i) + d] || null; },
+    // 이름이 바뀌기 전에 저장된 설정이면 기본 난이도부터 다시 고르게 한다
+    fix(opt) { if (opt.lv !== 1) { opt.level = def; opt.lv = 1; } },
+  };
+})();
+
 (function () {
   "use strict";
   const SDK = "https://www.gstatic.com/firebasejs/10.12.2/";
@@ -153,7 +168,7 @@
 
   /* ---------- 게임 페이지 공용 화면: 닉네임 위젯 · 랭킹 판 · 결과 창 한 줄 ----------
    * 필요한 마크업: .nick-widget(여러 개 가능), #rank > #rank-kind/#rank-level 칩, #rank-desc, #rank-list, 판 #board
-   * opts: { game, levelName: {1:"입문",...}, timeDesc, toast(msg) }
+   * opts: { game, levelName: WVLLevels.name, timeDesc, toast(msg) }
    * 반환: { load(), submit(g, { ms, moves, timed }, after), line(g) → { text, ok } | null }
    *   g 는 게임 상태 객체(g.level, g.undos, g.endMs 를 읽고 g.rank 에 결과를 적는다)
    */
@@ -186,7 +201,7 @@
     });
     syncNick();
 
-    const rk = { kind: "time", level: 2 };
+    const rk = { kind: "time", level: window.WVLLevels.def };
     const DESC = { time: opts.timeDesc || "가장 빨리 이긴 기록이에요 (대국 시작부터, 무르기 없이). 사람마다 최고 기록 하나.", wins: "이긴 판이 많은 순서예요 (무르기 없이 이긴 판만)." };
     function chips(id, key, parse) {
       const box = $(id);

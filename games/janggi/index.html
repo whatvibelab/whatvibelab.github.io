@@ -17,7 +17,7 @@
     document.documentElement.dataset.theme = t;
   })();
 </script>
-<link rel="stylesheet" href="../../assets/css/game.css" />
+<link rel="stylesheet" href="../../assets/css/game.css?v=20" />
 <style>
   /* 장기만 쓰는 것: 나무 판·팔각 기물 (공용 화면은 assets/css/game.css) */
   :root { --wood: #f2d7a0; --wood-edge: #d9b36b; --grid: #6b4a1f; --piece: #fff8ea; --piece-edge: #b98d4a; --cho: #1658c4; --han: #cf2f27; }
@@ -72,7 +72,7 @@
   <section class="hero">
     <span class="eyebrow">인터넷 장기 · 컴퓨터 장기 · 다운로드 없이</span>
     <h1>무료 <span class="hl">장기 게임</span></h1>
-    <p class="lead">다운로드도 회원가입도 없이 인터넷에서 바로 두는 장기예요. 초보부터 고수까지 컴퓨터 실력을 고르고, 내 상차림으로 대국을 시작해 보세요.</p>
+    <p class="lead">다운로드도 회원가입도 없이 인터넷에서 바로 두는 장기예요. 입문부터 지옥까지 컴퓨터 난이도를 고르고, 내 상차림으로 대국을 시작해 보세요.</p>
   </section>
 
   <div class="card setup" id="setup">
@@ -88,9 +88,10 @@
       <div>
         <div class="q-title">컴퓨터 실력</div>
         <div class="chips" id="level-chips">
-          <button class="chip" type="button" data-v="1" aria-pressed="false">🐣 입문</button>
-          <button class="chip" type="button" data-v="2" aria-pressed="true">🙂 보통</button>
-          <button class="chip" type="button" data-v="3" aria-pressed="false">🧠 고수</button>
+          <button class="chip" type="button" data-v="4" aria-pressed="true">🐣 입문</button>
+          <button class="chip" type="button" data-v="5" aria-pressed="false">🙂 중급</button>
+          <button class="chip" type="button" data-v="1" aria-pressed="false">🧠 고급</button>
+          <button class="chip" type="button" data-v="2" aria-pressed="false">🔥 지옥</button>
         </div>
       </div>
       <div class="full">
@@ -169,9 +170,10 @@
         <button class="chip" type="button" data-v="wins" aria-pressed="false">🏆 승리 수</button>
       </div>
       <div class="chips" id="rank-level">
-        <button class="chip" type="button" data-v="1" aria-pressed="false">🐣 입문</button>
-        <button class="chip" type="button" data-v="2" aria-pressed="true">🙂 보통</button>
-        <button class="chip" type="button" data-v="3" aria-pressed="false">🧠 고수</button>
+        <button class="chip" type="button" data-v="4" aria-pressed="true">🐣 입문</button>
+        <button class="chip" type="button" data-v="5" aria-pressed="false">🙂 중급</button>
+        <button class="chip" type="button" data-v="1" aria-pressed="false">🧠 고급</button>
+        <button class="chip" type="button" data-v="2" aria-pressed="false">🔥 지옥</button>
       </div>
     </div>
     <p class="rank-desc" id="rank-desc"></p>
@@ -205,7 +207,7 @@
 
   <section class="faq">
     <h2>자주 묻는 질문</h2>
-    <details><summary>컴퓨터는 얼마나 잘 두나요?</summary><p>입문은 바로 앞 한 수만 보고 자주 엉뚱한 수를 두는, 장기를 처음 배우는 사람도 이길 수 있는 수준, 보통은 기물을 잘 지키고 잘 잡는 수준, 고수는 몇 수 앞까지 읽어서 외통을 노리는 수준이에요. 모든 계산은 내 휴대폰·컴퓨터 브라우저 안에서 하고, 고수는 한 수에 최대 2초 정도 생각해요.</p></details>
+    <details><summary>컴퓨터는 얼마나 잘 두나요?</summary><p>입문은 장기 규칙을 막 익힌 사람이 상대하기 좋은 수준이에요. 바로 앞만 보고 두고, 잡을 수 있는 말도 자주 놓쳐요. 중급은 그보다 실수가 적고, 고급은 잡을 수 있는 말을 잘 놓치지 않아요. 지옥은 몇 수 앞까지 읽어서 외통을 노려요. 모든 계산은 내 휴대폰·컴퓨터 브라우저 안에서 하고, 지옥은 한 수에 최대 1초 남짓 생각해요.</p></details>
     <details><summary>상차림이 뭐예요?</summary><p>대국을 시작하기 전에 마와 상의 자리를 정하는 거예요. 내 쪽에서 볼 때 왼쪽부터 '마상마상', '상마상마', '마상상마', '상마마상' 네 가지 중에 고를 수 있어요. 컴퓨터는 매번 무작위로 골라요.</p></details>
     <details><summary>비기는 경우는 없나요?</summary><p>이 게임에서는 200수가 넘어가면 남은 기물 점수로 승부를 정해요. 점수는 차 13, 포 7, 마 5, 상 3, 사 3, 졸·병 2점이고, 한은 덤 1.5점을 더해요. 궁끼리 마주 보는 '빅장'은 따로 판정하지 않아요.</p></details>
     <details><summary>'한 수 쉬기'는 언제 쓰나요?</summary><p>장기에서는 장군을 받지 않았을 때 한 수를 건너뛸 수 있어요. 둘 수 있는 수가 하나도 없을 때는 자동으로 한 수 쉬어요.</p></details>
@@ -219,9 +221,9 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="../../assets/js/firebase-config.js"></script>
-<script src="../../assets/js/game-rank.js"></script>
-<script src="janggi-engine.js"></script>
-<script src="janggi.js"></script>
+<script src="../../assets/js/game-rank.js?v=20"></script>
+<script src="janggi-engine.js?v=20"></script>
+<script src="janggi.js?v=20"></script>
 <script src="../../assets/js/ad-config.js"></script>
 <script src="../../assets/js/ads.js"></script>
 </body>

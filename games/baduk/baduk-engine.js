@@ -329,12 +329,20 @@
     return { move: best ? best.move : PASS, rate, playouts: it, ranked: ranked.slice(0, 8).map((c) => ({ move: c.move, n: c.n, rate: c.w / c.n })) };
   }
 
-  // 난이도: 1 입문 · 2 보통 · 3 고수
+  // 난이도 번호 = 컴퓨터 세기(랭킹 판 번호와 같아서 바꾸지 않는다): 4 입문 · 5 중급 · 1 고급(옛 입문) · 2 지옥(옛 보통) · 3 힌트 전용(옛 고수) — dev.md #100
   const LEVELS = {
     1: { playouts: 160, timeMs: 400, blunder: 0.3 },
     2: { playouts: 2500, timeMs: 1000 },
     3: { playouts: 40000, timeMs: 2200 },
+    4: { playouts: 24, timeMs: 400, blunder: 0.8, near: true },
+    5: { playouts: 60, timeMs: 400, blunder: 0.6, near: true },
   };
+  function nearStone(b, p) {
+    const r = rowOf(p), c = colOf(p);
+    if (!r || !c || r === N - 1 || c === N - 1) return false;
+    for (let y = Math.max(0, r - 2); y <= Math.min(N - 1, r + 2); y++) for (let x = Math.max(0, c - 2); x <= Math.min(N - 1, c + 2); x++) { const v = b[idx(y, x)]; if (v === BLACK || v === WHITE) return true; }
+    return false;
+  }
   // opponentPassed: 사람이 방금 패스했으면, 지금 세어서 이기고 있을 때 같이 패스해서 끝낸다
   function think(sIn, level, opponentPassed) {
     const s = { b: Int8Array.from(sIn.b), turn: sIn.turn, ko: sIn.ko, passes: sIn.passes, caps: sIn.caps.slice(), moves: sIn.moves };
@@ -350,11 +358,16 @@
     // 상대가 패스했고, 판이 다 정리됐으면 같이 패스해서 계가한다
     if (opponentPassed && settled()) return { move: PASS, reason: "count" };
     const r = mcts(s, o);
-    // 크게 지고 있으면 돌을 던진다(보통·고수만, 판이 어느 정도 진행된 뒤)
-    if (level >= 2 && s.moves > 30 && r.rate < 0.06) return { move: PASS, resign: true, rate: r.rate };
+    // 크게 지고 있으면 돌을 던진다(지옥만, 판이 어느 정도 진행된 뒤)
+    if (level === 2 && s.moves > 30 && r.rate < 0.06) return { move: PASS, resign: true, rate: r.rate };
     let move = r.move;
-    if (o.blunder && Math.random() < o.blunder) {
-      const ms = legalMoves(s).filter((p) => !isEye(s.b, p, me));
+    // 입문·중급은 조금만 둬 보고 고르니, 초·중반에 맨 가장자리를 고르면(돌을 따내는 수는 빼고) 돌 근처 수로 바꾼다
+    const r0 = move === PASS ? 1 : rowOf(move), c0 = move === PASS ? 1 : colOf(move);
+    const silly = o.near && s.moves < 70 && (!r0 || !c0 || r0 === N - 1 || c0 === N - 1) && !playInPlace(clone(s), move, false);
+    if (silly || (o.blunder && Math.random() < o.blunder)) {
+      let ms = legalMoves(s).filter((p) => !isEye(s.b, p, me));
+      // 입문·중급의 실수는 아무 데나가 아니라 돌 근처에서(맨 가장자리는 빼고) — 초보가 둘 법한 수
+      if (o.near) { const t = ms.filter((p) => nearStone(s.b, p)); if (t.length) ms = t; }
       if (ms.length) move = ms[Math.floor(Math.random() * ms.length)];
     }
     // 패스는 판이 다 정리됐을 때만. 그 전에 패스를 골랐으면 다음으로 많이 둬 본 수로 바꾼다

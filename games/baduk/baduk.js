@@ -6,13 +6,13 @@
   const $ = (s) => document.querySelector(s);
   const NS = "http://www.w3.org/2000/svg";
   const L = E.N - 1, G = 34, M = 30, SIZE = L * G + 2 * M, R = 15.6; // 13줄: 칸 34, 돌 반지름 15.6
-  const LEVEL_NAME = { 1: "입문", 2: "보통", 3: "고수" };
+  const LV = window.WVLLevels, LEVEL_NAME = LV.name; // 난이도 이름·순서 = game-rank.js
   const COLOR_NAME = { 1: "흑", 2: "백" };
   const STORE = "wvl-baduk", STATS = "wvl-baduk-stats", MAX_MOVES = 400;
   const tak = () => W.tak({ tone: 2600, thump: 320, len: 0.035, vol: 0.9 }); // 바둑돌 "딱" — 장기 소리보다 높고 짧게
 
   // ---------- 상태 ----------
-  const opt = { player: 1, level: 2 };
+  const opt = { player: 1, level: LV.def };
   let g = null; // { player: 1 흑 | 2 백, level, moves: [], over, undos, hints, startedAt, endMs, final }
   let st, lastMove = -1, thinking = false, reqId = 0, phase = "setup", hintMove = null;
 
@@ -162,7 +162,7 @@
   // ---------- 컴퓨터 ----------
   let worker = null, pending = null, thinkStart = 0;
   try {
-    worker = new Worker("baduk-engine.js?v=13");
+    worker = new Worker("baduk-engine.js?v=20");
     worker.onmessage = (e) => onThink(e.data);
     worker.onerror = () => { worker = null; if (pending) thinkHere(); };
   } catch (e) { worker = null; }
@@ -249,7 +249,7 @@
     if (!canPlay()) return;
     g.hints++;
     thinking = true; thinkStart = Date.now(); renderStatus();
-    ask(Math.max(2, g.level), "hint", false);
+    ask(LV.hint, "hint", false);
   });
   W.armButton($("#btn-resign"), "정말 기권?", () => true, () => {
     if (!g || g.over) return;
@@ -307,7 +307,7 @@
   }
   function renderStats() {
     const s = W.store.get(STATS) || {};
-    $("#stats").innerHTML = [1, 2, 3].map((lv) => { const r = s[lv] || { w: 0, l: 0 }; return `<span><b>${LEVEL_NAME[lv]}</b> ${r.w}승 ${r.l}패</span>`; }).join("");
+    $("#stats").innerHTML = LV.order.map((lv) => { const r = s[lv] || { w: 0, l: 0 }; return `<span><b>${LEVEL_NAME[lv]}</b> ${r.w}승 ${r.l}패</span>`; }).join("");
   }
 
   // ---------- 끝 ----------
@@ -337,8 +337,8 @@
     const extra = [g.undos ? `무르기 ${g.undos}번` : "", g.hints ? `힌트 ${g.hints}번` : ""].filter(Boolean).join(" · ");
     $("#res-sub").textContent = `${why} · ${g.moves.length}수${extra ? " · " + extra : ""}`;
     renderResRank();
-    $("#res-up").hidden = !(win && g.level < 3);
-    $("#res-down").hidden = !(!win && g.level > 1);
+    $("#res-up").hidden = !(win && LV.step(g.level, 1));
+    $("#res-down").hidden = !(!win && LV.step(g.level, -1));
     $("#result").hidden = false;
   }
   function hideResult() { $("#result").hidden = true; }
@@ -365,8 +365,8 @@
   }, 500);
 
   $("#res-again").addEventListener("click", newGame);
-  $("#res-up").addEventListener("click", () => { opt.level = Math.min(3, g.level + 1); syncLevel(); newGame(); });
-  $("#res-down").addEventListener("click", () => { opt.level = Math.max(1, g.level - 1); syncLevel(); newGame(); });
+  $("#res-up").addEventListener("click", () => { opt.level = LV.step(g.level, 1) || g.level; syncLevel(); newGame(); });
+  $("#res-down").addEventListener("click", () => { opt.level = LV.step(g.level, -1) || g.level; syncLevel(); newGame(); });
   $("#res-close").addEventListener("click", hideResult);
   $("#res-setup").addEventListener("click", () => { enterSetup(); $("#setup").scrollIntoView({ behavior: "smooth", block: "start" }); });
   $("#res-share").addEventListener("click", async () => {
@@ -381,6 +381,7 @@
   // ---------- 시작 ----------
   const saved = W.store.get(STORE);
   if (saved && saved.opt) Object.assign(opt, saved.opt);
+  LV.fix(opt);
   chips("#side-chips", "player");
   const syncLevel = chips("#level-chips", "level");
   if (saved && saved.g && Array.isArray(saved.g.moves) && saved.g.size === E.N) { // 판 크기가 바뀐 옛 판은 버림

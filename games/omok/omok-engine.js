@@ -288,20 +288,28 @@
   };
 
   const pick = (a) => a[Math.floor(Math.random() * a.length)];
-  // 입문: 한 수 앞만 보고, 가끔 열린 3 을 놓치고, 엉뚱한 자리도 고른다 · 보통: 3수 · 고수: 시간 안에서 최대한 깊게 + VCF
+  // 입문·중급·고급: 한 수 앞만 보고 정도껏 실수한다(EASY 표) · 지옥: 3수 · 힌트: 시간 안에서 최대한 깊게 + VCF
+  // 난이도 번호 = 컴퓨터 세기(랭킹 판 번호와 같아서 바꾸지 않는다): 4 입문 · 5 중급 · 1 고급(옛 입문) · 2 지옥(옛 보통) · 3 힌트 전용(옛 고수) — dev.md #100
+  // 쉬운 단계의 사람 같은 실수: five 다섯 개 완성을 봄 · block 상대 4를 막음 · blind 상대 수를 아예 안 봄 · lo 점수 흔들림(작을수록 엉뚱)
+  const EASY = {
+    4: { five: 0.85, block: 0.6, blind: 0.65, lo: 0.1, n: 24 },
+    5: { five: 0.95, block: 0.78, blind: 0.45, lo: 0.3, n: 18 },
+    1: { five: 1, block: 0.92, blind: 0.3, lo: 0.45, n: 14 },
+  };
   function think(state, level, opt) {
     const c = state.turn, s = new Search(state.b, c), o = 3 - c;
     const ms3 = (opt && opt.ms) || 1600;
     if (!s.count) return { move: idx(7, 7) };
     if (s.count === 1 && s.b[idx(7, 7)]) return { move: idx(7 + pick([-1, 1]), 7 + pick([-1, 0, 1])) };
     const five = s.fiveCells(c, 1);
-    if (five.length) return { move: five[0] };
+    const e = EASY[level];
+    if (five.length && (!e || Math.random() < e.five)) return { move: five[0] };
     const block = s.fiveCells(o, 2).filter((p) => !isDoubleThree(s.b, p, c));
-    if (level === 1) {
-      if (block.length && Math.random() < 0.92) return { move: block[0] };
-      // 열 번에 세 번은 상대 수를 안 보고 자기 모양만 만든다(열린 3을 놓침)
-      const blind = Math.random() < 0.3;
-      const list = s.gen(c, 14).map((p) => ({ p, v: s.cellScore(p, c, blind) * (0.45 + Math.random() * 0.75) }));
+    if (e) {
+      if (block.length && Math.random() < e.block) return { move: block[0] };
+      // 가끔은 상대 수를 안 보고 자기 모양만 만든다(열린 3을 놓침)
+      const blind = Math.random() < e.blind;
+      const list = s.gen(c, e.n).map((p) => ({ p, v: s.cellScore(p, c, blind) * (e.lo + Math.random() * (1.2 - e.lo)) }));
       list.sort((x, y) => y.v - x.v);
       return { move: list.length ? list[0].p : -1 };
     }
