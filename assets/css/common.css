@@ -650,6 +650,9 @@ button {
   margin-bottom: 8px;
 }
 
+/* 결과 이름·궁합은 단어 중간에서 줄이 끊기지 않게 */
+.result-name, .result-tagline, .result-match { word-break: keep-all; overflow-wrap: break-word; }
+.result-name { text-wrap: balance; }
 .result-name {
   font-size: 24px;
   font-weight: 800;
