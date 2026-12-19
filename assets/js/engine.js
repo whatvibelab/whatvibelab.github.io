@@ -347,6 +347,30 @@
       el.appendChild(list);
     }
 
+    // 결과를 다른 코너로 이어 주는 작은 링크(선택, config.resultLink = { label, href, event, key }). 직접 끝낸 결과에만 나온다.
+    // href 의 {key} 자리에 results[type][key] 값이 들어간다 (dev.md #101)
+    function renderResultLink(result, shared) {
+      const L = config.resultLink;
+      const val = L && result[L.key];
+      let a = $("result-link");
+      if (!val || shared) {
+        if (a) a.hidden = true;
+        return;
+      }
+      const actions = document.querySelector(".result-actions");
+      if (!actions) return;
+      if (!a) {
+        a = document.createElement("a");
+        a.id = "result-link";
+        a.className = "result-link";
+        actions.insertAdjacentElement("afterend", a);
+      }
+      a.hidden = false;
+      a.textContent = L.label;
+      a.href = L.href.replace("{key}", encodeURIComponent(val));
+      a.onclick = () => track(L.event || "result_link", { test_id: config.meta.id, result_key: val });
+    }
+
     function showResult(type, opts) {
       opts = opts || {};
       const ending = config.endings ? (opts.ending === "bad" ? "bad" : "good") : null;
@@ -388,6 +412,7 @@
       setText("result-desc", result.desc);
       renderEnding(type, opts, ending);
       renderHowto(result);
+      renderResultLink(result, shared);
 
       const traitsEl = $("result-traits");
       traitsEl.innerHTML = "";

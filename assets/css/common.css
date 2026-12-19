@@ -2338,3 +2338,8 @@ html.test-dark .quiz-fate { color: #ffb3a8; background: #3a1a17; border-color: #
   background: var(--card-bg); color: var(--text); font-size: 15px; line-height: 1; cursor: pointer;
 }
 .site-theme-btn:hover { border-color: var(--accent); }
+
+/* 결과를 다른 코너로 이어 주는 작은 링크 (engine.js renderResultLink, dev.md #101) — 공유 버튼보다 눈에 띄지 않게 */
+.result-link { display: block; width: fit-content; margin: 16px auto 0; padding: 8px 4px; color: inherit; font-size: 14.5px; font-weight: 700; text-underline-offset: 4px; }
+.result-link[hidden] { display: none; }
+.result-link + .result-reward { margin-top: 18px; }

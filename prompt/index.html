@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>이미지 프롬프트 만들기 — 챗GPT·제미나이 사진 프롬프트, 고르면 완성 | 왓바랩</title>
+<meta name="description" content="프로필 사진, 크리스마스 사진, 새해 카드까지. 버튼 몇 개만 고르면 챗GPT·제미나이에 붙여 넣을 한국어 프롬프트가 완성돼요." />
+<!-- 이미지 프롬프트 코너 (planning/dev.md #101). 항목·문구·공개일 = prompts.js, 화면 = prompt.js. AI API·서버·사진 올리기 없음 -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jua@5/index.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<script>
+  (function () {
+    let t = null;
+    try { t = localStorage.getItem("wvl-theme"); } catch (e) {}
+    if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f1f8ff; --grid: rgba(29, 111, 220, 0.07); --surface: #fff; --ink: #14223d; --ink-sub: #526384;
+    --line: #d6e5f6; --accent: #1d6fdc; --accent-soft: #e1f0ff; --sky: #5ab8ff;
+    --chip-bg: #fff; --chip-on-bg: #1d6fdc; --chip-on-ink: #fff;
+    --plus: #0f9d6b; --plus-soft: #e3f7ef; --minus: #d9541e; --minus-soft: #fff0e8; --gold: #ffc93c; --gold-soft: #fff7dc;
+    --shadow: 0 10px 30px rgba(21, 87, 181, 0.08);
+    --display: "Jua", "Pretendard Variable", Pretendard, sans-serif;
+    --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0a1428; --grid: rgba(108, 184, 255, 0.07); --surface: #12203c; --ink: #eaf3ff; --ink-sub: #9fb4d4;
+    --line: #233657; --accent: #6cb8ff; --accent-soft: #17305a;
+    --chip-bg: #12203c; --chip-on-bg: #5ab8ff; --chip-on-ink: #06142b;
+    --plus: #4fdcaa; --plus-soft: #10352c; --minus: #ff9a6b; --minus-soft: #3a2118; --gold-soft: #3a3115;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: "Pretendard Variable", Pretendard, "Noto Sans KR", sans-serif; color: var(--ink);
+    background-color: var(--bg);
+    /* 배경 = 메인과 같은 떠다니는 분자(assets/js/bg-fx.js, dev.md #79). 예전 28px 모눈은 뺐다 */
+    -webkit-font-smoothing: antialiased; word-break: keep-all;
+  }
+  .ad-slot { max-width: 728px; margin: 18px auto 0; display: grid; place-items: center; }
+  .ad-slot[hidden] { display: none; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 18px; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+  header a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+  header img.mark { width: 30px; height: 30px; }
+  header img.word { height: 28px; width: auto; }
+  .theme-btn { border: 1px solid var(--line); background: var(--surface); color: var(--ink); width: 38px; height: 38px; border-radius: 50%; cursor: pointer; font-size: 16px; }
+
+  .hero { text-align: center; padding: 22px 0 6px; }
+  .eyebrow { display: inline-block; font: 700 11px/1 var(--mono); letter-spacing: 0.16em; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 7px 12px; }
+  h1 { font-family: var(--display); font-weight: 400; font-size: clamp(30px, 7vw, 44px); line-height: 1.2; margin: 14px 0 10px; }
+  h1 .hl { color: var(--accent); }
+  .lead { color: var(--ink-sub); font-size: 15.5px; line-height: 1.65; margin: 0 auto; max-width: 520px; }
+  .badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--ink-sub); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px; }
+
+  [hidden] { display: none !important; }
+  :root { --pink: #c93d84; }
+  :root[data-theme="dark"] { --pink: #ff9acb; }
+  h1 .hl { color: var(--pink); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 24px; padding: 6px; background: var(--accent-soft); border-radius: 18px; }
+  .tabs button { border: 0; border-radius: 13px; padding: 13px 6px; background: transparent; color: var(--ink-sub); font: inherit; font-weight: 800; font-size: 15px; cursor: pointer; }
+  .tabs button[aria-selected="true"] { background: var(--surface); color: var(--accent); box-shadow: 0 3px 10px rgba(21, 87, 181, 0.14); }
+  .tab-note { text-align: center; font-size: 13.5px; color: var(--ink-sub); margin: 12px 0 0; line-height: 1.55; }
+
+  .items { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px; }
+  .item { display: flex; flex-direction: column; text-align: left; padding: 0; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; box-shadow: var(--shadow); transition: transform 0.15s, border-color 0.15s; }
+  .item:hover { transform: translateY(-3px); border-color: var(--c); }
+  .item:active { transform: scale(0.98); }
+  .pic { position: relative; display: block; aspect-ratio: 4 / 5; width: 100%; background: color-mix(in srgb, var(--c) 16%, var(--surface)); }
+  .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pic i { position: absolute; left: 10px; top: 10px; font-style: normal; font-size: 11.5px; font-weight: 800; color: #fff; background: var(--c); border-radius: 999px; padding: 5px 10px; }
+  .ph { position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(circle, color-mix(in srgb, var(--c) 30%, var(--surface)) 0 32%, transparent 33%); }
+  .ph b { font-size: 46px; font-weight: 400; line-height: 1; }
+  .tx { padding: 13px 14px 15px; display: grid; gap: 4px; }
+  .tx b { font-size: 15.5px; }
+  .tx small { font-size: 12.5px; color: var(--ink-sub); line-height: 1.45; }
+  .past h2 { font-size: 16px; margin: 28px 0 0; color: var(--ink-sub); }
+  @media (max-width: 560px) { .items { grid-template-columns: 1fr 1fr; gap: 10px; } .items .pic { aspect-ratio: 1; } .item:first-child:nth-last-child(odd) { grid-column: 1 / -1; } .item:first-child:nth-last-child(odd) .pic { aspect-ratio: 16 / 9; } .tx { padding: 11px 12px 13px; } .tx b { font-size: 14.5px; } }
+
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); padding: 20px; margin-top: 14px; }
+  .back { border: 0; background: none; color: var(--accent); font: inherit; font-weight: 800; font-size: 14px; padding: 10px 0; margin-top: 4px; cursor: pointer; }
+  .m-head { display: flex; align-items: center; gap: 14px; }
+  .m-head .pic { width: 76px; aspect-ratio: 1; border-radius: 16px; overflow: hidden; flex: none; }
+  .m-head .ph b { font-size: 30px; }
+  .m-head h2 { font-family: var(--display); font-weight: 400; font-size: 24px; margin: 0 0 4px; }
+  .m-head p { margin: 0; font-size: 13.5px; color: var(--ink-sub); }
+  .m-head a { display: inline-block; margin-top: 6px; font-size: 13px; font-weight: 700; color: var(--accent); }
+  .q { padding: 15px 0 2px; }
+  .q-title { font-weight: 800; font-size: 14.5px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px; }
+  .chip { border: 1.5px solid var(--line); background: var(--chip-bg); color: var(--ink); border-radius: 999px; padding: 9px 14px; font: inherit; font-size: 14px; font-weight: 650; cursor: pointer; }
+  .chip:hover { border-color: var(--accent); }
+  .chip[aria-pressed="true"] { background: var(--chip-on-bg); border-color: var(--chip-on-bg); color: var(--chip-on-ink); }
+
+  .out-h { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; }
+  .out-h h3, .fixbox h3 { margin: 0; font-size: 16px; }
+  .need { font-size: 12.5px; font-weight: 700; color: var(--ink-sub); }
+  .out { margin: 12px 0 14px; padding: 16px; border-radius: 14px; background: var(--bg); border: 1px solid var(--line); font-size: 15.5px; line-height: 1.75; }
+  .out mark { background: color-mix(in srgb, var(--c) 24%, transparent); color: inherit; border-radius: 5px; padding: 1px 3px; }
+  .copy { width: 100%; border: 0; border-radius: 16px; padding: 17px; font: inherit; font-size: 16.5px; font-weight: 800; cursor: pointer; background: var(--chip-on-bg); color: var(--chip-on-ink); box-shadow: 0 12px 28px rgba(21, 87, 181, 0.25); }
+  .copy:active { transform: translateY(2px); }
+  .after { margin-top: 12px; padding: 14px 16px; border-radius: 14px; background: var(--plus-soft); font-size: 14.5px; font-weight: 700; line-height: 1.5; }
+  .after div { display: flex; gap: 8px; margin-top: 10px; }
+  .after a { flex: 1; text-align: center; padding: 11px 6px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: 14px; }
+  @media (prefers-reduced-motion: reduce) { .item { transition: none; } }
+  .small { font-size: 13px; line-height: 1.6; color: var(--ink-sub); margin: 10px 0 0; }
+  .small.warn { color: var(--minus); font-weight: 700; }
+  .fixbox > p { margin: 5px 0 4px; font-size: 13.5px; color: var(--ink-sub); line-height: 1.5; }
+  .fix { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; text-align: left; margin-top: 8px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--chip-bg); color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; }
+  .fix em { font-style: normal; font-size: 12.5px; font-weight: 800; color: var(--accent); flex: none; }
+
+  .info { margin-top: 34px; }
+  .info h2 { font-size: 19px; margin: 0 0 10px; }
+  .info ol { margin: 0; padding-left: 20px; line-height: 1.8; font-size: 14.5px; }
+  .info details { border: 1px solid var(--line); background: var(--surface); border-radius: 14px; padding: 13px 16px; margin-top: 8px; }
+  .info summary { font-weight: 700; font-size: 14.5px; cursor: pointer; }
+  .info details p { font-size: 14px; line-height: 1.65; color: var(--ink-sub); margin: 8px 0 0; }
+  .foot { text-align: center; font-size: 13px; color: var(--ink-sub); padding: 30px 0 46px; line-height: 2; }
+  .foot a { color: inherit; }
+  .toast { position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 20px); background: #14223d; color: #fff; padding: 12px 18px; border-radius: 999px; font-size: 14px; font-weight: 700; opacity: 0; pointer-events: none; transition: 0.2s; z-index: 30; white-space: nowrap; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+</style>
+<!-- SEO:START (tools/build-static.js가 생성 — 직접 수정 금지) -->
+<link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg?v=20260921" />
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+<link rel="manifest" href="../manifest.webmanifest" />
+<meta name="theme-color" content="#f1f8ff" />
+<meta name="apple-mobile-web-app-title" content="왓바랩" />
+<meta property="og:site_name" content="왓바랩" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:title" content="이미지 프롬프트 만들기 — 챗GPT·제미나이 사진 프롬프트, 고르면 완성 | 왓바랩" />
+<meta property="og:description" content="프로필 사진, 크리스마스 사진, 새해 카드까지. 버튼 몇 개만 고르면 챗GPT·제미나이에 붙여 넣을 한국어 프롬프트가 완성돼요." />
+<meta property="og:image" content="https://whatvibelab.com/assets/img/og-default.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="canonical" href="https://whatvibelab.com/prompt/" />
+<meta property="og:url" content="https://whatvibelab.com/prompt/" />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"이미지 프롬프트 만들기 — 챗GPT·제미나이 사진 프롬프트, 고르면 완성 | 왓바랩","description":"프로필 사진, 크리스마스 사진, 새해 카드까지. 버튼 몇 개만 고르면 챗GPT·제미나이에 붙여 넣을 한국어 프롬프트가 완성돼요.","inLanguage":"ko-KR","isPartOf":{"@type":"WebSite","name":"왓바랩","alternateName":["What Vibe Lab","왓 바이브 랩"],"url":"https://whatvibelab.com/"},"url":"https://whatvibelab.com/prompt/"}]}</script>
+<script defer src="../assets/js/bg-fx.js"></script>
+<script src="../assets/js/analytics-config.js"></script>
+<script src="../assets/js/analytics.js"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1429945929826005" crossorigin="anonymous"></script>
+<!-- SEO:END -->
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a href="../index.html" aria-label="왓바랩 홈"><img class="mark" src="../assets/img/logo.svg" alt="" /><img class="word" src="../assets/img/wordmark.svg" alt="왓바랩" /></a>
+    <button class="theme-btn" id="theme-btn" type="button" aria-label="화면 밝기 바꾸기">🌙</button>
+  </header>
+  <main>
+    <div id="list-view">
+      <section class="hero">
+        <span class="eyebrow">EXP-04 · 이미지 프롬프트</span>
+        <h1>고르면 완성되는<br /><span class="hl">이미지 프롬프트</span></h1>
+        <p class="lead">버튼 몇 개만 고르면 한국어 프롬프트가 완성돼요. 복사해서 쓰는 AI 앱에 붙여 넣으면 그림이 나와요.</p>
+      </section>
+      <div class="tabs" id="tabs" role="tablist" aria-label="무엇을 만들까요">
+        <button type="button" role="tab" data-tab="photo" aria-selected="true">내 사진 바꾸기</button>
+        <button type="button" role="tab" data-tab="new" aria-selected="false">새 이미지 만들기</button>
+      </div>
+      <p class="tab-note" id="tab-note"></p>
+      <div class="items" id="items"></div>
+      <section class="past" id="past" hidden><h2>지난 시즌</h2><div class="items" id="past-items"></div></section>
+    </div>
+
+    <div id="make-view" hidden>
+      <button class="back" id="back" type="button">← 다른 것도 보기</button>
+      <div class="card">
+        <div class="m-head"><span class="pic" id="m-pic"></span><div><h2 id="m-name"></h2><p id="m-desc"></p><a id="m-from" href="../tests/index.html" hidden></a></div></div>
+        <div id="picks"></div>
+      </div>
+      <div class="card">
+        <div class="out-h"><h3>완성된 프롬프트</h3><span class="need" id="need"></span></div>
+        <p class="out" id="out" aria-live="polite"></p>
+        <button class="copy" id="copy" type="button">프롬프트 복사</button>
+        <div class="after" id="after" hidden><span id="after-text"></span>
+          <div><a href="https://chatgpt.com/" target="_blank" rel="noopener">챗GPT 열기</a><a href="https://gemini.google.com/" target="_blank" rel="noopener">제미나이 열기</a></div></div>
+        <p class="small warn" id="warn" hidden></p>
+        <p class="small" id="photo-warn">본인 사진이나 허락받은 사진만 사용하세요. 사진은 왓바랩에 올라오지 않아요.</p>
+        <p class="small">같은 프롬프트라도 AI와 사진에 따라 결과가 달라져요.</p>
+      </div>
+      <div class="card fixbox"><h3>마음에 안 들 때 이어서 보낼 말</h3><p>그림이 나온 대화창에 이어서 붙여 넣어 보세요.</p><div id="fix"></div></div>
+    </div>
+
+    <div class="ad-slot" data-ad-slot="prompt-bottom" hidden></div>
+
+    <section class="info">
+      <h2>이렇게 쓰세요</h2>
+      <ol><li>만들고 싶은 것을 고르고, 버튼으로 옷·배경·그림체를 정해요.</li><li>완성된 프롬프트를 복사해요.</li><li>챗GPT나 제미나이에 붙여 넣어요. '내 사진 바꾸기'는 사진 1장도 함께 올려요.</li></ol>
+    </section>
+    <section class="info">
+      <h2>자주 묻는 질문</h2>
+      <details><summary>이미지 프롬프트가 뭔가요?</summary><p>AI에게 "이런 그림을 그려 줘"라고 부탁하는 글이에요. 구도, 배경, 그림체, 비율까지 적어 줄수록 원하는 그림에 가까워져요. 여기서는 그 글을 버튼으로 골라서 만들어요.</p></details>
+      <details><summary>내 사진이 왓바랩에 저장되나요?</summary><p>아니요. 왓바랩에는 사진을 올리는 곳이 없어요. 사진은 쓰는 AI 앱에 직접 올리고, 그 앱의 개인정보 규칙을 따라요.</p></details>
+      <details><summary>무료인가요?</summary><p>프롬프트를 고르고 복사하는 것은 모두 무료예요. 그림을 만드는 AI 앱은 앱마다 무료로 만들 수 있는 장수가 달라요.</p></details>
+      <details><summary>그림 속 한글이 이상하게 나와요</summary><p>AI가 한글을 틀리게 그릴 때가 있어요. '글자 없이'로 만든 다음, 휴대폰 사진 편집에서 글자를 넣는 방법이 가장 확실해요.</p></details>
+      <details><summary>그림 속 얼굴이 나와 안 닮았어요</summary><p>정면에서 밝게 찍은 사진을 써 보세요. 그래도 다르면 '마음에 안 들 때 이어서 보낼 말'을 이어서 보내 보세요. 완전히 똑같이 나오지 않을 수도 있어요.</p></details>
+    </section>
+  </main>
+  <div class="foot"><a href="../index.html">왓바랩 홈</a> · <a href="../tests/index.html">테스트 모음</a> · <a href="../terms.html">이용약관</a> · <a href="../privacy.html">개인정보처리방침</a></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="prompts.js"></script>
+<script src="prompt.js"></script>
+<script src="../assets/js/ad-config.js"></script>
+<script src="../assets/js/ads.js"></script>
+</body>
+</html>

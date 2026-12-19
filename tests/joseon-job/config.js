@@ -33,6 +33,9 @@ window.QUIZ_CONFIG = {
     textTemplate: "{nickname}은 조선시대에 태어났다면 '{name}'래! 너는 어떤 직업일지 궁금하지 않아? 📜",
   },
 
+  // 결과 화면 아래 링크 → 이미지 프롬프트 코너 (dev.md #101). 값은 results[].promptJob = prompt/prompts.js 의 job 선택지 이름
+  resultLink: { label: "🎨 내 결과를 캐릭터로 그리기", href: "../../prompt/index.html?job={key}#joseon", event: "prompt_from_result", key: "promptJob" },
+
   endings: {
     threshold: 2,
     fateLabel: "⚠️ 위기 상황 — 이 선택이 결말을 바꿔요",
@@ -240,6 +243,7 @@ window.QUIZ_CONFIG = {
 
   results: {
     ISTJ: {
+      promptJob: "sagwan",
       emoji: "✍️",
       name: "하루도 빠짐없이 기록하는 사관",
       tagline: "오늘 있었던 일, 한 줄도 빠뜨리지 않겠소",
@@ -255,6 +259,7 @@ window.QUIZ_CONFIG = {
       },
     },
     ESFP: {
+      promptJob: "pungmul",
       emoji: "🥁",
       name: "장터를 들썩이게 하는 풍물패",
       tagline: "장단 시작합니다, 다들 모이시오!",
@@ -270,6 +275,7 @@ window.QUIZ_CONFIG = {
       },
     },
     ISFJ: {
+      promptJob: "uiwon",
       emoji: "🌿",
       name: "마을 사람을 살피는 약방 의원",
       tagline: "요즘 안색이 안 좋던데, 괜찮으시오?",
@@ -285,6 +291,7 @@ window.QUIZ_CONFIG = {
       },
     },
     ESTP: {
+      promptJob: "bobusang",
       emoji: "🎒",
       name: "전국 장터를 누비는 보부상",
       tagline: "내일은 저 고개 너머 장터로 가 보겠소",
@@ -300,6 +307,7 @@ window.QUIZ_CONFIG = {
       },
     },
     INFJ: {
+      promptJob: "cheonmun",
       emoji: "🌙",
       name: "밤하늘을 기록하는 천문관",
       tagline: "별이 지나간 길에는 다 뜻이 있소",
@@ -315,6 +323,7 @@ window.QUIZ_CONFIG = {
       },
     },
     ENTP: {
+      promptJob: "balmyeong",
       emoji: "⚙️",
       name: "신기한 물건을 궁리하는 발명가",
       tagline: "이걸 이렇게 돌리면 어떻게 되겠소?",
@@ -330,6 +339,7 @@ window.QUIZ_CONFIG = {
       },
     },
     INTJ: {
+      promptJob: "dopyeonsu",
       emoji: "📐",
       name: "집 한 채를 통째로 설계하는 도편수",
       tagline: "기둥 하나까지 다 계산해 두었소",
@@ -345,6 +355,7 @@ window.QUIZ_CONFIG = {
       },
     },
     ENFP: {
+      promptJob: "jeongisu",
       emoji: "📚",
       name: "장터에서 이야기책을 읽어 주는 전기수",
       tagline: "자, 오늘은 어디까지 읽었더라!",
@@ -360,6 +371,7 @@ window.QUIZ_CONFIG = {
       },
     },
     ISTP: {
+      promptJob: "somokjang",
       emoji: "🪚",
       name: "말없이 가구를 짜는 소목장",
       tagline: "못 하나 없이 딱 맞게 짜 드리리다",
@@ -375,6 +387,7 @@ window.QUIZ_CONFIG = {
       },
     },
     ESFJ: {
+      promptJob: "jumak",
       emoji: "🥣",
       name: "나그네가 쉬어 가는 주막 주인",
       tagline: "먼 길 오셨소, 국밥 한 그릇 드시오",
@@ -390,6 +403,7 @@ window.QUIZ_CONFIG = {
       },
     },
     INFP: {
+      promptJob: "hwawon",
       emoji: "🖌️",
       name: "산과 강을 화폭에 담는 화원",
       tagline: "이 풍경, 마음에 담아 두고 싶소",
@@ -405,6 +419,7 @@ window.QUIZ_CONFIG = {
       },
     },
     ENTJ: {
+      promptJob: "haengsu",
       emoji: "🐎",
       name: "큰 상단을 이끄는 행수",
       tagline: "길은 내가 정할 테니 모두 따라오시오",
@@ -420,6 +435,7 @@ window.QUIZ_CONFIG = {
       },
     },
     ISFP: {
+      promptJob: "dogong",
       emoji: "🏺",
       name: "흙을 빚어 그릇을 만드는 도공",
       tagline: "오늘은 이 빛깔이 마음에 드오",
@@ -435,6 +451,7 @@ window.QUIZ_CONFIG = {
       },
     },
     ESTJ: {
+      promptJob: "hunjang",
       emoji: "📖",
       name: "원칙대로 가르치는 서당 훈장",
       tagline: "오늘 배운 글은 오늘 외우는 것이오",
@@ -450,6 +467,7 @@ window.QUIZ_CONFIG = {
       },
     },
     INTP: {
+      promptJob: "yeokgwan",
       emoji: "🗣️",
       name: "낯선 나라 말을 익히는 역관",
       tagline: "이 말은 왜 이렇게 쓰는 것이오?",
@@ -465,6 +483,7 @@ window.QUIZ_CONFIG = {
       },
     },
     ENFJ: {
+      promptJob: "suksu",
       emoji: "🍚",
       name: "마을 잔치를 이끄는 잔칫집 숙수",
       tagline: "오늘은 온 마을이 배불리 먹는 날이오",
