@@ -28,29 +28,39 @@
   }
 
   // ---------- 어디에서 ----------
+  // 하위 페이지가 없는 곳은 PLACES, 있는 곳은 GROUPS(묶음 제목 아래 들여쓰기로 보인다)
   const PLACES = [
     ["", "잘 모르겠어요 / 사이트 전체"],
     ["/", "메인"],
-    ["/tests/", "테스트 모음"],
     ["/pose/", "AI 네컷 포즈 점수"],
-    ["/games/", "게임 코너"],
-    ["/games/janggi/", "게임 - 장기"],
-    ["/games/chess/", "게임 - 체스"],
-    ["/games/baduk/", "게임 - 바둑"],
-    ["/games/omok/", "게임 - 오목"],
     ["/prompt/", "이미지 프롬프트"],
     ["/rarity/", "나는 상위 몇 %일까?"],
     ["/tax/", "연말정산 미리보기"],
     ["/archive.html", "연구 카드"],
   ];
-  const place = $("#place");
   const cut = (p) => p.replace(/index\.html$/, "");
-  const add = (box, v, t) => { const o = document.createElement("option"); o.value = v; o.textContent = t; box.appendChild(o); };
-  PLACES.forEach(([v, t]) => add(place, v, t));
-  const group = document.createElement("optgroup");
-  group.label = "유형 테스트";
-  (window.TESTS || []).filter((t) => t.status === "live").slice().reverse().forEach((t) => add(group, cut("/" + t.path), t.title));
-  place.appendChild(group);
+  const GROUPS = [
+    ["게임", [
+      ["/games/", "게임 전체"],
+      ["/games/janggi/", "장기"],
+      ["/games/chess/", "체스"],
+      ["/games/baduk/", "바둑"],
+      ["/games/omok/", "오목"],
+    ]],
+    ["유형 테스트", [
+      ["/tests/", "유형 테스트 전체"],
+      ...(window.TESTS || []).filter((t) => t.status === "live").slice().reverse().map((t) => [cut("/" + t.path), t.title]),
+    ]],
+  ];
+  const place = $("#place");
+  const add = (box, [v, t]) => { const o = document.createElement("option"); o.value = v; o.textContent = t; box.appendChild(o); };
+  PLACES.forEach((p) => add(place, p));
+  GROUPS.forEach(([label, list]) => {
+    const g = document.createElement("optgroup");
+    g.label = label;
+    list.forEach((p) => add(g, p));
+    place.appendChild(g);
+  });
   // 들어온 페이지: 같은 사이트일 때만, 주소 뒤의 값(결과 등)은 떼고 쓴다.
   // 따라다니는 칸(fb-tab.js)은 새 탭이라 referrer 가 비는 브라우저가 있어 #from=/경로 로 넘긴다.
   let backUrl = "";
