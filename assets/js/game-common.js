@@ -8,7 +8,7 @@
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
   };
 
-  // 착수 소리 "탁" — 파일 없이 Web Audio 로 합성(짧은 나무 딱 소리 + 낮은 울림). 칠 때마다 볼륨·피치 0.9~1.1배 무작위 (woody 지정)
+  // 착수 소리 "탁" — 파일 없이 Web Audio 로 합성(짧은 나무 딱 소리 + 낮은 울림). 칠 때마다 볼륨·피치 0.9~1.1배 무작위
   let audio = null;
   let soundOn = store.get("wvl-game-sound") !== false;
   function unlock() {

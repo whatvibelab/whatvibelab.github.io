@@ -842,7 +842,7 @@
     track("profile_view", { place: "hub" });
   }
 
-  // ---------- 행동 버튼 반짝이 (2026-11-22 woody: "twinkle·sparkle 느낌으로 더 많이") ----------
+  // ---------- 행동 버튼 반짝이 (2026-11-22: "twinkle·sparkle 느낌으로 더 많이") ----------
   // 버튼 둘레에 별 10개: 커졌다 돌며 사라지고(twinkle), 한 번 반짝일 때마다 둘레의 다른 자리로 옮겨 간다(sparkle).
   const SPARK_COLORS = ["#ffc93c", "#4dabf7", "#ff8fb1", "#3cc8a0", "#ffb000", "#6cb8f5"]; // 흰 카드 위에서도 보이는 색
   const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -883,7 +883,7 @@
     document.querySelectorAll(".today-pick-link, .me-link").forEach(sparkle);
   }
 
-  // 홈에 처음 온 사람: 닉네임(내 연구원 이름)부터 (2026-11-22 woody)
+  // 홈에 처음 온 사람: 닉네임(내 연구원 이름)부터 (2026-11-22)
   // 닉네임이 없을 때만 홈에서 한 번 뜬다. 공유 링크로 테스트에 바로 온 사람은 테스트 시작 화면 입력칸(기존대로).
   // "나중에 할게요"를 누르면 이번 방문(탭) 동안은 다시 안 뜨고, 다음 방문 때 다시 물어본다.
   const WELCOME_SKIP_KEY = "musunsang_welcome_skip";

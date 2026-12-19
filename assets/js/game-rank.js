@@ -238,7 +238,7 @@
       const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting) && !loaded) { io.disconnect(); load(); } }, { rootMargin: "200px" });
       io.observe(panel);
     } else load();
-    // 넓은 화면: 랭킹 판 윗변을 판 윗변과 같은 높이에 맞추고, 스크롤하면 화면 위(24px)까지 같이 올라갔다가 거기서 따라다님 (woody)
+    // 넓은 화면: 랭킹 판 윗변을 판 윗변과 같은 높이에 맞추고, 스크롤하면 화면 위(24px)까지 같이 올라갔다가 거기서 따라다님
     const wide = window.matchMedia("(min-width: 1300px)");
     let queued = false;
     function place() {

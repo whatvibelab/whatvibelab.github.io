@@ -82,8 +82,8 @@ body.phase-setup #st-turn { color: var(--green); }
 .ctrl button:disabled { opacity: 0.45; cursor: default; }
 .ctrl button.hot { background: var(--green); border-color: var(--green); color: #fff; }
 @media (max-width: 420px) { .ctrl button { font-size: 13px; padding: 11px 2px; } }
-/* 새 대국 = 아주 크고 눈에 띄는 양각 버튼 (woody 2026-12-13 "작아서 찾기 어려워").
-   자리는 대국판 위 — 시작 전 '▶ 대국 시작'이 있던 곳과 같은 위치 (woody 2026-12-14 "위아래로 갈려서 헷갈림") */
+/* 새 대국 = 아주 크고 눈에 띄는 양각 버튼 (2026-12-13 "작아서 찾기 어려워").
+   자리는 대국판 위 — 시작 전 '▶ 대국 시작'이 있던 곳과 같은 위치 (2026-12-14 "위아래로 갈려서 헷갈림") */
 .newbar { margin: 0 0 16px; }
 body.phase-setup .newbar { display: none; }
 .btn-new {

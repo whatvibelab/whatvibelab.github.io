@@ -38,7 +38,7 @@
       if (audio.state === "suspended") audio.resume();
     } catch (e) { audio = null; }
   }
-  // 소리는 한 종류. 칠 때마다 볼륨 0.9~1.1배, 피치 0.9~1.1배로 무작위 (woody 지정)
+  // 소리는 한 종류. 칠 때마다 볼륨 0.9~1.1배, 피치 0.9~1.1배로 무작위
   function tak() {
     if (!soundOn || !audio || audio.state !== "running") return;
     try {
@@ -261,7 +261,7 @@
   function save() { store.set(STORE, { opt, g: phase === "play" ? g : null }); }
 
   // 대국 흐름: 설정(phase "setup", 판은 미리 보기) → 대국 시작(phase "play") → 끝나면 결과 창.
-  // 편·실력·상차림은 시작 전에만 고른다(woody: 게임 중에 바꿔도 적용 안 되는 건 헷갈림). 글자·소리는 언제든.
+  // 편·실력·상차림은 시작 전에만 고른다(게임 중에 바꿔도 적용 안 되는 건 헷갈림). 글자·소리는 언제든.
   let phase = "setup";
   let previewAi = Math.floor(Math.random() * 4); // 컴퓨터 상차림(무작위) — 미리 보기와 실제 대국이 같도록 미리 뽑아 둠
   function draft() {

@@ -281,7 +281,7 @@
       return base;
     }
 
-    // 결과 화면의 결말 블록: 희망편/절망편 표시 + 운명을 가른 선택 (다른 결말 보기 버튼은 2026-12-12 woody 요청으로 뺌)
+    // 결과 화면의 결말 블록: 희망편/절망편 표시 + 운명을 가른 선택 (다른 결말 보기 버튼은 2026-12-12 요청으로 뺌)
     function renderEnding(type, opts, ending) {
       const tagEl = $("result-tagline");
       let box = $("result-ending");

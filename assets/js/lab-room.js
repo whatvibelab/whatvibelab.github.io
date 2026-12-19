@@ -80,7 +80,7 @@
     // 기본 배치는 방 크기에 맞춰 퍼뜨린다. 한 번이라도 직접 옮기면(저장값) 그 배치를 그대로 쓴다.
     function defaultsFor(c, r) {
       const mid = Math.round(r * 0.5);
-      // 옷장은 출입문(0~1칸) 바로 옆에 붙이지 않는다 (2026-11-22 woody: 문 바로 옆은 답답해 보임)
+      // 옷장은 출입문(0~1칸) 바로 옆에 붙이지 않는다 (2026-11-22: 문 바로 옆은 답답해 보임)
       // 넓은 방: 뒷벽 왼쪽 1/4 지점. 좁은 방(휴대폰, 12~15칸): 뒷벽이 꽉 차므로 왼쪽 바닥 공간에.
       const narrow = c < 16;
       const wx = Math.max(4, Math.round(c * 0.25));
@@ -352,7 +352,7 @@
       return { x: nx, y: ny };
     }
 
-    // 평소 모드에서 가구를 누른 채 끌면 그 가구만 바로 옮긴다(편집창 없이, 2026-11-22 woody).
+    // 평소 모드에서 가구를 누른 채 끌면 그 가구만 바로 옮긴다(편집창 없이, 2026-11-22).
     // 보관함·뒤집기 같은 편집은 아래 HUD 의 "배치 바꾸기" 버튼으로만 들어간다.
     let lp = null;
     function cancelLongPress() {
@@ -451,7 +451,7 @@
         }
         if (moveTo(d.id, tt.x, tt.y)) {
           setPicked(null);
-          // 평소 모드에서 끌어 옮긴 것은 손을 떼면 끝 — 확인 버튼 없이 (2026-11-22 woody)
+          // 평소 모드에서 끌어 옮긴 것은 손을 떼면 끝 — 확인 버튼 없이 (2026-11-22)
           if (d.fromLong) {
             opts.onQuickDropEnd && opts.onQuickDropEnd();
             hint(`${it.name} 자리를 옮겼어요!`);

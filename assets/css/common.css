@@ -9,7 +9,7 @@
   --card-bg: #ffffff;
   --text: #2b2320;
   --text-sub: #8a7d74;
-  --accent: #1d6fdc; /* 메인 테마색: 주황 → 파랑 (2026-11-22 woody). 흰 글씨 대비 4.8:1 */
+  --accent: #1d6fdc; /* 메인 테마색: 주황 → 파랑 (2026-11-22). 흰 글씨 대비 4.8:1 */
   --accent-dark: #1557b5;
   --accent-soft: #e3f1ff;
   --border: #eee2d8;
@@ -2065,7 +2065,7 @@ button.me-stamp:hover { filter: brightness(0.97); }
   .tab-btn { min-height: 42px; padding: 8px; }
 }
 
-/* 홈의 행동 버튼(내 연구실 →, ○○ 해보기 →)도 FAQ 질문 말풍선과 같은 밝은 하늘색 계열 (2026-11-22 woody)
+/* 홈의 행동 버튼(내 연구실 →, ○○ 해보기 →)도 FAQ 질문 말풍선과 같은 밝은 하늘색 계열 (2026-11-22)
    진한 파랑보다 눈이 편하고, 짙은 남색 글씨로 잘 읽히게. 은은한 빛 효과는 유지. */
 .today-pick-link,
 .me-link,
@@ -2099,7 +2099,7 @@ button.me-stamp:hover { filter: brightness(0.97); }
 .me-name-input.shake { animation: name-shake 0.35s ease; border-color: #e8505b; }
 @keyframes name-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
 
-/* 행동 버튼 반짝이 (2026-11-22 woody): 빛줄기가 스쳐 지나가고, 모서리에 별 두 개가 번갈아 반짝 */
+/* 행동 버튼 반짝이 (2026-11-22): 빛줄기가 스쳐 지나가고, 모서리에 별 두 개가 번갈아 반짝 */
 .today-pick-link,
 .me-link {
   position: relative;
@@ -2192,7 +2192,7 @@ button.me-stamp:hover { filter: brightness(0.97); }
 /* 반짝이가 버튼 밖으로 나가도 잘리지 않게 */
 .today-pick, .today-pick-body, .me-card .me-row { overflow: visible; }
 
-/* 넓은 PC 오른쪽 고정 카드: 반짝이 별이 카드 밖으로 살짝 나가도 스크롤바가 생기지 않게 (2026-11-22 woody)
+/* 넓은 PC 오른쪽 고정 카드: 반짝이 별이 카드 밖으로 살짝 나가도 스크롤바가 생기지 않게 (2026-11-22)
    화면 높이가 넉넉하면 넘침 허용, 아주 낮은 화면에서만 세로 스크롤(스크롤바는 숨김) */
 @media (min-width: 1300px) {
   .hub-wrap .me-card {
@@ -2218,7 +2218,7 @@ button.me-stamp:hover { filter: brightness(0.97); }
 .result-mismatch .result-match-value { color: var(--body); }
 
 /* ==========================================================================
-   테스트 화면 다크 모드 (dev.md #76, 2026-12-13 woody: "다크모드로 한 사람은 다크모드로")
+   테스트 화면 다크 모드 (dev.md #76, 2026-12-13: "다크모드로 한 사람은 다크모드로")
    메인·테스트 모음에서 어두운 화면을 고른 사람(또는 기기 설정이 다크)이면 build-static 이 넣은
    head 스크립트가 <html class="test-dark"> 를 붙인다. 각 테스트 style.css 의 :root 색보다 우선하도록
    html.test-dark 로 덮어쓰고, 테스트마다 다른 포인트색(--accent)은 그대로 살린다.
@@ -2250,7 +2250,7 @@ html.test-dark .result-ending .ending-why { color: var(--body); }
 html.test-dark .quiz-fate { color: #ffb3a8; background: #3a1a17; border-color: #6e2f28; }
 
 /* ==========================================================================
-   테스트 시작 화면 강조 (dev.md #77, 2026-12-13 woody: 시작 버튼·제목·설명을 더 눈에 띄게)
+   테스트 시작 화면 강조 (dev.md #77, 2026-12-13: 시작 버튼·제목·설명을 더 눈에 띄게)
    ========================================================================== */
 #screen-intro .intro-emoji { font-size: 76px; }
 #screen-intro .intro-title {
@@ -2318,7 +2318,7 @@ html.test-dark .quiz-fate { color: #ffb3a8; background: #3a1a17; border-color: #
   #screen-intro #start-btn, #screen-intro #start-btn::after { animation: none; }
 }
 
-/* 시작 버튼 글꼴·크기 (dev.md #78, 2026-12-13 woody: "시작하고 싶은 느낌의 글씨체, 버튼 안 공간을 크게") */
+/* 시작 버튼 글꼴·크기 (dev.md #78, 2026-12-13: "시작하고 싶은 느낌의 글씨체, 버튼 안 공간을 크게") */
 #screen-intro #start-btn {
   max-width: 400px;
   min-height: 82px;
