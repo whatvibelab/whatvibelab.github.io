@@ -305,7 +305,6 @@ window.TESTS = [
     group: "mood",
   },
   {
-    // 2026-10-29 트리 장식과 2종 묶음 업로드 — 지정 순서(1번 트리 장식, 2번 버터 디저트)라 트리 장식 바로 앞에 둠
     id: "butter-dessert",
     emoji: "🧈",
     color: "#fbefc8",
@@ -314,16 +313,6 @@ window.TESTS = [
     path: "tests/butter-dessert/index.html",
     status: "live",
     group: "food",
-  },
-  {
-    id: "tree-ornament",
-    emoji: "🎄",
-    color: "#f6d9de",
-    title: "나는 어떤 트리 장식일까?",
-    subtitle: "트리를 꾸미고 모임을 준비하는 습관과 위기의 순간 선택으로 알아보는 희망편·절망편 트리 장식 유형 테스트",
-    path: "tests/tree-ornament/index.html",
-    status: "live",
-    group: "outside",
   },
   // 2026-11-21 신규 4종 (content.md #32~35, 2종 묶음 2개) — 허브 맨 위부터 놀이기구·조선시대 직업·판타지 직업·동네 가게
   {
@@ -385,6 +374,26 @@ window.TESTS = [
     feature: { label: "연구소 추천", text: "은행 털기, 추격전… 위기의 순간 선택이 희망편과 절망편을 갈라요" },
     subtitle: "은행 털기·추격전 속 선택으로 알아보는 희망편·절망편 GTA 플레이어 유형 테스트",
     path: "tests/gta-player/index.html",
+    status: "live",
+    group: "outside",
+  },
+  {
+    id: "sebaetdon",
+    emoji: "🙇",
+    color: "#fbe6b0",
+    title: "나는 세뱃돈을 얼마 받을 상인가?",
+    subtitle: "세배·덕담·떡국 앞 선택으로 알아보는 희망편·절망편 세뱃돈 금액 유형 테스트",
+    path: "tests/sebaetdon/index.html",
+    status: "live",
+    group: "relation",
+  },
+  {
+    id: "tree-ornament",
+    emoji: "🎄",
+    color: "#f6d9de",
+    title: "나는 크리스마스를 어떻게 보낼 상인가?",
+    subtitle: "약속·케이크·선물 앞 선택으로 알아보는 희망편·절망편 크리스마스 유형 테스트",
+    path: "tests/tree-ornament/index.html",
     status: "live",
     group: "outside",
   },

@@ -1,0 +1,17 @@
+/* 나는 세뱃돈을 얼마 받을 상인가? 스킨 — 색만 덮어쓴다. 구조는 common.css */
+:root {
+  --bg: #fbf7f2;
+  --card-bg: #ffffff;
+  --text: #382b20;
+  --text-sub: #887158;
+  --accent: #b7791f;
+  --accent-dark: #8b5c18;
+  --accent-soft: #f3e8d9;
+  --border: #eedfc9;
+  --shadow: 0 10px 26px rgba(0, 0, 0, 0.1);
+}
+
+.intro-emoji,
+.result-emoji {
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.16));
+}
