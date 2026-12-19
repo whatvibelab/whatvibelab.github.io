@@ -358,7 +358,6 @@
     return sync;
   }
   W.soundButton($("#btn-sound"));
-  W.themeButton($("#theme-btn"));
 
   // ---------- 상태 표시 ----------
   const points = (sd) => { let v = 0; for (let s = 0; s < 64; s++) if (pos.b[s] && (pos.b[s] > 0) === (sd > 0)) v += PTS[Math.abs(pos.b[s])]; return v; };

@@ -148,15 +148,5 @@
     if (b) toast((await copy(b.querySelector("span").textContent)) ? "이어서 보낼 말을 복사했어요" : "글을 길게 눌러 복사해 주세요");
   });
 
-  // ---------- 낮/밤 ----------
-  const tb = $("#theme-btn");
-  const syncTb = () => (tb.textContent = document.documentElement.dataset.theme === "dark" ? "☀️" : "🌙");
-  syncTb();
-  tb.addEventListener("click", () => {
-    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
-    try { localStorage.setItem("wvl-theme", next); } catch (e) {}
-    syncTb();
-  });
   route(true);
 })();

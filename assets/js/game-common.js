@@ -1,5 +1,5 @@
 /* 왓바랩 게임랩 공용 도우미 (planning/dev.md #93) — 체스·바둑이 같이 쓴다 (장기는 같은 내용을 janggi.js 안에 갖고 있음).
- * WVLGame.store.get/set · WVLGame.tak() 착수음 · WVLGame.soundButton(el) · WVLGame.toast(msg) · WVLGame.themeButton(el) · WVLGame.track(name, params)
+ * WVLGame.store.get/set · WVLGame.tak() 착수음 · WVLGame.soundButton(el) · WVLGame.toast(msg) · WVLGame.track(name, params)
  */
 (function () {
   "use strict";
@@ -73,16 +73,6 @@
     toastT = setTimeout(() => el.classList.remove("show"), 1700);
   }
 
-  function themeButton(tb) {
-    const sync = () => (tb.textContent = document.documentElement.dataset.theme === "dark" ? "☀️" : "🌙");
-    sync();
-    tb.addEventListener("click", () => {
-      const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-      document.documentElement.dataset.theme = next;
-      try { localStorage.setItem("wvl-theme", next); } catch (e) {}
-      sync();
-    });
-  }
   const track = (n, p) => { try { window.track && window.track(n, p); } catch (e) {} };
 
   // 두 번 눌러야 하는 버튼(기권·새 대국): 첫 번째는 글자만 바꾸고 3초 안에 다시 누르면 진짜
@@ -104,5 +94,5 @@
     });
   }
 
-  window.WVLGame = { store, unlock, tak, soundButton, toast, themeButton, track, armButton, get soundOn() { return soundOn; } };
+  window.WVLGame = { store, unlock, tak, soundButton, toast, track, armButton, get soundOn() { return soundOn; } };
 })();

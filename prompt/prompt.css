@@ -1,0 +1,62 @@
+/* 이미지 프롬프트 코너 (/prompt/) 전용 스타일. 공통은 assets/css/tool.css — 여기엔 이 화면에만 있거나 값이 다른 것만. */
+:root { --pink: #c93d84; }
+:root[data-theme="dark"] { --pink: #ff9acb; }
+h1 .hl { color: var(--pink); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 24px; padding: 6px; background: var(--accent-soft); border-radius: 18px; }
+.tabs button { border: 0; border-radius: 13px; padding: 13px 6px; background: transparent; color: var(--ink-sub); font: inherit; font-weight: 800; font-size: 15px; cursor: pointer; }
+.tabs button[aria-selected="true"] { background: var(--surface); color: var(--accent); box-shadow: 0 3px 10px rgba(21, 87, 181, 0.14); }
+.tab-note { text-align: center; font-size: 13.5px; color: var(--ink-sub); margin: 12px 0 0; line-height: 1.55; }
+
+.items { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px; }
+.item { display: flex; flex-direction: column; text-align: left; padding: 0; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; box-shadow: var(--shadow); transition: transform 0.15s, border-color 0.15s; }
+.item:hover { transform: translateY(-3px); border-color: var(--c); }
+.item:active { transform: scale(0.98); }
+.pic { position: relative; display: block; aspect-ratio: 4 / 5; width: 100%; background: color-mix(in srgb, var(--c) 16%, var(--surface)); }
+.pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pic i { position: absolute; left: 10px; top: 10px; font-style: normal; font-size: 11.5px; font-weight: 800; color: #fff; background: var(--c); border-radius: 999px; padding: 5px 10px; }
+.ph { position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(circle, color-mix(in srgb, var(--c) 30%, var(--surface)) 0 32%, transparent 33%); }
+.ph b { font-size: 46px; font-weight: 400; line-height: 1; }
+.tx { padding: 13px 14px 15px; display: grid; gap: 4px; }
+.tx b { font-size: 15.5px; }
+.tx small { font-size: 12.5px; color: var(--ink-sub); line-height: 1.45; }
+.past h2 { font-size: 16px; margin: 28px 0 0; color: var(--ink-sub); }
+@media (max-width: 560px) { .items { grid-template-columns: 1fr 1fr; gap: 10px; } .items .pic { aspect-ratio: 1; } .item:first-child:nth-last-child(odd) { grid-column: 1 / -1; } .item:first-child:nth-last-child(odd) .pic { aspect-ratio: 16 / 9; } .tx { padding: 11px 12px 13px; } .tx b { font-size: 14.5px; } }
+
+.card { padding: 20px; margin-top: 14px; }
+.back { border: 0; background: none; color: var(--accent); font: inherit; font-weight: 800; font-size: 14px; padding: 10px 0; margin-top: 4px; cursor: pointer; }
+.m-head { display: flex; align-items: center; gap: 14px; }
+.m-head .pic { width: 76px; aspect-ratio: 1; border-radius: 16px; overflow: hidden; flex: none; }
+.m-head .ph b { font-size: 30px; }
+.m-head h2 { font-family: var(--display); font-weight: 400; font-size: 24px; margin: 0 0 4px; }
+.m-head p { margin: 0; font-size: 13.5px; color: var(--ink-sub); }
+.m-head a { display: inline-block; margin-top: 6px; font-size: 13px; font-weight: 700; color: var(--accent); }
+.q { padding: 15px 0 2px; }
+.q-title { font-weight: 800; font-size: 14.5px; }
+
+.out-h { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; }
+.out-h h3, .fixbox h3 { margin: 0; font-size: 16px; }
+.need { font-size: 12.5px; font-weight: 700; color: var(--ink-sub); }
+.out { margin: 12px 0 14px; padding: 16px; border-radius: 14px; background: var(--bg); border: 1px solid var(--line); font-size: 15.5px; line-height: 1.75; }
+.out mark { background: color-mix(in srgb, var(--c) 24%, transparent); color: inherit; border-radius: 5px; padding: 1px 3px; }
+.copy { width: 100%; border: 0; border-radius: 16px; padding: 17px; font: inherit; font-size: 16.5px; font-weight: 800; cursor: pointer; background: var(--chip-on-bg); color: var(--chip-on-ink); box-shadow: 0 12px 28px rgba(21, 87, 181, 0.25); }
+.copy:active { transform: translateY(2px); }
+.after { margin-top: 12px; padding: 14px 16px; border-radius: 14px; background: var(--plus-soft); font-size: 14.5px; font-weight: 700; line-height: 1.5; }
+.after div { display: flex; gap: 8px; margin-top: 10px; }
+.after a { flex: 1; text-align: center; padding: 11px 6px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: 14px; }
+@media (prefers-reduced-motion: reduce) { .item { transition: none; } }
+.small { font-size: 13px; line-height: 1.6; color: var(--ink-sub); margin: 10px 0 0; }
+.small.warn { color: var(--minus); font-weight: 700; }
+.fixbox > p { margin: 5px 0 4px; font-size: 13.5px; color: var(--ink-sub); line-height: 1.5; }
+.fix { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; text-align: left; margin-top: 8px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--chip-bg); color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; }
+.fix em { font-style: normal; font-size: 12.5px; font-weight: 800; color: var(--accent); flex: none; }
+
+.info { margin-top: 34px; }
+.info h2 { font-size: 19px; margin: 0 0 10px; }
+.info ol { margin: 0; padding-left: 20px; line-height: 1.8; font-size: 14.5px; }
+.info details { border: 1px solid var(--line); background: var(--surface); border-radius: 14px; padding: 13px 16px; margin-top: 8px; }
+.info summary { font-weight: 700; font-size: 14.5px; cursor: pointer; }
+.info details p { font-size: 14px; line-height: 1.65; color: var(--ink-sub); margin: 8px 0 0; }
+.toast { position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 20px); background: #14223d; color: #fff; padding: 12px 18px; border-radius: 999px; font-size: 14px; font-weight: 700; opacity: 0; pointer-events: none; transition: 0.2s; z-index: 30; white-space: nowrap; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }

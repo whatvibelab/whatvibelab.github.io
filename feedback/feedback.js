@@ -175,17 +175,7 @@
   });
   if (backUrl) { const b = $("#go-back"); b.href = backUrl; b.textContent = "보던 화면으로 돌아가기"; }
 
-  // ---------- 낮/밤 ----------
-  const tb = $("#theme-btn");
-  const syncTb = () => (tb.textContent = document.documentElement.dataset.theme === "dark" ? "☀️" : "🌙");
-  syncTb();
-  tb.addEventListener("click", () => {
-    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
-    ls.set("wvl-theme", next);
-    syncTb();
-    showInfo();
-  });
+  window.addEventListener("wvl-theme", showInfo); // 밝기를 바꾸면(theme.js) 함께 보내는 정보도 새로
 
   if (!LIVE) $("#local-note").hidden = false;
   setKind("bug");

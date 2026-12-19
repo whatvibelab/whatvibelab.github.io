@@ -263,23 +263,25 @@
     }
   }
 
-  // "오늘의 무슨상"(dev.md #36) — 열 때마다 384개 결과 중 하나를 새로 무작위로 뽑아 보여준다.
-  // 빌드 시점에 미리 하나(날짜 기반) 넣어 둔 카드를 여기서 다시 무작위로 바꿔 끼우는 것.
+  // "오늘의 무슨상" — 열 때마다 결과 하나를 무작위로 보여준다. 빌드가 미리 넣어 둔 카드를 바꿔 끼우는 것.
+  // 후보는 today-picks.js(테스트마다 3개씩, build-static.js 가 만듦).
   function initTodayPick() {
     const el = document.getElementById("today-pick");
-    const list = window.RESULTS_INDEX;
+    const list = window.TODAY_PICKS;
     if (!el || !list || !list.length) return;
-    const pick = list[Math.floor(Math.random() * list.length)];
+    const [testId, emojiText, name, taglineText] = list[Math.floor(Math.random() * list.length)];
+    const test = (window.TESTS || []).find((t) => t.id === testId);
+    if (!test) return;
     const emoji = el.querySelector(".today-pick-emoji");
     const text = el.querySelector(".today-pick-text strong");
     const tagline = el.querySelector(".today-pick-tagline");
     const link = el.querySelector(".today-pick-link");
-    if (emoji) emoji.textContent = pick.emoji;
-    if (text) text.textContent = "'" + pick.name + "'";
-    if (tagline) tagline.textContent = pick.tagline;
+    if (emoji) emoji.textContent = emojiText;
+    if (text) text.textContent = "'" + name + "'";
+    if (tagline) tagline.textContent = taglineText;
     if (link) {
-      link.href = ROOT + pick.path;
-      link.textContent = pick.testTitle + " 해보기 →";
+      link.href = ROOT + test.path;
+      link.textContent = test.title + " 해보기 →";
     }
   }
 

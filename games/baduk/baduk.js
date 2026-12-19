@@ -274,7 +274,6 @@
     return sync;
   }
   W.soundButton($("#btn-sound"));
-  W.themeButton($("#theme-btn"));
 
   // ---------- 상태 표시 ----------
   function renderStatus() {

@@ -779,14 +779,4 @@
     }
   }
 
-  /* ---------------- 낮/밤 ---------------- */
-  const tb = $("#theme-btn");
-  const syncTb = () => (tb.textContent = document.documentElement.dataset.theme === "dark" ? "☀️" : "🌙");
-  syncTb();
-  tb.addEventListener("click", () => {
-    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
-    try { localStorage.setItem("wvl-theme", next); } catch (e) {}
-    syncTb();
-  });
 })();

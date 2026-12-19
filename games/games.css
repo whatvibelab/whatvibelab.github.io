@@ -1,0 +1,63 @@
+/* 게임 코너 첫 화면 (/games/) — 게임 안 화면은 assets/css/game.css 전용 스타일. 공통은 assets/css/tool.css — 여기엔 이 화면에만 있거나 값이 다른 것만. */
+:root { --shadow-hot: 0 16px 36px rgba(21, 87, 181, 0.16); }
+:root[data-theme="dark"] { --shadow-hot: 0 16px 36px rgba(0, 0, 0, 0.5); }
+.wrap { max-width: 860px; padding: 0 18px 40px; position: relative; z-index: 1; }
+.ad-slot { margin: 22px auto 0; }
+
+.hero { padding: 18px 0 4px; }
+.eyebrow { color: var(--green); background: var(--green-soft); }
+h1 { font-size: clamp(30px, 7.4vw, 46px); }
+h1 .hl { color: var(--green); }
+.lead { max-width: 560px; }
+
+.genre-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin: 22px 0 4px; }
+.chip { padding: 9px 15px; font-weight: 700; }
+.chip small { font-weight: 700; opacity: 0.75; margin-left: 3px; }
+
+.genre { margin-top: 26px; }
+.genre-h { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.genre-h h2 { font-family: var(--display); font-weight: 400; font-size: 26px; margin: 0; }
+.genre-h p { margin: 0; font-size: 13.5px; color: var(--ink-sub); }
+.game-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 12px; }
+@media (max-width: 760px) { .game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .game-grid { grid-template-columns: 1fr; } }
+/* 게임 카드 = 눌러 보고 싶은 양각 버튼 (2026-12-13): 그림 2/3 · 글 1/3, 아랫면 두께(--edge)가 있어 누르면 쑥 들어감 */
+.game {
+  --c: var(--green);
+  --edge: color-mix(in srgb, var(--c) 72%, #0b1530);
+  position: relative; display: flex; flex-direction: column; gap: 8px; padding: 8px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 88%, #fff) 0%, var(--surface) 55%);
+  border: 1.5px solid color-mix(in srgb, var(--c) 45%, var(--line)); border-radius: 22px;
+  text-decoration: none; color: inherit;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55), inset 0 -2px 0 rgba(0, 0, 0, 0.06), 0 6px 0 var(--edge), 0 12px 22px rgba(20, 40, 90, 0.22);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+[data-theme="dark"] .game { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -2px 0 rgba(0, 0, 0, 0.25), 0 6px 0 var(--edge), 0 12px 22px rgba(0, 0, 0, 0.45); }
+a.game:hover { transform: translateY(-3px); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55), inset 0 -2px 0 rgba(0, 0, 0, 0.06), 0 9px 0 var(--edge), 0 18px 28px rgba(20, 40, 90, 0.26); }
+a.game:active { transform: translateY(5px); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.4), 0 1px 0 var(--edge), 0 3px 8px rgba(20, 40, 90, 0.2); }
+a.game:hover .thumb svg { transform: scale(1.06); }
+.thumb {
+  position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 15px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08), 0 2px 0 rgba(255, 255, 255, 0.6), 0 -1px 0 rgba(0, 0, 0, 0.08);
+}
+.thumb::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 38%, rgba(0, 0, 0, 0) 70%, rgba(0, 0, 0, 0.14) 100%);
+  box-shadow: inset 0 2px 1px rgba(255, 255, 255, 0.45), inset 0 -3px 2px rgba(0, 0, 0, 0.12); }
+.thumb svg { display: block; width: 100%; height: 100%; transition: transform 0.3s ease; }
+.thumb .st { position: absolute; top: 10px; right: 10px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18); }
+.st { font-size: 11.5px; font-weight: 800; border-radius: 999px; padding: 5px 10px; background: rgba(255, 255, 255, 0.92); color: #526384; }
+.st.on { background: #1fa682; color: #fff; }
+.game-body { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 8px; padding: 2px 8px 6px; flex: 1; }
+.game h3 { margin: 0; font-size: 19px; font-weight: 800; }
+.game p { grid-column: 1 / -1; grid-row: 2; margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink-sub);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.game .go { grid-column: 2; grid-row: 1; font-size: 13px; font-weight: 800; color: var(--c); white-space: nowrap; }
+.game.soon { --edge: color-mix(in srgb, var(--line) 80%, #8a97b5); border-color: var(--line); }
+.game.soon .thumb svg { filter: saturate(0.55) brightness(0.97); }
+.game.soon .go { color: var(--ink-sub); }
+
+.about { margin-top: 36px; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 18px 20px; }
+.about h2 { font-family: var(--display); font-weight: 400; font-size: 23px; margin: 0 0 6px; }
+.about ul { margin: 6px 0 0; padding-left: 20px; color: var(--ink-sub); font-size: 14.5px; line-height: 1.75; }
+.foot { margin-top: 30px; display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 8px; padding: 0; line-height: inherit; }
+.foot a { color: var(--ink-sub); }

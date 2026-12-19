@@ -1,0 +1,548 @@
+/* 테스트 모음(tests/index.html) 전용 스타일 — 카드 목록·검색·탭·소개·FAQ. 공통은 common.css */
+
+.hub-title {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.3;
+  margin: 0 0 6px;
+  word-break: keep-all;
+}
+
+.hub-subtitle {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-sub);
+  word-break: keep-all;
+  margin: 0;
+}
+
+.hub-search-icon {
+  position: absolute;
+  left: 16px;
+  color: var(--sub);
+  pointer-events: none;
+}
+
+.hub-search-input {
+  width: 100%;
+  height: 48px;
+  padding: 0 44px 0 46px;
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  background: var(--card-bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 16px; /* 16px 미만이면 iOS가 입력 시 화면을 확대한다 */
+  font-weight: 600;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.hub-search-input::placeholder {
+  color: var(--sub);
+  font-weight: 500;
+}
+
+.hub-search-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.hub-search-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  display: none;
+}
+
+.hub-search-clear {
+  position: absolute;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--sub);
+  cursor: pointer;
+}
+
+.hub-search-clear:hover,
+.hub-search-clear:focus-visible {
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+}
+
+.hub-search-status {
+  margin: 0 4px 8px;
+  font-size: 13px;
+  color: var(--sub);
+}
+
+.hub-search-status:empty {
+  margin: 0;
+}
+
+.hub-search-empty {
+  margin: 24px 8px 48px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--sub);
+}
+
+/* "오늘의 무슨상"(dev.md #36) — 검색창 아래 작은 카드. 테스트마다 이모지·문구 길이가 달라
+   로딩 시(hub.js가 다시 뽑을 때) 레이아웃이 흔들리지 않도록 최소 높이를 준다. */
+/* 테스트 모음 맨 위 큰 추천 카드 (dev.md #94) — 그림은 .art-{테스트 id} 로 테스트마다 따로 */
+.feature-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
+  min-height: 220px;
+  margin: 0 0 14px;
+  padding: 22px 24px;
+  border-radius: var(--radius-lg);
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  color: #fff;
+  overflow: hidden;
+  box-shadow: 0 14px 32px rgba(80, 40, 130, 0.28);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.feature-card[hidden] { display: none; }
+.feature-card:hover { transform: translateY(-2px); box-shadow: 0 18px 38px rgba(80, 40, 130, 0.36); }
+.feature-card:active { transform: scale(0.99); }
+.feature-label { padding: 4px 11px; border-radius: 999px; background: rgba(255, 255, 255, 0.92); color: #5b2f96; font-size: 12px; font-weight: 800; }
+.feature-title { font-family: "Jua", "Pretendard Variable", Pretendard, sans-serif; font-weight: 400; font-size: clamp(25px, 6.6vw, 34px); line-height: 1.2; word-break: keep-all; text-shadow: 0 2px 8px rgba(50, 20, 95, 0.6); }
+.feature-text { max-width: 420px; font-size: 14px; font-weight: 600; line-height: 1.5; word-break: keep-all; text-shadow: 0 1px 5px rgba(50, 20, 95, 0.75); }
+.feature-go { margin-top: 4px; padding: 10px 18px; border-radius: 999px; background: #fff; color: #5b2f96; font-size: 14px; font-weight: 800; box-shadow: 0 5px 14px rgba(50, 20, 95, 0.3); }
+.feature-card.art-gta-player {
+  background:
+    linear-gradient(90deg, rgba(74, 37, 131, 0.82) 0%, rgba(74, 37, 131, 0.6) 55%, rgba(74, 37, 131, 0) 92%),
+    url("../../tests/gta-player/img/palm-right.svg") right bottom / auto 100% no-repeat,
+    radial-gradient(circle at 74% 100%, #fff6e2 0, #ffe0b4 70px, transparent 72px) top / 100% calc(100% - 48px) no-repeat,
+    url("../../tests/gta-player/img/skyline.svg") right bottom 48px / 480px 60px repeat-x,
+    linear-gradient(180deg, #a98be0, #8f74d6) bottom / 100% 48px no-repeat,
+    linear-gradient(180deg, #b79af0 0%, #d3a8ee 34%, #f3b3d6 58%, #ffc9ae 78%);
+}
+@media (prefers-reduced-motion: reduce) { .feature-card, .feature-card:hover { transform: none; transition: none; } }
+
+.today-pick-emoji {
+  flex-shrink: 0;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.today-pick-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.today-pick-text {
+  margin: 0 0 2px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+  word-break: keep-all;
+}
+
+.today-pick-text strong {
+  font-weight: 800;
+  color: var(--accent-dark);
+}
+
+.today-pick-tagline {
+  margin: 0 0 4px;
+  font-size: 12.5px;
+  color: var(--sub);
+  word-break: keep-all;
+}
+
+.test-card.soon {
+  opacity: 0.55;
+}
+
+.test-card.soon .test-card-badge {
+  background: #eee;
+  color: #999;
+}
+
+.card-list .test-card-badge {
+  margin-top: auto;
+}
+
+@media (min-width: 768px) {
+  .hub-wrap {
+    max-width: 760px;
+  }
+  .hub-title {
+    font-size: 34px;
+  }
+  .hub-subtitle {
+    font-size: 15px;
+  }
+
+  /* 글 패널만 읽기 좋은 폭으로 (카드 패널은 넓게 유지) */
+  .hub-wrap .tab-text {
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .card-list .test-card-badge {
+    margin-top: 0;
+  }
+}
+
+.hub-footer {
+  text-align: center;
+  padding: 20px 0 40px;
+  font-size: 12px;
+  color: var(--text-sub);
+}
+
+.hub-footer a {
+  color: var(--accent-dark);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.tab-list {
+  display: none;
+}
+
+/* 탭 바 = 페이지의 중제목 역할. 한 장의 카드 안에 4칸(휴대폰 2×2) 세그먼트로, 아이콘 + 굵은 글씨. */
+.tabs.js-tabs .tab-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0 0 20px;
+  padding: 6px;
+  border-radius: 20px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.tab-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 10px 10px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+  word-break: keep-all;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tab-btn::before {
+  flex-shrink: 0;
+  font-size: 18px;
+  line-height: 1;
+}
+#tab-tests::before { content: "🧪"; }
+#tab-about::before { content: "🔬"; }
+#tab-howto::before { content: "🧭"; }
+#tab-faq::before { content: "💬"; }
+
+.tab-btn:hover {
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+}
+
+.tab-btn[aria-selected="true"] {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(29, 111, 220, 0.35);
+}
+
+.tab-btn:focus-visible {
+  outline: 2px solid var(--accent-dark);
+  outline-offset: 2px;
+}
+
+/* 모바일: 4개 탭이 한 줄에 안 들어가 3+1로 남지 않도록 2×2 균등 배치 */
+@media (max-width: 767px) {
+  .tabs.js-tabs .tab-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tab-btn {
+    font-size: 14px;
+    min-height: 46px;
+  }
+}
+
+/* 글 패널(소개/이용/FAQ)은 static-info 타이포그래피를 재사용하되, 페이지 하단 안내용
+   구분선·여백은 빼고 탭 안에서 자연스럽게 보이게 한다. (카드 패널은 static-info가 아님) */
+.hub-main .tab-panel.static-info {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+.hub-main .tab-panel + .tab-panel {
+  margin-top: 28px; /* JS 없이 모두 펼쳐 보일 때의 패널 간격 */
+}
+
+.hub-main .tabs.js-tabs .tab-panel + .tab-panel {
+  margin-top: 0;
+}
+
+/* --------------------------------------------------------------------------
+   허브 하단 탭 디자인 (planning/design.md 요청 #1)
+   소개 = 일러스트 + 수치 카드 / 이용 = 단계 카드 / FAQ = 채팅 말풍선.
+   기존 .static-info 규칙(h2·p·ol·li)보다 우선하도록 .hub-main 아래에 둔다.
+   -------------------------------------------------------------------------- */
+.hub-main .panel-title {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: var(--text);
+  word-break: keep-all;
+  text-wrap: balance;
+}
+
+.hub-main .panel-title .hl {
+  padding: 0 3px;
+  margin: 0 -3px;
+  background: linear-gradient(transparent 58%, var(--gold-mark) 58%, var(--gold-mark) 92%, transparent 92%);
+}
+
+/* 소개·이용 탭의 보충 안내 (소제목 + 본문 + 목록) */
+.hub-main .sub-title {
+  margin: 28px 0 8px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 19px;
+  line-height: 1.4;
+  color: var(--text);
+  word-break: keep-all;
+}
+
+.hub-main .info-text {
+  margin: 0 0 10px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--body);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.hub-main .info-text b,
+.hub-main .info-list b {
+  font-weight: 800;
+  color: var(--text);
+}
+
+.hub-main .info-list {
+  margin: 0 0 10px;
+  padding-left: 20px;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--body);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.hub-main .info-list li {
+  margin-bottom: 6px;
+}
+
+/* 탭: 소개 */
+.hub-main .hero {
+  display: block;
+  width: 160px;
+  height: 112px;
+  margin: 0 auto 10px;
+}
+
+.hub-main .stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.hub-main .stat {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 12px 12px 10px;
+  border-radius: 18px;
+}
+
+.hub-main .stat:nth-child(1) { background: var(--blue-soft); }
+.hub-main .stat:nth-child(2) { background: var(--accent-soft); }
+.hub-main .stat:nth-child(3) { background: var(--gold-soft); }
+.hub-main .stat:nth-child(4) { background: var(--mint-soft); }
+
+.hub-main .stat img {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 3px 4px rgba(60, 40, 20, 0.12));
+}
+
+.hub-main .stat .num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 21px;
+  line-height: 1.15;
+  color: var(--text);
+}
+
+.hub-main .stat .lab {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sub);
+  word-break: keep-all;
+}
+
+/* 탭: 이용 방법 */
+.hub-main .steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hub-main .step .no {
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1;
+  color: var(--coral-deep);
+  box-shadow: 0 3px 8px rgba(60, 40, 20, 0.1);
+}
+
+/* 탭: 자주 묻는 질문 — 질문은 오른쪽 코랄 말풍선, 답변은 왼쪽 흰 말풍선 */
+.hub-main .chat {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.hub-main .qa {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hub-main .a .bubble {
+  margin: 0;
+  max-width: 84%;
+  padding: 12px 15px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 22px 22px 22px 6px;
+  box-shadow: 0 4px 12px rgba(60, 40, 20, 0.05);
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--body);
+  word-break: keep-all;
+}
+
+.hub-main .a .bubble a {
+  color: var(--coral-deep);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* 내 연구원 카드 — 넓은 PC 화면에서는 허브 본문(760px) 오른쪽 빈 공간에 고정해 스크롤해도 따라다닌다.
+   본문 오른쪽 끝(50% + 380px)에서 24px 띄우고, 남는 폭에 맞춰 240~280px. 이보다 좁으면 지금처럼 맨 위. */
+@media (min-width: 1300px) {
+  .hub-wrap .me-card {
+    position: fixed;
+    top: 24px;
+    left: calc(50% + 380px + 24px);
+    width: min(280px, calc(50vw - 380px - 48px));
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    margin: 0;
+    z-index: 20;
+  }
+  .hub-wrap .me-top {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+  }
+  .hub-wrap .me-avatar {
+    width: 96px;
+    height: 96px;
+  }
+  .hub-wrap .me-info {
+    width: 100%;
+  }
+  .hub-wrap .me-line {
+    margin-bottom: 10px;
+  }
+  .hub-wrap .me-stamp {
+    justify-content: center;
+  }
+  .hub-wrap .me-meta {
+    text-align: center;
+  }
+  .hub-wrap .me-link {
+    display: flex;
+    justify-content: center;
+  }
+  .hub-wrap .me-hair-btn canvas {
+    width: 32px;
+    height: 32px;
+  }
+}
+/* 넓은 PC 오른쪽 고정 카드에서는 세로로 */
+@media (min-width: 1300px) {
+  .hub-wrap .me-card.compact .me-top { flex-direction: column; }
+  .hub-wrap .me-row { flex-direction: column; }
+  .hub-wrap .me-row .me-link { justify-content: center; }
+  .hub-wrap .me-card:not(.compact) .me-avatar { width: 80px; height: 80px; }
+}
+
+@media (max-width: 480px) {
+  .today-pick-tagline { display: none; }
+  .tabs.js-tabs .tab-list { padding: 4px; gap: 4px; margin-bottom: 14px; }
+  .tab-btn { min-height: 42px; padding: 8px; }
+}
+
+/* 넓은 PC 오른쪽 고정 카드: 반짝이 별이 카드 밖으로 살짝 나가도 스크롤바가 생기지 않게 (2026-11-22)
+   화면 높이가 넉넉하면 넘침 허용, 아주 낮은 화면에서만 세로 스크롤(스크롤바는 숨김) */
+@media (min-width: 1300px) {
+  .hub-wrap .me-card {
+    overflow-x: hidden;
+    scrollbar-width: none;
+  }
+  .hub-wrap .me-card::-webkit-scrollbar { display: none; }
+}
+@media (min-width: 1300px) and (min-height: 600px) {
+  .hub-wrap .me-card {
+    overflow: visible;
+    max-height: none;
+  }
+}

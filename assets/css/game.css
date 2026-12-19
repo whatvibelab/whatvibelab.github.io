@@ -1,48 +1,22 @@
 /* 왓바랩 게임랩 공용 화면 (planning/dev.md #91·#93) — 장기·체스·바둑이 같이 쓴다.
    게임마다 다른 것(판 색, 기물 모양)만 각 페이지 <style> 에 둔다. 실험실 디자인 토큰은 다른 tool 페이지와 같다. */
-:root {
-  color-scheme: light;
-  --bg: #f1f8ff; --surface: #fff; --ink: #14223d; --ink-sub: #526384;
-  --line: #d6e5f6; --accent: #1d6fdc; --accent-soft: #e1f0ff; --green: #1fa682; --green-soft: #ddf5ec;
-  --chip-bg: #fff; --chip-on-bg: #1d6fdc; --chip-on-ink: #fff;
-  --shadow: 0 10px 30px rgba(21, 87, 181, 0.08);
-  --display: "Jua", "Pretendard Variable", Pretendard, sans-serif;
-  --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
-}
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #0a1428; --surface: #12203c; --ink: #eaf3ff; --ink-sub: #9fb4d4;
-  --line: #233657; --accent: #6cb8ff; --accent-soft: #17305a; --green: #4fd1ab; --green-soft: #133a33;
-  --chip-bg: #12203c; --chip-on-bg: #5ab8ff; --chip-on-ink: #06142b;
-  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-}
-* { box-sizing: border-box; }
-body { margin: 0; font-family: "Pretendard Variable", Pretendard, "Noto Sans KR", sans-serif; color: var(--ink); background-color: var(--bg); -webkit-font-smoothing: antialiased; word-break: keep-all; }
-[hidden] { display: none !important; }
-.wrap { max-width: 760px; margin: 0 auto; padding: 0 18px 40px; position: relative; z-index: 1; }
-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
-header a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
-header img.mark { width: 30px; height: 30px; }
-header img.word { height: 28px; width: auto; }
-.theme-btn { border: 1px solid var(--line); background: var(--surface); color: var(--ink); width: 38px; height: 38px; border-radius: 50%; cursor: pointer; font-size: 16px; }
-.ad-slot { max-width: 728px; margin: 22px auto 0; display: grid; place-items: center; }
+.wrap { max-width: 760px; padding: 0 18px 40px; position: relative; z-index: 1; }
+.ad-slot { margin: 22px auto 0; }
 .crumb { font-size: 13px; color: var(--ink-sub); margin: 2px 0 0; }
 .crumb a { color: var(--accent); text-decoration: none; font-weight: 700; }
 
-.hero { text-align: center; padding: 14px 0 4px; }
-.eyebrow { display: inline-block; font: 700 11px/1 var(--mono); letter-spacing: 0.16em; color: var(--green); background: var(--green-soft); border-radius: 999px; padding: 7px 12px; }
-h1 { font-family: var(--display); font-weight: 400; font-size: clamp(30px, 7.4vw, 44px); line-height: 1.2; margin: 14px 0 10px; }
+.hero { padding: 14px 0 4px; }
+.eyebrow { color: var(--green); background: var(--green-soft); }
+h1 { font-size: clamp(30px, 7.4vw, 44px); }
 h1 .hl { color: var(--green); }
-.lead { color: var(--ink-sub); font-size: 15.5px; line-height: 1.65; margin: 0 auto; max-width: 540px; }
+.lead { max-width: 540px; }
 
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); padding: 18px; margin-top: 16px; }
+.card { border-radius: 22px; padding: 18px; margin-top: 16px; }
 .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; }
 @media (max-width: 560px) { .opts { grid-template-columns: 1fr; } }
 .q-title { font-weight: 800; font-size: 14px; margin-top: 8px; }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
-.chip { border: 1.5px solid var(--line); background: var(--chip-bg); color: var(--ink); border-radius: 999px; padding: 8px 13px; font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; }
-.chip:hover { border-color: var(--accent); }
-.chip[aria-pressed="true"] { background: var(--chip-on-bg); border-color: var(--chip-on-bg); color: var(--chip-on-ink); }
+.chips { gap: 6px; margin-top: 7px; }
+.chip { padding: 8px 13px; font-size: 13.5px; font-weight: 700; }
 .setup-h { font-family: var(--display); font-weight: 400; font-size: 22px; margin: 0 0 4px; }
 .opts .full { grid-column: 1 / -1; }
 .hint { font-weight: 600; font-size: 12px; color: var(--ink-sub); margin-left: 4px; }
@@ -186,7 +160,7 @@ body.phase-setup .newbar { display: none; }
 .faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 13px 16px; margin-top: 8px; }
 .faq summary { font-weight: 800; cursor: pointer; font-size: 15px; }
 .faq p { color: var(--ink-sub); font-size: 14px; line-height: 1.7; margin: 8px 0 2px; }
-.foot { text-align: center; font-size: 13px; color: var(--ink-sub); margin-top: 30px; display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 8px; }
+.foot { margin-top: 30px; display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 8px; padding: 0; line-height: inherit; }
 .foot a { color: var(--ink-sub); }
 
 /* 난이도 네 개는 좁은 곳(휴대폰, 넓은 화면의 옆 랭킹 판)에서도 한 줄에 */

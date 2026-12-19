@@ -29,6 +29,22 @@
     return null;
   }
 
+  // 이미지 저장 도구(html2canvas, 약 45KB)는 필요할 때만 받는다
+  let h2cLoading = null;
+  function loadHtml2Canvas() {
+    if (window.html2canvas) return Promise.resolve(window.html2canvas);
+    if (!h2cLoading) {
+      h2cLoading = new Promise((ok, fail) => {
+        const s = document.createElement("script");
+        s.src = "https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js";
+        s.onload = () => ok(window.html2canvas);
+        s.onerror = () => { h2cLoading = null; s.remove(); fail(new Error("html2canvas")); };
+        document.head.appendChild(s);
+      });
+    }
+    return h2cLoading;
+  }
+
   function escapeHtml(str) {
     const div = document.createElement("div");
     div.textContent = str == null ? "" : String(str);
@@ -1155,6 +1171,7 @@
       };
     }
     document.getElementById("mycard-save").onclick = () => saveCardImage(info, entries);
+    loadHtml2Canvas().catch(() => {}); // 저장 버튼을 누르면 바로 만들도록 화면이 뜬 뒤에 미리 받아 둔다
     document.getElementById("mycard-share").onclick = () => shareCard(info, entries);
   }
 
@@ -1267,10 +1284,6 @@
 
   function saveCardImage(info, entries) {
     if (typeof window.track === "function") window.track("save_image", { test_id: "mycard", result_name: String(entries.length) });
-    if (typeof html2canvas === "undefined") {
-      showToast("이미지 만들기 기능을 불러오지 못했어요. 새로고침 후 다시 해 주세요.");
-      return;
-    }
     const btn = document.getElementById("mycard-save");
     const original = btn ? btn.textContent : "";
     const reset = () => {
@@ -1283,9 +1296,13 @@
       btn.disabled = true;
       btn.textContent = "카드 만드는 중...";
     }
-    const card = buildCardImage(info, entries);
-    document.body.appendChild(card);
-    html2canvas(card, { scale: 1, backgroundColor: null })
+    let card = null;
+    loadHtml2Canvas()
+      .then((html2canvas) => {
+        card = buildCardImage(info, entries);
+        document.body.appendChild(card);
+        return html2canvas(card, { scale: 1, backgroundColor: null });
+      })
       .then((canvas) => {
         if (card.parentNode) document.body.removeChild(card);
         canvas.toBlob((blob) => {
@@ -1295,7 +1312,7 @@
         }, "image/png");
       })
       .catch(() => {
-        if (card.parentNode) document.body.removeChild(card);
+        if (card && card.parentNode) document.body.removeChild(card);
         showToast("이미지를 만들지 못했어요. 다시 해 주세요.");
         reset();
       });

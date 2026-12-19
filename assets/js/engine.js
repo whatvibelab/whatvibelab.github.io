@@ -55,6 +55,22 @@
     if (typeof window.track === "function") window.track(name, params);
   }
 
+  // 이미지 저장 도구(html2canvas, 약 45KB)는 필요할 때만 받는다
+  let h2cLoading = null;
+  function loadHtml2Canvas() {
+    if (window.html2canvas) return Promise.resolve(window.html2canvas);
+    if (!h2cLoading) {
+      h2cLoading = new Promise((ok, fail) => {
+        const s = document.createElement("script");
+        s.src = "https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js";
+        s.onload = () => ok(window.html2canvas);
+        s.onerror = () => { h2cLoading = null; s.remove(); fail(new Error("html2canvas")); };
+        document.head.appendChild(s);
+      });
+    }
+    return h2cLoading;
+  }
+
   function showScreen(name) {
     ["intro", "quiz", "result"].forEach((s) => {
       const el = $("screen-" + s);
@@ -493,6 +509,7 @@
       renderRecommendations();
 
       showScreen("result");
+      loadHtml2Canvas().catch(() => {}); // 결과를 보는 동안 미리 받아 둔다(저장 버튼을 누르면 바로 만들도록)
     }
 
     // ---------- 다른 테스트 추천 ----------
@@ -582,11 +599,6 @@
     // ---------- 결과 이미지 카드 ----------
     function saveResultCard(result, displayName) {
       track("save_image", { test_id: config.meta.id, result_name: result.name });
-      if (typeof html2canvas === "undefined") {
-        showToast("이미지 생성 기능을 불러오지 못했어요. 새로고침 후 다시 시도해주세요.");
-        return;
-      }
-
       const saveBtn = $("save-card-btn");
       const originalLabel = saveBtn ? saveBtn.textContent : "";
       const resetBtn = () => {
@@ -600,10 +612,13 @@
         saveBtn.textContent = "카드 만드는 중...";
       }
 
-      const card = buildShareCard(result, displayName);
-      document.body.appendChild(card);
-
-      html2canvas(card, { scale: 1, backgroundColor: null })
+      let card = null;
+      loadHtml2Canvas()
+        .then((html2canvas) => {
+          card = buildShareCard(result, displayName);
+          document.body.appendChild(card);
+          return html2canvas(card, { scale: 1, backgroundColor: null });
+        })
         .then((canvas) => {
           if (card.parentNode) document.body.removeChild(card);
           canvas.toBlob((blob) => {
@@ -617,8 +632,8 @@
           }, "image/png");
         })
         .catch(() => {
-          if (card.parentNode) document.body.removeChild(card);
-          showToast("이미지 생성에 실패했어요. 다시 시도해주세요.");
+          if (card && card.parentNode) document.body.removeChild(card);
+          showToast(card ? "이미지 생성에 실패했어요. 다시 시도해주세요." : "이미지 생성 기능을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 시도해주세요.");
           resetBtn();
         });
     }
