@@ -2,12 +2,13 @@
  *
  * - 사람 구분: Firebase 익명 로그인 uid (가입 없음, 같은 브라우저면 유지). IP 는 쓰지 않는다.
  * - 닉네임: 처음엔 랜덤("느긋한 수달 27"), 바꾸면 이름만 바뀌고 기록은 그대로(uid 기준).
- * - 저장 위치: Firestore boards/{게임-난이도-time|wins}/entries/{uid}  (보안 규칙 원본: planning/firebase/firestore.rules)
+ * - 저장 위치: Firestore games/{게임-난이도-time|wins|score}/entries/{uid}  (Firebase 프로젝트 whatvibelab-52029, 2026-12-21 새로 만듦)  (score = 점수 게임, 농구)  (보안 규칙 원본: planning/firebase/firestore.rules)
  * - Firebase SDK 는 랭킹을 볼 때·기록을 올릴 때만 내려받는다(처음 화면을 무겁게 하지 않음).
  * 설정값은 assets/js/firebase-config.js 의 window.WVL_FIREBASE_CONFIG. 없으면 랭킹만 꺼지고 게임은 그대로 된다.
  *
  * 쓰는 법: WVLRank.getNick() / WVLRank.setNick(name) / WVLRank.submitWin(game, level, { ms, moves, timed })
- *          WVLRank.top(game, level, "time" | "wins", n) → { rows: [{ uid, nick, ms?, moves?, wins? }], me: uid|null }
+ *          WVLRank.submitScore(game, level, { score, goals }) → { best: 이번이 최고 점수인지, bestScore }
+ *          WVLRank.top(game, level, "time" | "wins" | "score", n) → { rows: [{ uid, nick, ms?, moves?, wins?, score?, goals? }], me: uid|null }
  */
 /* 난이도 이름·순서 — 모든 게임 공용 (planning/dev.md #100).
  * 번호는 컴퓨터 세기이자 랭킹 판·전적 번호라서 바꾸지 않는다: 4 입문 · 5 중급 · 1 고급(옛 입문) · 2 지옥(옛 보통) · 3 힌트 전용(옛 고수) */
@@ -97,6 +98,8 @@
     const cred = await f.authM.signInAnonymously(f.auth);
     return { f, uid: cred.user.uid };
   }
+  // 데이터베이스 맨 위 폴더 = 카테고리. 게임 랭킹은 games (다른 코너가 생기면 옆에 폴더를 하나 더 만든다)
+  const ROOT = "games";
   const board = (game, level, kind) => `${game}-${level}-${kind}`;
   function rememberBoard(id) {
     const list = JSON.parse(ls.get(LS_BOARDS) || "[]");
@@ -109,14 +112,14 @@
     const { doc, getDoc, setDoc, increment, serverTimestamp } = f.fsM;
     const nick = getNick();
     const wId = board(game, level, "wins");
-    const wRef = doc(f.db, "boards", wId, "entries", uid);
+    const wRef = doc(f.db, ROOT, wId, "entries", uid);
     await setDoc(wRef, { nick, wins: increment(1), at: serverTimestamp() }, { merge: true });
     rememberBoard(wId);
     const wSnap = await getDoc(wRef);
     const out = { wins: wSnap.exists() ? wSnap.data().wins : 1, best: false, bestMs: null };
     if (rec.timed && rec.ms >= 10000) {
       const tId = board(game, level, "time");
-      const tRef = doc(f.db, "boards", tId, "entries", uid);
+      const tRef = doc(f.db, ROOT, tId, "entries", uid);
       const old = await getDoc(tRef);
       const oldMs = old.exists() ? old.data().ms : null;
       const ms = Math.round(rec.ms);
@@ -130,6 +133,21 @@
     return out;
   }
 
+  // 점수 게임(농구) 한 판 올리기: 사람마다 최고 점수 하나, 더 높을 때만 바꾼다 → { best, bestScore }
+  async function submitScore(game, level, rec) {
+    const { f, uid } = await signIn();
+    const { doc, getDoc, setDoc, serverTimestamp } = f.fsM;
+    const id = board(game, level, "score");
+    const ref = doc(f.db, ROOT, id, "entries", uid);
+    const old = await getDoc(ref);
+    const oldScore = old.exists() ? old.data().score : null;
+    const score = Math.round(rec.score), goals = Math.round(rec.goals);
+    rememberBoard(id);
+    if (oldScore != null && score <= oldScore) return { best: false, bestScore: oldScore };
+    await setDoc(ref, { nick: getNick(), score, goals, at: serverTimestamp() });
+    return { best: true, bestScore: score };
+  }
+
   // 닉네임 바꾸기: 이 기기에서 기록을 올린 랭킹 판의 이름도 함께 바꾼다(기록 숫자는 그대로)
   async function setNick(raw) {
     const c = cleanNick(raw);
@@ -141,7 +159,7 @@
       try {
         const { f, uid } = await signIn();
         const { doc, updateDoc, serverTimestamp } = f.fsM;
-        await Promise.all(boards.map((b) => updateDoc(doc(f.db, "boards", b, "entries", uid), { nick: c.nick, at: serverTimestamp() }).catch(() => {})));
+        await Promise.all(boards.map((b) => updateDoc(doc(f.db, ROOT, b, "entries", uid), { nick: c.nick, at: serverTimestamp() }).catch(() => {})));
       } catch (e) {}
     }
     return { nick: c.nick };
@@ -151,8 +169,8 @@
     const f = await fb();
     const { collection, query, orderBy, limit, getDocs } = f.fsM;
     const q = query(
-      collection(f.db, "boards", board(game, level, kind), "entries"),
-      kind === "time" ? orderBy("ms", "asc") : orderBy("wins", "desc"),
+      collection(f.db, ROOT, board(game, level, kind), "entries"),
+      kind === "time" ? orderBy("ms", "asc") : orderBy(kind === "score" ? "score" : "wins", "desc"),
       limit(n || 20)
     );
     const [snap, me] = await Promise.all([getDocs(q), currentUid().catch(() => null)]);
@@ -201,8 +219,8 @@
     });
     syncNick();
 
-    const rk = { kind: "time", level: window.WVLLevels.def };
-    const DESC = { time: opts.timeDesc || "가장 빨리 이긴 기록이에요 (대국 시작부터, 무르기 없이). 사람마다 최고 기록 하나.", wins: "이긴 판이 많은 순서예요 (무르기 없이 이긴 판만)." };
+    const rk = { kind: opts.kind || "time", level: window.WVLLevels.def };
+    const DESC = { time: opts.timeDesc || "가장 빨리 이긴 기록이에요 (대국 시작부터, 무르기 없이). 사람마다 최고 기록 하나.", wins: "이긴 판이 많은 순서예요 (무르기 없이 이긴 판만).", score: opts.scoreDesc || "한 판 최고 점수가 높은 순서예요. 사람마다 최고 기록 하나." };
     function chips(id, key, parse) {
       const box = $(id);
       if (!box) return;
@@ -227,7 +245,7 @@
         if (!rows.length) { list.innerHTML = '<li class="rank-empty">아직 기록이 없어요. 첫 번째 주인공이 되어 보세요!</li>'; return; }
         const medal = ["🥇", "🥈", "🥉"];
         list.innerHTML = rows.map((r, i) => {
-          const val = rk.kind === "time" ? `${fmtTime(r.ms)}<small>${r.moves}수</small>` : `${r.wins}승`;
+          const val = rk.kind === "time" ? `${fmtTime(r.ms)}<small>${r.moves}수</small>` : rk.kind === "score" ? `${r.score}점<small>${r.goals}골</small>` : `${r.wins}승`;
           return `<li class="${r.uid === me ? "me" : ""}"><span class="no">${medal[i] || i + 1}</span><span class="nm">${esc(r.nick)}${r.uid === me ? "<small>나</small>" : ""}</span><span class="val">${val}</span></li>`;
         }).join("");
       }).catch(() => { list.innerHTML = '<li class="rank-empty">랭킹을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</li>'; });
@@ -280,6 +298,6 @@
 
   window.WVLRank = {
     get available() { return available(); },
-    getNick, setNick, isAutoNick, cleanNick, randomNick, submitWin, top, fmtTime, mountUI,
+    getNick, setNick, isAutoNick, cleanNick, randomNick, submitWin, submitScore, top, fmtTime, mountUI,
   };
 })();

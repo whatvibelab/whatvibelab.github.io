@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex">
+<meta name="description" content="왓바랩 드래그샷 농구의 게임 화면이에요. 공을 드래그해서 슛을 던져요.">
+<title>드래그샷 농구 | 왓바랩</title>
+<!-- 왓바랩 드래그샷 농구 게임 화면 (planning/dev.md #109). games/basketball/index.html 안의 iframe 으로만 연다.
+     원본은 따로 보관 중인 빌드 proto-1.44 를 복사해 CrazyGames 연결·QA 기록을 빼고 글자를 한국어로 바꾼 것 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #141428; }
+  body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; outline: none; }
+</style>
+</head>
+<body>
+<h1 style="position:absolute;left:-9999px">드래그샷 농구</h1>
+<canvas id="game" tabindex="0" aria-label="드래그샷 농구 게임 화면. 공을 드래그했다 놓으면 슛을 던져요."></canvas>
+<script src="arcade_pool.js"></script>
+<script src="core.js"></script>
+<script src="js/10_setup.js"></script>
+<script src="js/11_art.js"></script>
+<script src="js/20_audio.js"></script>
+<script src="js/30_state.js"></script>
+<script src="js/40_input.js"></script>
+<script src="js/50_flow.js"></script>
+<script src="js/60_draw.js"></script>
+<script src="js/61_draw_hoop.js"></script>
+<script src="js/62_draw_fx.js"></script>
+<script src="js/63_draw_world.js"></script>
+<script src="js/64_draw_ui.js"></script>
+<script src="js/90_main.js"></script>
+<script>
+  // 캔버스 글자용 한글 글꼴: 게임에 나오는 글자만 미리 받아 둔다(글꼴이 오기 전엔 기기 기본 글꼴로 보임)
+  try {
+    const t = "0123456789+·/!?‹ 가간감거건계고골과궤그금급기꾸꿀끈끌끝난낮너넘넣높놓는다단달대더던도돌드들듬등따때뛰라래로록론료르를리린림마막만매먼면모목몸문물바받뱅버번범벽보본부브비서성속수슛스습시실아애어없었에여연완요움으은음이인일입있자작잡장적전점정제조주준중즈지직째쪽창천첫초최추침크클통투트티판패퍼표풀플하한할해흔";
+    ["700", "800", "900"].forEach((w) => document.fonts.load(w + ' 20px "Pretendard Variable"', t).catch(() => {}));
+  } catch (e) {}
+</script>
+</body>
+</html>

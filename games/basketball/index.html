@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>무료 농구 게임 — 드래그샷 농구, 드래그해서 던지는 슛 게임 | 왓바랩</title>
+<meta name="description" content="다운로드·회원가입 없이 바로 하는 무료 농구 게임. 공을 드래그해서 슛! 골마다 정해진 시간 안에 넣는 점수 도전이에요." />
+<!-- 드래그샷 농구 (planning/dev.md #109). 게임 본체 = play/ (Canvas, iframe 으로 띄움), 이 페이지 = 머리말·랭킹·설명.
+     판이 끝나면 play/js/30_state.js 가 postMessage('wvl-bb-over') 로 점수를 알려 주고, 여기서 WVLRank.submitScore 로 올린다 -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jua@5/index.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<script>
+  (function () {
+    let t = null;
+    try { t = localStorage.getItem("wvl-theme"); } catch (e) {}
+    if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<link rel="stylesheet" href="../../assets/css/tool.css" />
+<link rel="stylesheet" href="../../assets/css/game.css" />
+<style>
+  /* 농구만 쓰는 것: 게임 화면 상자(iframe)·크게 보기·판 결과 줄 (공용 화면은 assets/css/game.css) */
+  .court { position: relative; margin-top: 16px; border-radius: 20px; overflow: hidden; background: #141428; box-shadow: var(--shadow); border: 1px solid var(--line); }
+  .court iframe { display: block; width: 100%; height: min(74svh, 640px); min-height: 440px; border: 0; }
+  @media (min-width: 700px) { .court iframe { height: auto; aspect-ratio: 16 / 10; min-height: 0; } }
+  .court-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; font-size: 13px; color: var(--ink-sub); }
+  .court-bar button { border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 8px 14px; font: inherit; font-weight: 800; font-size: 13.5px; cursor: pointer; }
+  /* 크게 보기: 화면 전체를 게임으로 (휴대폰은 전체화면 API 대신 화면을 덮는다) */
+  body.big { overflow: hidden; }
+  body.big #fb-tab { display: none; }
+  body.big .court { position: fixed; inset: 0; z-index: 50; margin: 0; border-radius: 0; border: 0; }
+  body.big .court iframe { width: 100%; height: 100%; min-height: 0; aspect-ratio: auto; }
+  .court .shrink { display: none; position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 2; border: 0; border-radius: 999px; padding: 7px 14px; font: inherit; font-weight: 800; font-size: 13px; background: rgba(20, 34, 61, 0.78); color: #fff; cursor: pointer; }
+  body.big .court .shrink { display: block; }
+  .run { display: none; margin-top: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; box-shadow: var(--shadow); }
+  .run.on { display: block; animation: fade 0.25s; }
+  .run-h { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
+  .run-h b { font-family: var(--display); font-weight: 400; font-size: 26px; color: var(--green); }
+  .run-h span { font-size: 13.5px; color: var(--ink-sub); font-weight: 700; }
+  #run-rank { margin: 6px 0 0; font-size: 13.5px; font-weight: 700; }
+  #run-rank.ok { color: var(--green); }
+  .run-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .run-btns button { border: 0; border-radius: 12px; padding: 11px 14px; font: inherit; font-weight: 800; font-size: 14.5px; cursor: pointer; background: var(--accent-soft); color: var(--ink); }
+  .run-btns .main { background: var(--green); color: #fff; }
+  #rank .rank-tabs { justify-content: flex-start; }
+</style>
+<!-- SEO:START (tools/build-static.js가 생성 — 직접 수정 금지) -->
+<script defer src="../../assets/js/theme.js"></script>
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg?v=20260921" />
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png" />
+<link rel="manifest" href="../../manifest.webmanifest" />
+<meta name="theme-color" content="#f1f8ff" />
+<meta name="apple-mobile-web-app-title" content="왓바랩" />
+<meta property="og:site_name" content="왓바랩" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:title" content="무료 농구 게임 — 드래그샷 농구, 드래그해서 던지는 슛 게임 | 왓바랩" />
+<meta property="og:description" content="다운로드·회원가입 없이 바로 하는 무료 농구 게임. 공을 드래그해서 슛! 골마다 정해진 시간 안에 넣는 점수 도전이에요." />
+<meta property="og:image" content="https://whatvibelab.com/assets/img/og-default.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="canonical" href="https://whatvibelab.com/games/basketball/" />
+<meta property="og:url" content="https://whatvibelab.com/games/basketball/" />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"무료 농구 게임 — 드래그샷 농구, 드래그해서 던지는 슛 게임 | 왓바랩","description":"다운로드·회원가입 없이 바로 하는 무료 농구 게임. 공을 드래그해서 슛! 골마다 정해진 시간 안에 넣는 점수 도전이에요.","inLanguage":"ko-KR","isPartOf":{"@type":"WebSite","name":"왓바랩","alternateName":["What Vibe Lab","왓 바이브 랩"],"url":"https://whatvibelab.com/"},"url":"https://whatvibelab.com/games/basketball/"}]}</script>
+<script defer src="../../assets/js/bg-fx.js"></script>
+<script defer src="../../assets/js/fb-tab.js"></script>
+<script src="../../assets/js/analytics-config.js"></script>
+<script src="../../assets/js/analytics.js"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1429945929826005" crossorigin="anonymous"></script>
+<!-- SEO:END -->
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a href="../../index.html" aria-label="왓바랩 홈"><img class="mark" src="../../assets/img/logo.svg" alt="" /><img class="word" src="../../assets/img/wordmark.svg" alt="왓바랩" /></a>
+    <button class="theme-btn" id="theme-btn" type="button" aria-label="화면 밝기 바꾸기">🌙</button>
+  </header>
+  <p class="crumb"><a href="../index.html">← 게임 코너</a></p>
+  <section class="hero">
+    <span class="eyebrow">쉬는 시간에 농구 한 판</span>
+    <h1>드래그샷 <span class="hl">농구</span></h1>
+    <p class="lead">공을 드래그했다 놓으면 슛이 나가요. 골을 넣을 때마다 골대가 옮겨 가고, 정해진 시간 안에 못 넣으면 판이 끝나요. 한 판이 짧아서 쉬는 시간에 가볍게 하기 좋아요.</p>
+  </section>
+
+  <div class="court" id="court">
+    <iframe id="play" src="play/index.html" title="드래그샷 농구 게임 화면" allow="autoplay; fullscreen"></iframe>
+    <button class="shrink" id="btn-shrink" type="button">✕ 작게 보기</button>
+  </div>
+  <div class="court-bar">
+    <span>소리는 게임 화면 오른쪽 위 🔊 버튼으로 끄고 켜요.</span>
+    <button id="btn-big" type="button">⛶ 크게 보기</button>
+  </div>
+
+  <section class="run" id="run" aria-live="polite">
+    <div class="run-h"><b id="run-score">0점</b><span id="run-sub"></span></div>
+    <p id="run-rank"></p>
+    <div class="run-btns">
+      <button class="main" id="run-share" type="button">📤 친구에게 점수 자랑하기</button>
+      <button id="run-rankview" type="button">🏆 랭킹 보기</button>
+    </div>
+  </section>
+
+  <section class="rank" id="rank">
+    <div class="rank-h">
+      <h2>🏆 농구 랭킹</h2>
+      <div class="nick-widget">
+        <span class="nick-label">랭킹 이름</span><b class="nick-show"></b><button class="nick-edit" type="button">✏️ 바꾸기</button>
+        <form class="nick-form" hidden><input class="nick-input" type="text" maxlength="12" placeholder="2~12글자" autocomplete="off" /><button type="submit">저장</button><button class="nick-cancel" type="button">취소</button></form>
+        <p class="nick-msg"></p>
+      </div>
+    </div>
+    <div class="rank-tabs">
+      <div class="chips" id="rank-level">
+        <button class="chip" type="button" data-v="4" aria-pressed="true">🐣 입문</button>
+        <button class="chip" type="button" data-v="5" aria-pressed="false">🙂 중급</button>
+        <button class="chip" type="button" data-v="1" aria-pressed="false">🧠 고급</button>
+      </div>
+    </div>
+    <p class="rank-desc" id="rank-desc"></p>
+    <ol class="rank-list" id="rank-list"><li class="rank-empty">랭킹을 불러오는 중…</li></ol>
+  </section>
+
+  <div class="ad-slot" data-ad-slot="basketball-bottom" hidden></div>
+
+  <section class="guide">
+    <h2>드래그샷 농구 하는 법</h2>
+    <p>공을 손가락(컴퓨터는 마우스)으로 눌러 <b>던질 방향의 반대쪽으로 드래그했다가 놓으면</b> 슛이 나가요. 길게 드래그할수록 세게 날아가요. 휴대폰에서는 화면 아래쪽 넓은 칸 어디서 드래그해도 돼요.</p>
+    <ul class="pieces">
+      <li><b>⏱️ 골마다 시간</b>골을 넣으면 시간이 다시 꽉 차고 골대가 다른 곳으로 옮겨 가요. 시간 안에 못 넣으면 그 판이 끝나요. 시간은 첫 슛을 던질 때부터 흘러요.</li>
+      <li><b>🏀 점수</b>골 하나에 1점이에요. 림에 닿지 않고 깨끗하게 들어간 <b>클린슛</b>은 보너스가 붙고, 클린슛이 이어질수록 2점·3점·4점… 으로 커져요.</li>
+      <li><b>🧱 장애물</b>골이 쌓이면 벽·발판·튕기는 판 같은 장애물이 나와요. 장애물이 있는 골은 시간을 조금 더 줘요. 벽이나 판에 맞고 들어가는 뱅크슛도 골이에요.</li>
+      <li><b>🐣 입문</b>골마다 9초(장애물 11초), 공이 날아갈 길을 점선으로 끝까지 보여 줘요.</li>
+      <li><b>🙂 중급</b>골마다 5초(장애물 7초), 조준할 때 점선이 짧게만 보여요.</li>
+      <li><b>🧠 고급</b>중급과 같은 시간에, 점선은 한 골의 첫 슛에서만 보여요. 감으로 던져야 해요.</li>
+      <li><b>🥉 등급</b>난이도마다 최고 점수로 등급이 정해져요. 1점 브론즈, 5점 실버, 12점 골드, 25점 플래티넘이에요.</li>
+    </ul>
+    <h2 style="margin-top:26px">점수 잘 내는 팁</h2>
+    <ol class="tips">
+      <li>처음엔 입문에서 점선을 보며 얼마나 드래그하면 얼마나 날아가는지 손에 익혀요.</li>
+      <li>클린슛을 이어 가면 점수가 빠르게 불어나요. 급할 땐 벽에 맞혀 넣는 뱅크슛도 좋아요.</li>
+      <li>빗나가도 시간이 남아 있으면 다시 던질 수 있어요. 남은 시간은 화면 위 숫자와 노란 줄로 보여요.</li>
+      <li>난이도는 게임 화면 왼쪽 위 ⏸ 버튼이나 판이 끝난 뒤 '난이도 바꾸기'로 고를 수 있어요.</li>
+    </ol>
+  </section>
+
+  <section class="faq">
+    <h2>자주 묻는 질문</h2>
+    <details><summary>한 판은 얼마나 걸리나요?</summary><p>골을 넣는 동안은 계속 이어지고, 한 골을 시간 안에 못 넣으면 끝나요. 잘할수록 길어져요. 연습 모드는 시간 제한이 없고 점수도 남지 않아요.</p></details>
+    <details><summary>랭킹은 어떻게 올라가나요?</summary><p>입문·중급·고급 판이 끝나면 그 판 점수가 자동으로 랭킹에 올라가요. 사람마다 난이도별 최고 점수 하나만 남고, 더 높은 점수를 내면 바뀌어요. 0점 판과 연습 모드는 올라가지 않아요.</p></details>
+    <details><summary>소리가 안 나요.</summary><p>휴대폰과 브라우저는 화면을 한 번 누르기 전에는 소리를 막아 둬요. 게임 화면을 한 번 누르면 배경음악과 효과음이 나와요. 오른쪽 위 🔊 버튼이 꺼져 있지 않은지도 확인해 주세요.</p></details>
+    <details><summary>게임 화면이 작아요.</summary><p>게임 화면 아래 ⛶ 크게 보기를 누르면 화면 전체로 커져요. 휴대폰은 세로로 해도 가로로 해도 맞춰서 보여요.</p></details>
+    <details><summary>닉네임과 기록은 어디에 저장되나요?</summary><p>난이도별 최고 점수와 설정은 지금 쓰는 기기의 브라우저에 저장돼요. 랭킹 기록(닉네임, 점수, 골 수)만 랭킹 서버(Google Firebase)에 올라가요. 닉네임은 처음에 랜덤으로 붙여 드리고 언제든 바꿀 수 있어요(게임랩의 모든 게임에 같이 쓰여요).</p></details>
+  </section>
+
+  <div class="foot"><a href="../index.html">게임 코너</a>·<a href="../../index.html">왓바랩 메인</a>·<a href="../../tests/index.html">유형 테스트 모음</a>·<a href="../../feedback/index.html">제보·의견</a>·<a href="../../privacy.html">개인정보처리방침</a></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../assets/js/firebase-config.js"></script>
+<script src="../../assets/js/game-rank.js?v=21"></script>
+<script src="../../assets/js/game-common.js?v=21"></script>
+<script>
+  (function () {
+    "use strict";
+    const $ = (s) => document.querySelector(s);
+    const W = window.WVLGame, RK = window.WVLRank;
+    const LV = { easy: 4, normal: 5, hard: 1 }, NAME = { 4: "입문", 5: "중급", 1: "고급" };
+    const frame = $("#play");
+
+    // 크게 보기 / 작게 보기 (ESC 로도 닫힘)
+    function setBig(on) {
+      document.body.classList.toggle("big", on);
+      try { frame.contentWindow.dispatchEvent(new Event("resize")); } catch (e) {}
+      frame.focus();
+    }
+    $("#btn-big").addEventListener("click", () => { setBig(true); W.track("basketball_big"); });
+    $("#btn-shrink").addEventListener("click", () => setBig(false));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && document.body.classList.contains("big")) setBig(false); });
+
+    const rankUI = RK ? RK.mountUI({ game: "basketball", kind: "score", levelName: NAME, scoreDesc: "판이 끝났을 때 점수가 높은 순서예요 (연습 모드 제외). 사람마다 난이도별 최고 점수 하나.", toast: W.toast }) : null;
+
+    // 판이 끝나면 게임 화면이 점수를 알려 준다
+    let last = null;
+    window.addEventListener("message", (e) => {
+      if (e.origin !== location.origin || e.source !== frame.contentWindow) return;
+      const d = e.data;
+      if (!d || d.type !== "wvl-bb-over" || !(d.diff in LV)) return;
+      const lv = LV[d.diff], score = Math.max(0, Math.round(+d.score || 0)), goals = Math.max(0, Math.round(+d.goals || 0));
+      last = { lv, score, goals };
+      W.track("basketball_over", { level: lv, score });
+      $("#run").classList.add("on");
+      $("#run-score").textContent = `${score}점`;
+      $("#run-sub").textContent = `${NAME[lv]} · ${goals}골` + (d.newBest && score > 0 ? " · 이 기기 최고 기록!" : "");
+      const msg = $("#run-rank");
+      msg.className = "";
+      if (!score) { msg.textContent = "한 골이라도 넣으면 랭킹에 올라가요"; return; }
+      if (!RK || !RK.available) { msg.textContent = "랭킹은 곧 열려요"; return; }
+      msg.textContent = "랭킹에 올리는 중…";
+      RK.submitScore("basketball", lv, { score, goals })
+        .then((r) => { msg.className = "ok"; msg.textContent = `🏆 ${RK.getNick()} · ${NAME[lv]} ` + (r.best ? "내 최고 점수로 올라갔어요!" : `최고 점수 ${r.bestScore}점은 그대로예요`); })
+        .catch(() => { msg.textContent = "랭킹에 올리지 못했어요 (인터넷 연결을 확인해 주세요)"; })
+        .then(() => { if (rankUI) rankUI.load(); });
+    });
+
+    $("#run-rankview").addEventListener("click", () => $("#rank").scrollIntoView({ behavior: "smooth", block: "start" }));
+    $("#run-share").addEventListener("click", async () => {
+      if (!last) return;
+      const text = `왓바랩 드래그샷 농구 ${NAME[last.lv]} ${last.score}점 🏀 너는 몇 점 나옴?`;
+      const url = "https://whatvibelab.com/games/basketball/";
+      W.track("basketball_share", { level: last.lv, score: last.score });
+      if (navigator.share) { try { await navigator.share({ text, url }); } catch (e) {} return; }
+      try { await navigator.clipboard.writeText(text + " " + url); W.toast("링크를 복사했어요"); } catch (e) { W.toast(url); }
+    });
+  })();
+</script>
+<script src="../../assets/js/ad-config.js"></script>
+<script src="../../assets/js/ads.js"></script>
+</body>
+</html>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>무료 게임 — 장기·바둑·오목·체스 인터넷으로 바로, 다운로드 없이 | 왓바랩</title>
-<meta name="description" content="다운로드·회원가입 없이 바로 하는 무료 장기·바둑·오목·체스 게임. 인터넷에서 컴퓨터와 1:1로 두고 난이도별 랭킹에도 도전해 보세요." />
+<title>무료 게임 — 장기·바둑·오목·체스·농구 인터넷으로 바로, 다운로드 없이 | 왓바랩</title>
+<meta name="description" content="다운로드·가입 없이 바로 하는 무료 장기·바둑·오목·체스·농구 게임. 컴퓨터와 대국하고 난이도별 랭킹에도 도전해 보세요." />
 <!-- 게임 코너 (planning/dev.md #91). 장르별 묶음: 새 게임은 해당 장르 .game-grid 에 카드 추가, 새 장르는 section.genre 하나 + 맨 위 장르 칩 하나 -->
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jua@5/index.css" />
@@ -29,15 +29,15 @@
 <meta property="og:site_name" content="왓바랩" />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="ko_KR" />
-<meta property="og:title" content="무료 게임 — 장기·바둑·오목·체스 인터넷으로 바로, 다운로드 없이 | 왓바랩" />
-<meta property="og:description" content="다운로드·회원가입 없이 바로 하는 무료 장기·바둑·오목·체스 게임. 인터넷에서 컴퓨터와 1:1로 두고 난이도별 랭킹에도 도전해 보세요." />
+<meta property="og:title" content="무료 게임 — 장기·바둑·오목·체스·농구 인터넷으로 바로, 다운로드 없이 | 왓바랩" />
+<meta property="og:description" content="다운로드·가입 없이 바로 하는 무료 장기·바둑·오목·체스·농구 게임. 컴퓨터와 대국하고 난이도별 랭킹에도 도전해 보세요." />
 <meta property="og:image" content="https://whatvibelab.com/assets/img/og-default.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="canonical" href="https://whatvibelab.com/games/" />
 <meta property="og:url" content="https://whatvibelab.com/games/" />
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"무료 게임 — 장기·바둑·오목·체스 인터넷으로 바로, 다운로드 없이 | 왓바랩","description":"다운로드·회원가입 없이 바로 하는 무료 장기·바둑·오목·체스 게임. 인터넷에서 컴퓨터와 1:1로 두고 난이도별 랭킹에도 도전해 보세요.","inLanguage":"ko-KR","isPartOf":{"@type":"WebSite","name":"왓바랩","alternateName":["What Vibe Lab","왓 바이브 랩"],"url":"https://whatvibelab.com/"},"url":"https://whatvibelab.com/games/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"무료 게임 — 장기·바둑·오목·체스·농구 인터넷으로 바로, 다운로드 없이 | 왓바랩","description":"다운로드·가입 없이 바로 하는 무료 장기·바둑·오목·체스·농구 게임. 컴퓨터와 대국하고 난이도별 랭킹에도 도전해 보세요.","inLanguage":"ko-KR","isPartOf":{"@type":"WebSite","name":"왓바랩","alternateName":["What Vibe Lab","왓 바이브 랩"],"url":"https://whatvibelab.com/"},"url":"https://whatvibelab.com/games/"}]}</script>
 <script defer src="../assets/js/bg-fx.js"></script>
 <script defer src="../assets/js/fb-tab.js"></script>
 <script src="../assets/js/analytics-config.js"></script>
@@ -55,13 +55,31 @@
   <section class="hero">
     <span class="eyebrow">EXP-03 · 게임 코너</span>
     <h1>설치 없이 바로,<br /><span class="hl">게임랩</span></h1>
-    <p class="lead">왓바랩이 직접 만든 게임을 장르별로 모아 뒀어요. 가입도 설치도 없이 휴대폰·컴퓨터 브라우저에서 바로 컴퓨터와 한 판 겨뤄 보세요.</p>
+    <p class="lead">왓바랩이 직접 만든 게임을 장르별로 모아 뒀어요. 가입도 설치도 없이 휴대폰·컴퓨터 브라우저에서 바로 한 판 해 보세요.</p>
   </section>
 
   <nav class="genre-nav" id="genre-nav" aria-label="장르 고르기">
     <button class="chip" type="button" data-g="all" aria-pressed="true">전체</button>
+    <button class="chip" type="button" data-g="sports" aria-pressed="false">🏀 스포츠<small>1</small></button>
     <button class="chip" type="button" data-g="board" aria-pressed="false">♟️ 보드게임<small>4</small></button>
   </nav>
+
+  <section class="genre" data-g="sports" id="sports-games">
+    <div class="genre-h">
+      <h2>🏀 스포츠</h2>
+      <p>손끝으로 던지는 짧은 게임 · 점수 랭킹에 도전</p>
+    </div>
+    <div class="game-grid">
+      <a class="game" href="basketball/index.html" style="--c:#e8692a">
+        <div class="thumb"><img src="basketball/thumb.webp" width="800" height="600" alt="드래그샷 농구 — 불꽃 튀는 농구공이 골대로 들어가는 장면" decoding="async"><span class="st on">운영 중</span></div>
+        <div class="game-body">
+          <h3>드래그샷 농구</h3>
+          <p>공을 드래그해서 슛! 골마다 정해진 시간 안에 넣으며 점수를 쌓아요. 입문·중급·고급 점수 랭킹이 있어요.</p>
+          <span class="go">한 판 하러 가기 →</span>
+        </div>
+      </a>
+    </div>
+  </section>
 
   <section class="genre" data-g="board" id="board-games">
     <div class="genre-h">
@@ -103,15 +121,14 @@
       </a>
     </div>
   </section>
-
   <div class="ad-slot" data-ad-slot="games-bottom" hidden></div>
 
   <section class="about">
     <h2>게임 코너 이용 안내</h2>
     <ul>
       <li>모든 게임은 무료이고, 회원가입이나 앱 설치 없이 브라우저에서 바로 할 수 있어요.</li>
-      <li>컴퓨터 상대의 계산은 내 휴대폰·컴퓨터 안에서 해요. 두던 판과 전적은 이 기기에 저장돼요.</li>
-      <li>모든 게임에 난이도별 🏆 랭킹이 있어요. 가장 빨리 이긴 <b>타임어택</b>과 가장 많이 이긴 <b>승리 수</b> 두 가지예요. 가입 없이 랜덤 닉네임으로 바로 올라가고, 닉네임을 바꿔도 기록은 이어져요.</li>
+      <li>컴퓨터 상대의 계산은 내 휴대폰·컴퓨터 안에서 해요. 두던 판과 전적, 최고 점수는 이 기기에 저장돼요.</li>
+      <li>모든 게임에 난이도별 🏆 랭킹이 있어요. 가장 빨리 이긴 <b>타임어택</b>과 가장 많이 이긴 <b>승리 수</b> 두 가지, 농구 같은 스포츠 게임은 한 판 <b>최고 점수</b>예요. 가입 없이 랜덤 닉네임으로 바로 올라가고, 닉네임을 바꿔도 기록은 이어져요.</li>
       <li>게임마다 규칙 설명과 초보자 팁을 함께 적어 뒀어요. 처음이라면 가장 쉬운 단계의 컴퓨터부터 도전해 보세요.</li>
       <li>새 게임은 장르별로 계속 늘어나요. 새 게임이 열리면 이곳에 먼저 올라와요.</li>
     </ul>
