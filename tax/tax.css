@@ -195,3 +195,22 @@ details.calc summary { cursor: pointer; font-weight: 800; padding: 12px 0; font-
 .big-num.bump { display: inline-block; transform-origin: left center; }
 .result.on { padding-bottom: 40px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* 계산기 아래 예시·기준 (tools/build/tool-info.js 가 만드는 STATIC-INFO, dev.md #110) */
+.info { margin-top: 34px; }
+.info-table { margin-top: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 4px 10px; overflow-x: auto; }
+.info table { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.5; }
+.info th, .info td { padding: 9px 5px; text-align: left; vertical-align: top; border-top: 1px dashed var(--line); }
+.info thead th { border-top: 0; font-size: 12px; color: var(--ink-sub); font-weight: 800; line-height: 1.35; vertical-align: bottom; }
+.info tbody th { font-weight: 800; white-space: nowrap; }
+.info table.ex td { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.info table.ex td b { display: block; font-size: 14.5px; }
+.info table.ex td small { display: block; font-size: 11.5px; color: var(--ink-sub); }
+.info table.ex td:nth-child(n+3), .info table.ex th:nth-child(n+3) { text-align: right; }
+.info table.rule tbody th { white-space: normal; width: 22%; word-break: keep-all; }
+.info table.rule td { word-break: keep-all; }
+.info table.rule td:last-child { color: var(--ink-sub); }
+.info-notes { margin: 10px 0 0; padding-left: 18px; font-size: 13px; color: var(--ink-sub); line-height: 1.65; }
+.info-notes li + li { margin-top: 4px; }
+.info-notes b { color: var(--ink); }
+.info-foot { margin: 8px 2px 0; font-size: 12.5px; color: var(--ink-sub); }

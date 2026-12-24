@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>연말정산 미리보기 — 올해 안에 하면 더 받는 것 | 왓바랩</title>
-<meta name="description" content="연봉과 올해 쓴 돈을 넣으면 2026년 연말정산 예상 환급액과, 12월 31일 전에 하면 환급이 늘어나는 방법을 알려 드려요." />
+<title>연말정산 환급 계산기 — 2026년 귀속 예상 환급 미리 보기 | 왓바랩</title>
+<meta name="description" content="연봉과 2026년에 쓴 돈을 넣으면 2월 월급에 들어올 연말정산 예상 환급액과 놓치기 쉬운 공제를 알려 드려요." />
 <!-- 연말정산 미리보기 (planning/dev.md #69). 2026년 귀속 기준 — 해마다 수치 갱신 필요. 원본 프로토는 planning/proto/tax/ — 이제 이 파일이 실제 사이트 코드. -->
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jua@5/index.css" />
@@ -29,15 +29,15 @@
 <meta property="og:site_name" content="왓바랩" />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="ko_KR" />
-<meta property="og:title" content="연말정산 미리보기 — 올해 안에 하면 더 받는 것 | 왓바랩" />
-<meta property="og:description" content="연봉과 올해 쓴 돈을 넣으면 2026년 연말정산 예상 환급액과, 12월 31일 전에 하면 환급이 늘어나는 방법을 알려 드려요." />
+<meta property="og:title" content="연말정산 환급 계산기 — 2026년 귀속 예상 환급 미리 보기 | 왓바랩" />
+<meta property="og:description" content="연봉과 2026년에 쓴 돈을 넣으면 2월 월급에 들어올 연말정산 예상 환급액과 놓치기 쉬운 공제를 알려 드려요." />
 <meta property="og:image" content="https://whatvibelab.com/assets/img/og-default.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="canonical" href="https://whatvibelab.com/tax/" />
 <meta property="og:url" content="https://whatvibelab.com/tax/" />
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"연말정산 미리보기 — 올해 안에 하면 더 받는 것 | 왓바랩","description":"연봉과 올해 쓴 돈을 넣으면 2026년 연말정산 예상 환급액과, 12월 31일 전에 하면 환급이 늘어나는 방법을 알려 드려요.","inLanguage":"ko-KR","isPartOf":{"@type":"WebSite","name":"왓바랩","alternateName":["What Vibe Lab","왓 바이브 랩"],"url":"https://whatvibelab.com/"},"url":"https://whatvibelab.com/tax/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"연말정산 환급 계산기 — 2026년 귀속 예상 환급 미리 보기 | 왓바랩","description":"연봉과 2026년에 쓴 돈을 넣으면 2월 월급에 들어올 연말정산 예상 환급액과 놓치기 쉬운 공제를 알려 드려요.","inLanguage":"ko-KR","isPartOf":{"@type":"WebSite","name":"왓바랩","alternateName":["What Vibe Lab","왓 바이브 랩"],"url":"https://whatvibelab.com/"},"url":"https://whatvibelab.com/tax/"}]}</script>
 <script defer src="../assets/js/bg-fx.js"></script>
 <script defer src="../assets/js/fb-tab.js"></script>
 <script src="../assets/js/analytics-config.js"></script>
@@ -55,8 +55,8 @@
   <main id="form-view">
     <section class="hero">
       <span class="eyebrow">2026년 귀속 · 연말정산 미리보기</span>
-      <h1>12월에 미리 보는<br /><span class="hl">내 연말정산</span></h1>
-      <p class="lead">연봉과 올해 쓴 돈을 <b>대략</b> 넣으면 예상 환급액과,<br />12월 31일 전에 하면 <b>환급이 늘어나는 것</b>을 알려 드려요.</p>
+      <h1 id="hero-h">2월 월급 전에 보는<br /><span class="hl">내 연말정산</span></h1>
+      <p class="lead" id="hero-lead">연봉과 작년(2026년)에 쓴 돈을 <b>대략</b> 넣으면<br />2월 월급에 들어올 <b>예상 환급액</b>과 놓치기 쉬운 공제를 알려 드려요.</p>
       <div class="badges">
         <span class="badge">🔒 입력한 내용은 저장·전송 안 해요</span>
         <span class="badge">⏱ 3분이면 끝</span>
@@ -69,7 +69,7 @@
     <div class="card">
       <div class="card-h"><span class="step">1</span><h2>연봉과 가족</h2></div>
       <div class="q">
-        <div class="q-title">올해 연봉 <span class="q-opt">세금 떼기 전 · 식대 같은 비과세는 빼고</span></div>
+        <div class="q-title">2026년 연봉 <span class="q-opt">세금 떼기 전 · 식대 같은 비과세는 빼고</span></div>
         <div class="money"><input id="salary" inputmode="numeric" placeholder="예: 4,500" autocomplete="off" /><span class="unit">만 원</span></div>
         <div class="chips" data-fill="salary">
           <button class="chip" type="button" data-v="3000">3천</button><button class="chip" type="button" data-v="4000">4천</button>
@@ -93,7 +93,7 @@
         <div class="q-note">자녀세액공제는 2006~2016년생만(2026년분은 9세 이상, 2017년생 제외), 기본공제(1명 150만 원)와 카드 한도 늘어나는 건 모든 자녀가 받아요.</div>
       </div>
       <div class="q">
-        <div class="q-title">올해 출산·입양 <span class="q-opt">2026년에 태어났거나 입양 신고한 아이</span></div>
+        <div class="q-title">2026년 출산·입양 <span class="q-opt">2026년에 태어났거나 입양 신고한 아이</span></div>
         <div class="chips" data-pick="birth">
           <button class="chip" type="button" data-v="0" aria-pressed="true">없어요</button>
           <button class="chip" type="button" data-v="1">첫째</button>
@@ -126,9 +126,9 @@
     </div>
 
     <div class="card mode-simple" id="spend">
-      <div class="card-h"><span class="step">2</span><h2>올해 쓴 돈·넣은 돈</h2></div>
+      <div class="card-h"><span class="step">2</span><h2>2026년에 쓴 돈·넣은 돈</h2></div>
       <p class="card-sub simple">대략이면 충분해요. <b>버튼만 골라도 돼요</b> — 해당 없는 건 건너뛰세요.</p>
-      <p class="card-sub exact">1월~12월 <b>1년치 예상</b>을 넣어 주세요. 카드사 앱의 '연말정산 예상'·'소득공제 사용액' 메뉴나 홈택스 '연말정산 미리보기'(1~9월 카드 사용액)를 보면 쉬워요.</p>
+      <p class="card-sub exact" id="exact-sub">2026년 1~12월 <b>1년치</b>를 넣어 주세요. 1월 15일부터 홈택스 '연말정산 간소화'에서 카드·의료비·보험 금액을 그대로 볼 수 있어요. 그 전에는 카드사 앱의 '소득공제 사용액' 메뉴를 보면 쉬워요.</p>
       <button class="mode-btn" id="mode-btn" type="button">📋 카드사 앱·홈택스 금액 그대로 넣기</button>
 
       <div class="simple" id="simple-qs"></div>
@@ -145,10 +145,10 @@
 
         <div class="grp">노후 준비·집</div>
         <div class="grid2">
-          <div class="q"><div class="q-title">연금저축 <span class="q-opt">올해 넣은 돈 합계</span></div><div class="money"><input data-m="pension" inputmode="numeric" placeholder="0" /><span class="unit">만 원</span></div></div>
+          <div class="q"><div class="q-title">연금저축 <span class="q-opt">2026년에 넣은 돈 합계</span></div><div class="money"><input data-m="pension" inputmode="numeric" placeholder="0" /><span class="unit">만 원</span></div></div>
           <div class="q"><div class="q-title">IRP(개인형 퇴직연금) <span class="q-opt">본인이 넣은 돈만</span></div><div class="money"><input data-m="irp" inputmode="numeric" placeholder="0" /><span class="unit">만 원</span></div></div>
           <div class="q"><div class="q-title">월세 <span class="q-opt">한 달에 내는 돈</span></div><div class="money"><input data-m="rent" inputmode="numeric" placeholder="0" /><span class="unit">만 원/월</span></div></div>
-          <div class="q"><div class="q-title">주택청약 통장 <span class="q-opt">올해 넣은 돈 합계</span></div><div class="money"><input data-m="sub" inputmode="numeric" placeholder="0" /><span class="unit">만 원</span></div></div>
+          <div class="q"><div class="q-title">주택청약 통장 <span class="q-opt">2026년에 넣은 돈 합계</span></div><div class="money"><input data-m="sub" inputmode="numeric" placeholder="0" /><span class="unit">만 원</span></div></div>
         </div>
 
         <div class="grp">병원·교육·보험·기부 <span class="grp-u">1년 합계</span></div>
@@ -162,12 +162,50 @@
       </div>
 
       <div class="q q-last">
-        <div class="q-title">올해 혼인신고 <span class="q-opt">2026년에 했거나 할 예정</span></div>
+        <div class="q-title">2026년 혼인신고 <span class="q-opt" id="married-opt">2026년 12월 31일까지 한 신고</span></div>
         <div class="chips" data-pick="married"><button class="chip" type="button" data-v="0" aria-pressed="true">아니요</button><button class="chip" type="button" data-v="1">했어요</button></div>
       </div>
     </div>
 
     <div class="go-wrap"><button class="go-btn" id="go" type="button" disabled>연봉을 넣으면 계산할 수 있어요</button></div>
+<!-- STATIC-INFO:START (tools/build-static.js가 생성 — 직접 수정 금지) -->
+
+    <section class="info" id="tax-info">
+      <div class="sec-h"><h2>📊 연봉별 예상 환급 예시</h2></div>
+      <p class="sec-sub">조건: 혼자 사는 직장인(부양가족 없음), 한 달 카드값 150만 원(1년 1,800만 원)을 신용카드·체크카드 반반, 그 밖의 공제 없음, 매달 떼는 소득세는 비워 둠. 위 계산기에서 연봉과 '150만'·'반반'만 고르면 같은 값이 나와요.</p>
+      <div class="info-table"><table class="ex">
+        <thead><tr><th scope="col">연봉</th><th scope="col">예상 환급</th><th scope="col">카드 공제</th><th scope="col">연금저축<br>600만 원 넣으면</th></tr></thead>
+        <tbody><tr><th scope="row">3천만 원</th><td><b>약 25만 원</b><small>낼 세금 30만 원<br>낸 세금 55만 원</small></td><td>293만 원</td><td>+30만 원</td></tr><tr><th scope="row">4천만 원</th><td><b>약 40만 원</b><small>낼 세금 132만 원<br>낸 세금 172만 원</small></td><td>240만 원</td><td>+99만 원</td></tr><tr><th scope="row">5천만 원</th><td><b>약 27만 원</b><small>낼 세금 280만 원<br>낸 세금 307만 원</small></td><td>165만 원</td><td>+99만 원</td></tr><tr><th scope="row">6천만 원</th><td><b>약 15만 원</b><small>낼 세금 433만 원<br>낸 세금 447만 원</small></td><td>90만 원</td><td>+79만 원</td></tr><tr><th scope="row">8천만 원</th><td><b>거의 0원</b><small>낼 세금 820만 원<br>낸 세금 820만 원</small></td><td>0원</td><td>+79만 원</td></tr><tr><th scope="row">1억 원</th><td><b>거의 0원</b><small>낼 세금 1,295만 원<br>낸 세금 1,295만 원</small></td><td>0원</td><td>+79만 원</td></tr></tbody>
+      </table></div>
+      <ul class="info-notes">
+        <li>금액은 모두 지방소득세(10%)를 더한 값이에요. '낸 세금'은 매달 떼는 소득세를 넣지 않아 연봉으로 추정한 값이라, 실제 환급은 이보다 크거나 작을 수 있어요.</li>
+        <li>연봉 8천만·1억 원은 카드값 1년 1,800만 원이 공제 문턱(연봉의 25%)을 넘지 못해 카드 공제가 0원이에요.</li>
+        <li>'연금저축 600만 원 넣으면'은 같은 조건에서 연금저축에 1년 600만 원을 넣었을 때 늘어나는 환급이에요. 낼 세금보다 많이 돌려받지는 못해서 연봉이 낮으면 덜 늘어나요.</li>
+      </ul>
+
+      <div class="sec-h"><h2>📋 한눈에 보는 공제 기준 (2026년 귀속)</h2></div>
+      <div class="info-table"><table class="rule">
+        <thead><tr><th scope="col">항목</th><th scope="col">얼마나 줄어드나</th><th scope="col">한도·조건</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">신용카드·체크카드</th><td>연봉의 25%를 넘게 쓴 금액부터 신용카드 15%, 체크카드·현금영수증 30%, 도서·공연 등 문화 30%(연봉 7천만 원 이하), 전통시장·대중교통 40%를 소득에서 빼 줘요</td><td>연 300만 원(연봉 7천만 원 넘으면 250만 원). 20세 이하 자녀 1명당 50만 원(25만 원) 더, 2명까지. 전통시장·대중교통·문화는 300만 원(200만 원) 더</td></tr>
+          <tr><th scope="row">연금저축·IRP</th><td>넣은 돈의 15%(연봉 5,500만 원 이하) 또는 12%를 세금에서 빼 줘요</td><td>연금저축 600만 원, IRP와 합쳐 900만 원까지. 55세 전에 꺼내면 공제받은 세금을 다시 내요</td></tr>
+          <tr><th scope="row">월세</th><td>낸 월세의 17%(연봉 5,500만 원 이하) 또는 15%를 세금에서 빼 줘요</td><td>1년 1,000만 원까지. 무주택 세대주, 연봉 8천만 원 이하</td></tr>
+          <tr><th scope="row">의료비</th><td>연봉의 3%를 넘게 쓴 병원비·약값의 15%를 세금에서 빼 줘요</td><td>가족 것도 합쳐요. 한도 세부 조건은 이 계산기에서 단순화했어요</td></tr>
+          <tr><th scope="row">고향사랑기부</th><td>10만 원까지는 낸 돈 거의 전부(100/110), 10만~20만 원은 40%, 20만 원 넘는 금액은 15%를 세금에서 빼 줘요</td><td>1년 2,000만 원까지</td></tr>
+        </tbody>
+      </table></div>
+      <p class="info-foot">세금에서 빼 주는 '세액공제'는 그 금액의 10%만큼 지방소득세도 함께 줄어요.</p>
+
+      <div class="sec-h"><h2>🔎 계산 기준</h2></div>
+      <ul class="info-notes">
+        <li><b>2026년 귀속</b>(2026년 1~12월에 번 돈·쓴 돈)으로 2027년 1~2월에 하는 연말정산을 계산해요.</li>
+        <li>세율·공제율·한도는 소득세법(2026.7.1. 시행), 조세특례제한법(2026.9.18. 시행)·같은 법 시행령(2026.12.3. 시행)의 조문과 <b>2026년 12월 12일</b>에 대조했어요. 조문은 <a href="https://www.law.go.kr" target="_blank" rel="noopener">국가법령정보센터</a>에서 볼 수 있어요.</li>
+        <li>4대보험(국민연금·건강보험·장기요양·고용보험)은 2026년 요율로 어림했고, 이미 낸 세금은 '매달 떼는 소득세'를 넣지 않으면 연봉으로 추정해요. 두 가지 모두 근사치예요.</li>
+        <li>상여금·중도 입사·비과세 소득·공제 한도의 세부 조건은 반영하지 않았어요. 정확한 금액은 1월 홈택스 간소화 서비스와 회사 연말정산에서 확인하세요.</li>
+      </ul>
+    </section>
+  
+<!-- STATIC-INFO:END -->
   </main>
 
   <section class="result" id="result" aria-live="polite">
@@ -181,9 +219,11 @@
     </div>
     <div id="nudge"></div>
 
+    <div id="acts-wrap" hidden>
     <div class="sec-h"><h2>⏰ 올해 안에 하면 더 받는 것</h2><span class="pill" id="dpill"></span></div>
     <p class="sec-sub">효과가 큰 순서예요. 슬라이더를 움직이면 위의 예상 금액이 같이 바뀌어요.</p>
     <div id="acts"></div>
+    </div>
 
     <div class="sec-h"><h2>✅ 놓치기 쉬운 공제 점검</h2></div>
     <p class="sec-sub">노란 칸은 입력한 내용을 보니 확인해 볼 만한 것이에요.</p>
@@ -191,8 +231,7 @@
 
     <div class="sec-h"><h2>📅 1월에 챙길 것</h2></div>
     <div class="card" style="padding-bottom:6px">
-      <ul class="tl">
-        <li><b>12월 31일 (수)</b><span>연금저축·IRP 납입, 기부, 카드 사용, 혼인신고 등 올해 공제의 마감. 은행·증권사는 31일보다 일찍 마감하기도 하니 며칠 여유를 두세요.</span></li>
+      <ul class="tl" id="tl">
         <li><b>2027년 1월 15일 (예정)</b><span>홈택스 '연말정산 간소화 서비스' 열림 — 카드·의료비·보험·기부 자료를 한 번에 내려받아요.</span></li>
         <li><b>1월 말~2월 초</b><span>회사가 정한 날까지 공제 서류 제출. 월세 계약서·이체 내역, 부양가족 동의, 안경 영수증처럼 간소화에 안 나오는 건 직접 챙겨요.</span></li>
         <li><b>2월~3월 월급</b><span>환급금이 들어오거나(또는 추가로 빠져나가요). 놓친 공제는 5월 종합소득세 신고나 5년 안 경정청구로 돌려받을 수 있어요.</span></li>

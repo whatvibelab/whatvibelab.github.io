@@ -13,6 +13,8 @@
     person: 1500000, elder: 1000000,
     stdCredit: 130000,
   };
+  // 12월 31일까지 = "올해 안에 더 넣기" 시즌, 1월부터 = 정산 시즌. 페이지 글자(HTML)는 1월 문구가 기본이고 12월에만 아래에서 바꾼다(dev.md #110)
+  const IN_YEAR = new Date() <= new Date(LAW.year, 11, 31, 23, 59, 59);
   const earnedDeduction = (g) => {
     let d;
     if (g <= 5e6) d = g * 0.7;
@@ -151,15 +153,15 @@
     { grp: "노후 준비·집" },
     { id: "rentM", t: "월세", opt: "없으면 비워 두세요", per: "rent", field: "rent", input: true },
     { id: "pensionM", t: "연금저축에 매달 넣는 돈", per: "m", field: "pension", input: true,
-      note: "한 번에 몰아 넣은 돈이 있으면 위의 '카드사 앱·홈택스 금액 그대로 넣기'에서 올해 합계로 넣어 주세요." },
+      note: `한 번에 몰아 넣은 돈이 있으면 위의 '카드사 앱·홈택스 금액 그대로 넣기'에서 ${LAW.year}년 합계로 넣어 주세요.` },
     { id: "irpM", t: "IRP(개인형 퇴직연금)에 매달 넣는 돈", opt: "회사가 넣어 주는 돈 말고", per: "m", field: "irp", input: true },
     { id: "subM", t: "주택청약 통장에 매달 넣는 돈", per: "m", field: "sub", input: true },
     { grp: "병원·교육·보험·기부" },
-    { id: "medicalY", t: "올해 병원비·약값", opt: "가족 것 포함 · 안경도", per: "y", field: "medical", ch: [[0, "거의 없음"], [50, "50만 정도"], [100, "100만 정도"], [200, "200만 정도"], [500, "500만 이상"]] },
-    { id: "eduY", t: "올해 교육비", opt: "본인 학비·자녀 학비·미취학 학원비", per: "y", field: "edu", ch: [[0, "없음"], [100, "100만"], [300, "300만"], [600, "600만"], [1000, "1천만 이상"]] },
+    { id: "medicalY", t: `${LAW.year}년 병원비·약값`, opt: "가족 것 포함 · 안경도", per: "y", field: "medical", ch: [[0, "거의 없음"], [50, "50만 정도"], [100, "100만 정도"], [200, "200만 정도"], [500, "500만 이상"]] },
+    { id: "eduY", t: `${LAW.year}년 교육비`, opt: "본인 학비·자녀 학비·미취학 학원비", per: "y", field: "edu", ch: [[0, "없음"], [100, "100만"], [300, "300만"], [600, "600만"], [1000, "1천만 이상"]] },
     { id: "insM", t: "보장성 보험료 한 달", opt: "실손·자동차·종신 등", per: "m", field: "ins", ch: [[0, "없음"], [3, "3만"], [5, "5만"], [10, "10만 이상"]] },
     { id: "donateM", t: "기부 한 달", opt: "교회 헌금·후원 단체 등", per: "m", field: "donate", ch: [[0, "없음"], [1, "1만"], [3, "3만"], [10, "10만"], [30, "30만 이상"]] },
-    { id: "hometownY", t: "올해 고향사랑기부", per: "y", field: "hometown", ch: [[0, "안 했어요"], [10, "10만"], [20, "20만"], [50, "50만 이상"]] },
+    { id: "hometownY", t: `${LAW.year}년 고향사랑기부`, per: "y", field: "hometown", ch: [[0, "안 했어요"], [10, "10만"], [20, "20만"], [50, "50만 이상"]] },
   ];
   const sv = { cardMix: 0.5 };
   const unitOf = (q) => (q.per === "y" ? "만 원/년" : "만 원/월");
@@ -246,8 +248,16 @@
     ddayEl.innerHTML = `<b>D-${dleft === 0 ? "DAY" : dleft}</b><p>올해 공제는 <b>12월 31일</b>까지 쓴 돈·넣은 돈으로 정해져요. 지금 확인하면 아직 바꿀 수 있어요.</p>`;
     $("#dpill").textContent = dleft === 0 ? "D-DAY" : "D-" + dleft;
   } else {
-    ddayEl.innerHTML = `<b>정산 시즌</b><p>${LAW.year}년이 지났어요. 지금은 예상 환급 확인과 서류 점검용으로 써 주세요.</p>`;
+    ddayEl.innerHTML = `<b>정산 시즌</b><p>${LAW.year}년분 연말정산 때예요. 홈택스 간소화 자료는 1월 15일부터 내려받을 수 있어요.</p>`;
     $("#dpill").textContent = "지난 해";
+  }
+  if (IN_YEAR) {   // 12월: 올해 안에 할 일 중심 문구로
+    $("#hero-h").innerHTML = '12월에 미리 보는<br /><span class="hl">내 연말정산</span>';
+    $("#hero-lead").innerHTML = '연봉과 올해 쓴 돈을 <b>대략</b> 넣으면 예상 환급액과,<br />12월 31일 전에 하면 <b>환급이 늘어나는 것</b>을 알려 드려요.';
+    $("#exact-sub").innerHTML = "1월~12월 <b>1년치 예상</b>을 넣어 주세요. 카드사 앱의 '연말정산 예상'·'소득공제 사용액' 메뉴나 홈택스 '연말정산 미리보기'(1~9월 카드 사용액)를 보면 쉬워요.";
+    $("#married-opt").textContent = `${LAW.year}년에 했거나 할 예정`;
+    $("#tl").insertAdjacentHTML("afterbegin", `<li><b>12월 31일 (${"일월화수목금토"[end.getDay()]})</b><span>연금저축·IRP 납입, 기부, 카드 사용, 혼인신고 등 올해 공제의 마감. 은행·증권사는 31일보다 일찍 마감하기도 하니 며칠 여유를 두세요.</span></li>`);
+    $("#acts-wrap").hidden = false;
   }
 
   // ================= 결과 =================
@@ -265,7 +275,7 @@
     const big = $("#big"), kind = kindOf(v);
     big.classList.toggle("minus", kind === "minus"); big.classList.toggle("mixed", kind === "mixed");
     const lab = kind === "mixed" ? "환급·추가 납부" : kind === "plus" ? "이만큼 돌려받아요 🎉" : "이만큼 더 내야 해요";
-    $("#big-k").textContent = live ? "🎯 아래에서 고른 대로 하면 내년 2월에" : "지금 이대로면 내년 2월에";
+    $("#big-k").textContent = !IN_YEAR ? "지금 넣은 대로면 2월 월급에" : live ? "🎯 아래에서 고른 대로 하면 내년 2월에" : "지금 이대로면 내년 2월에";
     $("#big-v").innerHTML = `<span class="big-lab">${lab}</span><span class="big-num" id="big-num">${amtHtml(v)}</span>`;
     const tok = ++countTok;
     if (count && kind !== "mixed" && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -305,7 +315,7 @@
     big.style.animation = "none"; void big.offsetWidth; big.style.animation = "";
     paintBig(mid, false, true);
     const rng = lo >= 0 ? `환급 ${won(lo)} ~ ${won(hi)}` : hi <= 0 ? `추가 납부 ${won(hi)} ~ ${won(lo)}` : `추가 납부 ${won(lo)} ~ 환급 ${won(hi)}`;
-    $("#big-s").innerHTML = `실제로는 <b>${rng}</b> 사이일 가능성이 커요${W.est ? " — 이미 낸 세금을 연봉으로 추정해서 폭이 넓어요" : ""}.<br>올해 낼 세금 약 ${won(R.decided * 1.1)} · 이미 낸 세금 약 ${won(W.mid * 1.1)} (지방소득세 포함)`;
+    $("#big-s").innerHTML = `실제로는 <b>${rng}</b> 사이일 가능성이 커요${W.est ? " — 이미 낸 세금을 연봉으로 추정해서 폭이 넓어요" : ""}.<br>낼 세금 약 ${won(R.decided * 1.1)} · 이미 낸 세금 약 ${won(W.mid * 1.1)} (지방소득세 포함)`;
     $("#big-tags").innerHTML = [`내 세율 구간 ${Math.round(R.rate * 100)}%`, R.special ? "특별공제 적용" : "표준세액공제(13만 원) 적용", R.card.total > R.card.thr ? "카드 공제 받는 중" : "카드 공제 문턱 아래"].map((t) => `<span>${t}</span>`).join("");
 
     // 빠진 입력 안내
@@ -562,7 +572,7 @@
   $("#edit").addEventListener("click", backToForm);
   $("#share").addEventListener("click", async (e) => {
     const btn = e.currentTarget, url = location.origin + location.pathname;
-    const text = "올해 연말정산 미리 해 봤어! 12월 31일 전에 하면 환급 늘어나는 것도 알려 줌 🧮";
+    const text = IN_YEAR ? "올해 연말정산 미리 해 봤어! 12월 31일 전에 하면 환급 늘어나는 것도 알려 줌 🧮" : "연말정산 환급 미리 계산해 봤어! 2월 월급에 얼마 들어올지 알려 줌 🧮";
     try {
       if (navigator.share) { await navigator.share({ title: "연말정산 미리보기", text, url }); return; }
       await navigator.clipboard.writeText(text + "\n" + url);
