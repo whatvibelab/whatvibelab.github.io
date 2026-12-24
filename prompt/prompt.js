@@ -148,5 +148,15 @@
     if (b) toast((await copy(b.querySelector("span").textContent)) ? "이어서 보낼 말을 복사했어요" : "글을 길게 눌러 복사해 주세요");
   });
 
+  // 아래 "프롬프트 전체 보기"(빌드 때 만든 글)의 복사 버튼
+  const all = document.getElementById("prompt-all");
+  if (all) all.addEventListener("click", async (e) => {
+    const b = e.target.closest(".pa-copy");
+    if (!b) return;
+    const out = b.closest(".pa").querySelector(".pa-out");
+    if (await copy(out.textContent)) { toast("프롬프트를 복사했어요"); track("prompt_copy", { item: b.dataset.copy, picks: "all-default" }); }
+    else { getSelection().selectAllChildren(out); toast("글을 길게 눌러 복사해 주세요"); }
+  });
+
   route(true);
 })();

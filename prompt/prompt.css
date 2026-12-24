@@ -60,3 +60,30 @@ h1 .hl { color: var(--pink); }
 .info details p { font-size: 14px; line-height: 1.65; color: var(--ink-sub); margin: 8px 0 0; }
 .toast { position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 20px); background: #14223d; color: #fff; padding: 12px 18px; border-radius: 999px; font-size: 14px; font-weight: 700; opacity: 0; pointer-events: none; transition: 0.2s; z-index: 30; white-space: nowrap; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* 아래 "프롬프트 전체 보기"·비율 표 (tools/build/tool-info.js 가 만드는 STATIC-INFO, dev.md #110) */
+.info .sub { font-size: 13.5px; color: var(--ink-sub); line-height: 1.6; margin: 0 0 10px; }
+.info mark { background: color-mix(in srgb, var(--c, #4a8ef0) 24%, transparent); color: inherit; border-radius: 5px; padding: 1px 3px; }
+.pa-list { display: grid; gap: 12px; }
+.pa { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px; }
+.pa h3 { margin: 0; font-size: 16.5px; }
+.pa h3 i { font-style: normal; font-size: 11.5px; font-weight: 800; color: #fff; background: var(--c); border-radius: 999px; padding: 3px 8px; vertical-align: 2px; }
+.pa-desc { margin: 4px 0 0; font-size: 13px; color: var(--ink-sub); }
+.pa .out { margin: 10px 0; font-size: 14.5px; }
+.pa-picks { margin: 0; padding: 0; list-style: none; font-size: 12.5px; color: var(--ink-sub); line-height: 1.6; }
+.pa-picks b { color: var(--ink); margin-right: 4px; }
+.pa-btns { display: flex; align-items: center; gap: 14px; margin-top: 12px; }
+.pa-copy { border: 0; border-radius: 12px; padding: 10px 16px; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; background: var(--chip-on-bg); color: var(--chip-on-ink); }
+.pa-btns a { font-size: 13.5px; font-weight: 700; color: var(--c); text-decoration: none; }
+.info-table { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 4px 10px; overflow-x: auto; margin-bottom: 8px; }
+.info table { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.5; }
+.info th, .info td { padding: 9px 5px; text-align: left; vertical-align: top; border-top: 1px dashed var(--line); word-break: keep-all; }
+.info thead th { border-top: 0; font-size: 12px; color: var(--ink-sub); font-weight: 800; }
+.info td:nth-child(3) { color: var(--ink-sub); }
+.info td small { display: block; font-size: 12px; color: var(--ink-sub); margin-top: 2px; }
+.info tbody th { width: 30%; }
+.info .tips { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.75; }
+.info .tips li { color: var(--ink-sub); }
+.info .tips b { color: var(--ink); }
+.info h2 + .info-table { margin-top: 0; }
+#prompt-tips h2:not(:first-child) { margin-top: 26px; }
