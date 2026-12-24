@@ -269,3 +269,32 @@
 .actions .primary { background: var(--chip-on-bg); border-color: var(--chip-on-bg); color: var(--chip-on-ink); }
 .fine { font-size: 12.5px; color: var(--ink-sub); line-height: 1.7; margin-top: 18px; }
 .hidden { display: none !important; }
+
+/* 측정기 아래 예시·계산 방법·등급 표 (tools/build/tool-info.js 가 만드는 STATIC-INFO, dev.md #110) */
+.info { margin-top: 34px; }
+.info h2 { font-size: 19px; margin: 30px 0 8px; }
+.info h2:first-child { margin-top: 0; }
+.info .sub { font-size: 13.5px; color: var(--ink-sub); line-height: 1.6; margin: 0 0 10px; }
+.ex-list { display: grid; gap: 10px; }
+.ex-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; }
+.ex-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.ex-who { font-weight: 800; font-size: 15px; }
+.ex-g { display: inline-grid; place-items: center; min-width: 40px; height: 30px; padding: 0 8px; border-radius: 10px; font: 400 17px/1 var(--display); color: #fff; background: linear-gradient(150deg, var(--c1), var(--c2)); }
+.eg-d { --c1: #a9b6c9; --c2: #7a8aa3; } .eg-c { --c1: #8fd0ff; --c2: #4aa8f0; } .eg-b { --c1: #4fa8ff; --c2: #1d6fdc; } .eg-a { --c1: #b39dff; --c2: #6d4aff; }
+.eg-s { --c1: #ffd96b; --c2: #ff9f1a; } .eg-ss { --c1: #ff9cbc; --c2: #ff5f8f; } .eg-sss { --c1: #ffd36b; --c2: #b27cff; }
+.ex-g.eg-s { color: #6b4500; }
+.ex-pct { margin-top: 6px; font-size: 14px; color: var(--ink-sub); }
+.ex-pct b { font-size: 20px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.ex-name { font-size: 13px; font-weight: 700; color: var(--ink-sub); margin-top: 2px; }
+.ex-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
+.ex-tags li { font-size: 12.5px; padding: 5px 10px; border-radius: 999px; background: var(--chip-bg); border: 1px solid var(--line); }
+.info .how { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.75; color: var(--ink-sub); }
+.info .how li + li { margin-top: 6px; }
+.info .how b { color: var(--ink); }
+.info-table { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 4px 10px; overflow-x: auto; }
+.info table { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.5; }
+.info th, .info td { padding: 9px 5px; text-align: left; vertical-align: top; border-top: 1px dashed var(--line); word-break: keep-all; }
+.info thead th { border-top: 0; font-size: 12px; color: var(--ink-sub); font-weight: 800; }
+.info td small { display: block; font-size: 12px; color: var(--ink-sub); }
+.info td:last-child { color: var(--ink-sub); }
+.info tbody td:nth-child(2) { min-width: 84px; }

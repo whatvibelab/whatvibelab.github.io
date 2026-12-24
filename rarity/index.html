@@ -76,7 +76,50 @@
       </div>
       <button class="go-btn" id="go-btn" type="button" disabled>🔬 측정하기</button>
     </div>
-    <p class="fine">재미로 보는 실험이에요. 공개 통계를 바탕으로 한 대략적인 추정이고, 항목끼리 겹치는 정도는 단순하게 계산해요. 특정 학교나 회사의 좋고 나쁨을 따지는 게 아니라, 이 조합이 얼마나 드문지만 봐요.</p>
+    <p class="fine">재미로 보는 실험이에요. 비율은 어림값이라 실제 통계와 다를 수 있고, 항목끼리 겹치는 정도는 단순하게 계산해요. 특정 학교나 회사의 좋고 나쁨을 따지는 게 아니라, 이 조합이 얼마나 드문지만 봐요.</p>
+<!-- STATIC-INFO:START (tools/build-static.js가 생성 — 직접 수정 금지) -->
+
+    <section class="info" id="rarity-info">
+      <h2>🧪 이렇게 나와요 — 가상의 세 사람</h2>
+      <p class="sub">실제 사람이 아니라 설명을 위해 만든 예시예요. 위 측정기에 같은 항목을 넣으면 같은 결과가 나와요.</p>
+      <div class="ex-list">
+        <article class="ex-card">
+          <div class="ex-top"><span class="ex-who">회사원 예시</span><span class="ex-g eg-d">D</span></div>
+          <div class="ex-pct">상위 <b>80%</b> · 10명 중 8명</div>
+          <div class="ex-name">숨은 원석 표본</div>
+          <ul class="ex-tags"><li>그 밖의 4년제 대학</li><li>중소기업</li><li>헌혈 10회 이상</li><li>토익 800점 이상</li></ul>
+        </article>
+        <article class="ex-card">
+          <div class="ex-top"><span class="ex-who">달리기 좋아하는 회사원 예시</span><span class="ex-g eg-c">C</span></div>
+          <div class="ex-pct">상위 <b>43%</b> · 10명 중 4명</div>
+          <div class="ex-name">든든한 표준 표본</div>
+          <ul class="ex-tags"><li>그 밖의 4년제 대학</li><li>중견기업</li><li>마라톤 풀코스 완주</li><li>외국어 2개 일상 대화 가능</li></ul>
+        </article>
+        <article class="ex-card">
+          <div class="ex-top"><span class="ex-who">여행하는 간호사 예시</span><span class="ex-g eg-a">A</span></div>
+          <div class="ex-pct">상위 <b>6%</b> · 17명 중 1명</div>
+          <div class="ex-name">레어 표본</div>
+          <ul class="ex-tags"><li>그 밖의 4년제 대학</li><li>간호사</li><li>하프 마라톤 완주</li><li>해외여행 10개국 이상</li></ul>
+        </article>
+      </div>
+
+      <h2>🔬 어떻게 계산하나요?</h2>
+      <ol class="how">
+        <li><b>항목마다 비율을 정해 뒀어요.</b> "한국 성인 가운데 이 조건에 해당하는 사람이 대략 몇 %인가"를 어림한 값이에요. 학교는 입시 기준으로 어림했어요. 이 비율은 공식 통계로 하나하나 확인한 값이 아니라서 실제와 다를 수 있어요.</li>
+        <li><b>겹칠수록 드물어져요.</b> 10명 중 1명인 조건과 10명 중 1명인 조건을 둘 다 가진 사람은 100명 중 1명쯤이에요. 그래서 항목을 여러 개 넣을수록 숫자가 작아져요.</li>
+        <li><b>겹치는 정도는 단순하게 보정해요.</b> 좋은 학교를 나온 사람이 큰 회사에 많은 것처럼, 항목끼리는 같이 붙어 다니는 경우가 많아요. 그냥 곱하면 지나치게 드물게 나오니까, 가장 드문 항목만 그대로 쓰고 두 번째부터는 갈수록 약하게 반영해요.</li>
+        <li><b>학교·직장이 중심이에요.</b> 해 본 것·할 줄 아는 것은 보너스로만 더해요. 자격증·시험 점수·수상처럼 확인할 수 있는 것은 크게, 취미는 작게 반영하고, 아무리 많이 넣어도 보너스는 정해진 만큼까지만 커져요.</li>
+        <li><b>재미로 보는 결과예요.</b> 마지막에 숫자를 조금 너그럽게 다듬어서 보여 줘요. 특정 학교나 회사의 좋고 나쁨을 따지는 게 아니라, 이 조합이 얼마나 드문지만 봐요.</li>
+      </ol>
+
+      <h2>🏷️ 등급은 이렇게 나눠요</h2>
+      <div class="info-table"><table>
+        <thead><tr><th scope="col">등급</th><th scope="col">기준</th><th scope="col">뜻</th></tr></thead>
+        <tbody><tr><th scope="row"><span class="ex-g eg-sss">SSS</span></th><td><b>상위 0.01% 이내</b><small>전설의 표본</small></td><td>연구소 역사에 남을 조합이에요. 이런 표본은 다시 만나기 어려워요.</td></tr><tr><th scope="row"><span class="ex-g eg-ss">SS</span></th><td><b>상위 0.1% 이내</b><small>국가 보호 표본</small></td><td>전국을 다 뒤져도 손에 꼽을 만큼 드문 조합이에요.</td></tr><tr><th scope="row"><span class="ex-g eg-s">S</span></th><td><b>상위 1% 이내</b><small>희귀 표본</small></td><td>100명이 모여도 한 명 나올까 말까 한 조합이에요.</td></tr><tr><th scope="row"><span class="ex-g eg-a">A</span></th><td><b>상위 10% 이내</b><small>레어 표본</small></td><td>10명 중 1명 안에 드는 조합이에요. 어느 모임에 가도 눈에 띄어요.</td></tr><tr><th scope="row"><span class="ex-g eg-b">B</span></th><td><b>상위 30% 이내</b><small>반짝이는 표본</small></td><td>평범해 보여도 자세히 보면 꽤 드문 조합이에요.</td></tr><tr><th scope="row"><span class="ex-g eg-c">C</span></th><td><b>상위 60% 이내</b><small>든든한 표준 표본</small></td><td>흔하다는 건 어디서든 잘 어울린다는 뜻이에요.</td></tr><tr><th scope="row"><span class="ex-g eg-d">D</span></th><td><b>상위 60% 밖</b><small>숨은 원석 표본</small></td><td>아직 드러나지 않았을 뿐이에요. 항목을 더 적으면 숨은 희귀도가 보일 수 있어요.</td></tr></tbody>
+      </table></div>
+    </section>
+  
+<!-- STATIC-INFO:END -->
   </main>
 
   <!-- ===== 측정 중 ===== -->
@@ -130,7 +173,7 @@
     </div>
     <div class="actions"><a href="../tests/index.html">🧪 유형 테스트 하러 가기</a><a href="../index.html">🏠 왓바랩 메인으로</a></div>
     <div class="ad-slot" data-ad-slot="rarity-bottom" hidden></div>
-    <p class="fine">재미로 보는 실험이에요. 비율은 공개 통계를 바탕으로 어림한 값이고, 항목이 서로 겹치는 정도(예: 같은 학교 출신이 특정 직장에 많은 것)는 단순한 보정으로만 반영했어요.</p>
+    <p class="fine">재미로 보는 실험이에요. 비율은 어림값이라 실제 통계와 다를 수 있고, 항목이 서로 겹치는 정도(예: 같은 학교 출신이 특정 직장에 많은 것)는 단순한 보정으로만 반영했어요.</p>
   </section>
   <div class="foot"><a href="../index.html">왓바랩 메인</a> · <a href="../tests/index.html">유형 테스트 모음</a> · <a href="../feedback/index.html">제보·의견</a> · <a href="../privacy.html">개인정보처리방침</a></div>
 </div>
