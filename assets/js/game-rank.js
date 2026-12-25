@@ -186,7 +186,7 @@
 
   /* ---------- 게임 페이지 공용 화면: 닉네임 위젯 · 랭킹 판 · 결과 창 한 줄 ----------
    * 필요한 마크업: .nick-widget(여러 개 가능), #rank > #rank-kind/#rank-level 칩, #rank-desc, #rank-list, 판 #board
-   * opts: { game, levelName: WVLLevels.name, timeDesc, toast(msg) }
+   * opts: { game, levelName: WVLLevels.name, timeDesc, scoreDesc, winsDesc, toast(msg), scoreLevel: 난이도 구분 없는 점수판 번호(요트 9), scoreUnit: 점수 옆 작은 단위(기본 "골") }
    * 반환: { load(), submit(g, { ms, moves, timed }, after), line(g) → { text, ok } | null }
    *   g 는 게임 상태 객체(g.level, g.undos, g.endMs 를 읽고 g.rank 에 결과를 적는다)
    */
@@ -220,7 +220,7 @@
     syncNick();
 
     const rk = { kind: opts.kind || "time", level: window.WVLLevels.def };
-    const DESC = { time: opts.timeDesc || "가장 빨리 이긴 기록이에요 (대국 시작부터, 무르기 없이). 사람마다 최고 기록 하나.", wins: "이긴 판이 많은 순서예요 (무르기 없이 이긴 판만).", score: opts.scoreDesc || "한 판 최고 점수가 높은 순서예요. 사람마다 최고 기록 하나." };
+    const DESC = { time: opts.timeDesc || "가장 빨리 이긴 기록이에요 (대국 시작부터, 무르기 없이). 사람마다 최고 기록 하나.", wins: opts.winsDesc || "이긴 판이 많은 순서예요 (무르기 없이 이긴 판만).", score: opts.scoreDesc || "한 판 최고 점수가 높은 순서예요. 사람마다 최고 기록 하나." };
     function chips(id, key, parse) {
       const box = $(id);
       if (!box) return;
@@ -236,16 +236,19 @@
       const list = $("#rank-list");
       if (!list) return;
       $("#rank-desc").textContent = DESC[rk.kind];
+      // 난이도 구분 없는 점수판(요트 다이스): 점수 탭에서는 난이도 칩을 숨기고 정해진 판 하나만 본다
+      const oneBoard = rk.kind === "score" && opts.scoreLevel, lv = oneBoard ? opts.scoreLevel : rk.level;
+      if (opts.scoreLevel) $("#rank-level").hidden = !!oneBoard;
       if (!available()) { list.innerHTML = '<li class="rank-empty">랭킹은 곧 열려요 🏗️</li>'; return; }
       loaded = true;
       list.innerHTML = '<li class="rank-empty">랭킹을 불러오는 중…</li>';
       const want = rk.kind + rk.level;
-      top(opts.game, rk.level, rk.kind, 20).then(({ rows, me }) => {
+      top(opts.game, lv, rk.kind, 20).then(({ rows, me }) => {
         if (rk.kind + rk.level !== want) return;
         if (!rows.length) { list.innerHTML = '<li class="rank-empty">아직 기록이 없어요. 첫 번째 주인공이 되어 보세요!</li>'; return; }
         const medal = ["🥇", "🥈", "🥉"];
         list.innerHTML = rows.map((r, i) => {
-          const val = rk.kind === "time" ? `${fmtTime(r.ms)}<small>${r.moves}수</small>` : rk.kind === "score" ? `${r.score}점<small>${r.goals}골</small>` : `${r.wins}승`;
+          const val = rk.kind === "time" ? `${fmtTime(r.ms)}<small>${r.moves}수</small>` : rk.kind === "score" ? `${r.score}점<small>${r.goals}${opts.scoreUnit || "골"}</small>` : `${r.wins}승`;
           return `<li class="${r.uid === me ? "me" : ""}"><span class="no">${medal[i] || i + 1}</span><span class="nm">${esc(r.nick)}${r.uid === me ? "<small>나</small>" : ""}</span><span class="val">${val}</span></li>`;
         }).join("");
       }).catch(() => { list.innerHTML = '<li class="rank-empty">랭킹을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</li>'; });

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>무료 요트 다이스 — 주사위 게임, 다운로드 없이 컴퓨터와 바로 하기 | 왓바랩</title>
+<meta name="description" content="다운로드·회원가입 없이 바로 하는 무료 요트 다이스. 주사위 다섯 개로 족보 12칸을 채우며 컴퓨터와 1:1로 겨뤄요." />
+<!-- 요트 다이스 (planning/dev.md #111). 규칙·컴퓨터 = yacht-engine.js(+yacht-table.js), 화면 = yacht.js·yacht.css, 공용 = assets/css/game.css·assets/js/game-common.js·game-rank.js -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jua@5/index.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<script>
+  (function () {
+    let t = null;
+    try { t = localStorage.getItem("wvl-theme"); } catch (e) {}
+    if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<link rel="stylesheet" href="../../assets/css/tool.css" />
+<link rel="stylesheet" href="../../assets/css/game.css" />
+<link rel="stylesheet" href="yacht.css" />
+<!-- SEO:START (tools/build-static.js가 생성 — 직접 수정 금지) -->
+<script defer src="../../assets/js/theme.js"></script>
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg?v=20260921" />
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png" />
+<link rel="manifest" href="../../manifest.webmanifest" />
+<meta name="theme-color" content="#f1f8ff" />
+<meta name="apple-mobile-web-app-title" content="왓바랩" />
+<meta property="og:site_name" content="왓바랩" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:title" content="무료 요트 다이스 — 주사위 게임, 다운로드 없이 컴퓨터와 바로 하기 | 왓바랩" />
+<meta property="og:description" content="다운로드·회원가입 없이 바로 하는 무료 요트 다이스. 주사위 다섯 개로 족보 12칸을 채우며 컴퓨터와 1:1로 겨뤄요." />
+<meta property="og:image" content="https://whatvibelab.com/assets/img/og-default.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="canonical" href="https://whatvibelab.com/games/yacht/" />
+<meta property="og:url" content="https://whatvibelab.com/games/yacht/" />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"무료 요트 다이스 — 주사위 게임, 다운로드 없이 컴퓨터와 바로 하기 | 왓바랩","description":"다운로드·회원가입 없이 바로 하는 무료 요트 다이스. 주사위 다섯 개로 족보 12칸을 채우며 컴퓨터와 1:1로 겨뤄요.","inLanguage":"ko-KR","isPartOf":{"@type":"WebSite","name":"왓바랩","alternateName":["What Vibe Lab","왓 바이브 랩"],"url":"https://whatvibelab.com/"},"url":"https://whatvibelab.com/games/yacht/"}]}</script>
+<script defer src="../../assets/js/bg-fx.js"></script>
+<script defer src="../../assets/js/fb-tab.js"></script>
+<script src="../../assets/js/analytics-config.js"></script>
+<script src="../../assets/js/analytics.js"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1429945929826005" crossorigin="anonymous"></script>
+<!-- SEO:END -->
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a href="../../index.html" aria-label="왓바랩 홈"><img class="mark" src="../../assets/img/logo.svg" alt="" /><img class="word" src="../../assets/img/wordmark.svg" alt="왓바랩" /></a>
+    <button class="theme-btn" id="theme-btn" type="button" aria-label="화면 밝기 바꾸기">🌙</button>
+  </header>
+  <p class="crumb"><a href="../index.html">← 게임 코너</a></p>
+
+  <section class="hero">
+    <span class="eyebrow">주사위 게임 · 컴퓨터와 1:1 · 12라운드</span>
+    <h1>무료 <span class="hl">요트 다이스</span></h1>
+    <p class="lead">주사위 다섯 개를 세 번까지 굴려 족보를 만들고 점수표 12칸을 채우는 게임이에요. 운도 따라야 하지만, 무엇을 남기고 어디에 적을지 고르는 재미가 커요. 한 판은 5~10분이면 끝나요.</p>
+  </section>
+
+  <div class="card setup" id="setup">
+    <h2 class="setup-h">게임 설정</h2>
+    <div class="opts">
+      <div>
+        <div class="q-title">순서</div>
+        <div class="chips" id="side-chips">
+          <button class="chip" type="button" data-v="1" aria-pressed="true">🙋 내가 먼저</button>
+          <button class="chip" type="button" data-v="2" aria-pressed="false">🤖 컴퓨터가 먼저</button>
+        </div>
+      </div>
+      <div>
+        <div class="q-title">컴퓨터 실력</div>
+        <div class="chips" id="level-chips">
+          <button class="chip" type="button" data-v="4" aria-pressed="true">🐣 입문</button>
+          <button class="chip" type="button" data-v="5" aria-pressed="false">🙂 중급</button>
+          <button class="chip" type="button" data-v="1" aria-pressed="false">🧠 고급</button>
+          <button class="chip" type="button" data-v="2" aria-pressed="false">🔥 지옥</button>
+        </div>
+      </div>
+      <div class="full">
+        <div class="nick-widget">
+          <span class="nick-label">랭킹 이름</span><b class="nick-show"></b><button class="nick-edit" type="button">✏️ 바꾸기</button>
+          <form class="nick-form" hidden><input class="nick-input" type="text" maxlength="12" placeholder="2~12글자" autocomplete="off" /><button type="submit">저장</button><button class="nick-cancel" type="button">취소</button></form>
+          <p class="nick-msg"></p>
+        </div>
+      </div>
+    </div>
+    <button class="start-btn" id="btn-start" type="button">▶ 게임 시작</button>
+    <p class="opt-note">순서와 실력은 게임이 끝날 때까지 바뀌지 않아요. 소리는 주사위 위 버튼으로 언제든 끄고 켤 수 있어요.</p>
+  </div>
+
+  <section id="game">
+    <div class="newbar"><button id="btn-new" class="btn-new" type="button">🔄 새 게임</button></div>
+    <div class="status">
+      <div>
+        <div id="st-turn">내 차례예요</div>
+        <div id="st-info"></div>
+      </div>
+      <div class="st-side"><button class="snd" id="btn-sound" type="button" aria-label="소리 끄기">🔊</button><span id="st-moves">1/12 라운드</span></div>
+    </div>
+    <div class="board-box">
+      <div id="board">
+        <div class="tray" id="tray">
+          <p class="tray-msg" id="tray-msg" role="status" aria-live="polite"></p>
+          <div class="dice" id="dice"></div>
+        </div>
+        <div class="play-btns">
+          <button id="btn-roll" type="button">🎲 주사위 굴리기</button>
+          <button id="btn-write" type="button" disabled>✏️ 적을 칸 고르기</button>
+        </div>
+        <div class="sheet" id="sheet"></div>
+      </div>
+      <div class="result" id="result" hidden>
+        <div class="res-card">
+          <div id="res-emoji">🎉</div>
+          <h2 id="res-title">이겼어요!</h2>
+          <p id="res-sub"></p>
+          <p id="res-rank" class="res-rank" hidden></p>
+          <div class="res-btns">
+            <button class="main" id="res-again" type="button">다시 한 판</button>
+            <button id="res-up" type="button">🧠 더 센 컴퓨터와 하기</button>
+            <button id="res-down" type="button">🐣 한 단계 쉬운 컴퓨터와 하기</button>
+            <button id="res-share" type="button">📤 친구에게 자랑하기</button>
+            <button id="res-setup" type="button">⚙️ 설정 바꿔서 새 게임</button>
+            <button id="res-close" type="button">점수표 다시 보기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ctrl">
+      <button id="btn-hint" type="button">💡 힌트</button>
+      <button id="btn-fast" type="button" aria-pressed="false">⏩ 빨리 보기</button>
+      <button id="btn-resign" type="button">🏳️ 기권</button>
+    </div>
+    <div class="stats" id="stats" aria-label="내 전적"></div>
+  </section>
+
+  <section class="rank" id="rank">
+    <div class="rank-h">
+      <h2>🏆 요트 다이스 랭킹</h2>
+      <div class="nick-widget">
+        <span class="nick-label">랭킹 이름</span><b class="nick-show"></b><button class="nick-edit" type="button">✏️ 바꾸기</button>
+        <form class="nick-form" hidden><input class="nick-input" type="text" maxlength="12" placeholder="2~12글자" autocomplete="off" /><button type="submit">저장</button><button class="nick-cancel" type="button">취소</button></form>
+        <p class="nick-msg"></p>
+      </div>
+    </div>
+    <div class="rank-tabs">
+      <div class="chips" id="rank-kind">
+        <button class="chip" type="button" data-v="score" aria-pressed="true">🎯 최고 점수</button>
+        <button class="chip" type="button" data-v="wins" aria-pressed="false">🏆 승리 수</button>
+      </div>
+      <div class="chips" id="rank-level">
+        <button class="chip" type="button" data-v="4" aria-pressed="true">🐣 입문</button>
+        <button class="chip" type="button" data-v="5" aria-pressed="false">🙂 중급</button>
+        <button class="chip" type="button" data-v="1" aria-pressed="false">🧠 고급</button>
+        <button class="chip" type="button" data-v="2" aria-pressed="false">🔥 지옥</button>
+      </div>
+    </div>
+    <p class="rank-desc" id="rank-desc"></p>
+    <ol class="rank-list" id="rank-list"><li class="rank-empty">랭킹을 불러오는 중…</li></ol>
+  </section>
+
+  <div class="ad-slot" data-ad-slot="yacht-bottom" hidden></div>
+
+  <section class="guide">
+    <h2>요트 다이스 규칙 한눈에 보기</h2>
+    <p>나와 컴퓨터가 번갈아 한 차례씩, 모두 <b>12라운드</b>를 해요. 차례마다 주사위 다섯 개를 굴리고, 마음에 드는 것은 고정한 채 나머지만 <b>두 번 더</b> 굴릴 수 있어요. 그다음 점수표의 빈칸 하나를 골라 점수를 적어요. 한 번 적은 칸은 바꿀 수 없고, 12칸을 다 채웠을 때 합계가 높은 쪽이 이겨요.</p>
+    <table class="rules">
+      <thead><tr><th scope="col">족보</th><th scope="col">만드는 법</th><th scope="col">점수</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1~6 모으기</th><td>칸마다 정해진 숫자만 모아요. 예: ⚃⚃⚃⚀⚅를 4 모으기에 적으면 12점</td><td>그 숫자만 더한 값</td></tr>
+        <tr><th scope="row">보너스</th><td>1~6 모으기 여섯 칸의 합이 63점 이상 (칸마다 세 개씩 모으면 딱 63점)</td><td>35점 추가</td></tr>
+        <tr><th scope="row">초이스</th><td>조건 없이 아무 때나</td><td>다섯 개의 합</td></tr>
+        <tr><th scope="row">포카드</th><td>같은 눈 네 개 이상</td><td>다섯 개의 합</td></tr>
+        <tr><th scope="row">풀하우스</th><td>같은 눈 세 개 + 같은 눈 두 개 (다섯 개가 모두 같아도 인정)</td><td>다섯 개의 합</td></tr>
+        <tr><th scope="row">스몰 스트레이트</th><td>이어진 숫자 네 개. 예: ⚁⚂⚃⚄</td><td>15점</td></tr>
+        <tr><th scope="row">라지 스트레이트</th><td>이어진 숫자 다섯 개. 예: ⚀⚁⚂⚃⚄</td><td>30점</td></tr>
+        <tr><th scope="row">요트</th><td>다섯 개가 모두 같은 눈</td><td>50점</td></tr>
+      </tbody>
+    </table>
+    <h2 style="margin-top:26px">요트 다이스 잘하는 법 — 처음 하는 분을 위한 팁</h2>
+    <ol class="tips">
+      <li>보너스 35점을 노리세요. 4·5·6 모으기에서 세 개 이상씩 모으면 63점이 훨씬 가까워져요.</li>
+      <li>같은 눈이 세 개 나오면 그것만 남기고 다시 굴리세요. 모으기 칸, 포카드, 풀하우스, 요트를 한꺼번에 노릴 수 있어요.</li>
+      <li>초이스는 일찍 쓰지 마세요. 족보를 못 만든 차례에 점수를 건지는 비상용 칸이에요.</li>
+      <li>아무것도 안 됐다면 1 모으기 칸에 적으세요. 원래 점수가 작은 칸이라 버려도 손해가 적어요.</li>
+      <li>2-3-4-5나 3-4-5처럼 가운데 숫자가 이어지면 스트레이트를 노려 보세요. 양쪽 어느 숫자가 나와도 이어져요.</li>
+      <li>막히면 💡 힌트가 남길 주사위나 적을 칸을 추천해 줘요(힌트를 쓴 판은 랭킹에 안 올라가요).</li>
+    </ol>
+  </section>
+
+  <section class="faq">
+    <h2>자주 묻는 질문</h2>
+    <details><summary>컴퓨터는 얼마나 잘하나요?</summary><p>미리 3,000판씩 시켜 본 평균 점수는 입문 약 115점, 중급 약 140점, 고급 약 170점, 지옥 약 190점이에요. 지옥은 매번 기대 점수가 가장 높은 쪽을 계산해서 골라요. 그래도 주사위 게임이라 지옥도 운이 나쁘면 져요.</p></details>
+    <details><summary>컴퓨터 주사위만 잘 나오게 하는 건 아닌가요?</summary><p>아니에요. 나와 컴퓨터가 똑같은 방법으로 주사위를 굴리고, 1부터 6까지 나올 확률도 모두 같아요. 실력에 따라 달라지는 것은 어떤 주사위를 남기고 어느 칸에 적을지 고르는 능력뿐이에요.</p></details>
+    <details><summary>몇 점이면 잘한 건가요?</summary><p>150점을 넘으면 괜찮은 판이고, 200점을 넘으면 아주 잘한 판이에요. 실수 없이 가장 좋은 선택만 해도 평균은 약 192점이에요.</p></details>
+    <details><summary>적을 수 있는 족보가 없으면 어떻게 하나요?</summary><p>그래도 빈칸 하나는 골라야 해요. 조건에 안 맞는 칸을 고르면 0점으로 적혀요. 나중에 채우기 어려운 칸이나 점수가 작은 칸부터 버리는 게 좋아요.</p></details>
+    <details><summary>둘이서 같이 할 수 있나요?</summary><p>지금은 컴퓨터와 1:1로 하는 것만 돼요. 대신 랭킹에서 다른 사람과 점수를 겨룰 수 있어요.</p></details>
+    <details><summary>랭킹은 어떻게 올라가나요?</summary><p>한 판을 끝까지 하면 자동으로 올라가요. 최고 점수는 이기든 지든 내 점수가 높은 순서이고, 승리 수는 난이도별로 컴퓨터를 이긴 판이 많은 순서예요. 힌트를 한 번이라도 쓰거나 기권한 판은 올라가지 않아요.</p></details>
+    <details><summary>닉네임과 기록은 어디에 저장되나요?</summary><p>하던 판과 승·패 기록, 내 최고 점수는 지금 쓰는 기기의 브라우저에 저장돼요. 랭킹 기록(닉네임, 점수, 점수를 낸 칸 수, 승리 수)만 랭킹 서버(Google Firebase)에 올라가요. 닉네임은 처음에 랜덤으로 붙여 드리고 언제든 바꿀 수 있어요(게임랩의 모든 게임이 같은 이름).</p></details>
+  </section>
+
+  <div class="foot"><a href="../index.html">게임 코너</a>·<a href="../../index.html">왓바랩 메인</a>·<a href="../../tests/index.html">유형 테스트 모음</a>·<a href="../../feedback/index.html">제보·의견</a>·<a href="../../privacy.html">개인정보처리방침</a></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../assets/js/firebase-config.js"></script>
+<script src="../../assets/js/game-rank.js?v=22"></script>
+<script src="../../assets/js/game-common.js?v=20"></script>
+<script src="yacht-table.js?v=1"></script>
+<script src="yacht-engine.js?v=1"></script>
+<script src="dice-sound.js?v=1"></script>
+<script src="yacht.js?v=1"></script>
+<script src="../../assets/js/ad-config.js"></script>
+<script src="../../assets/js/ads.js"></script>
+</body>
+</html>

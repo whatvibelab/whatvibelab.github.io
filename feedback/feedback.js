@@ -46,6 +46,7 @@
       ["/games/chess/", "체스"],
       ["/games/baduk/", "바둑"],
       ["/games/omok/", "오목"],
+      ["/games/yacht/", "요트 다이스"],
       ["/games/basketball/", "드래그샷 농구"],
     ]],
     ["유형 테스트", [

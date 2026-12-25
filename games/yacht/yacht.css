@@ -1,0 +1,73 @@
+/* 요트 다이스만 쓰는 것: 주사위 접시·점수표 (공용 화면은 assets/css/game.css) */
+:root { --me: #1d6fdc; --cpu: #e2703a; --tray1: #23b18c; --tray2: #12745b; }
+:root[data-theme="dark"] { --me: #6cb8ff; --cpu: #ff9a6b; --tray1: #187a62; --tray2: #0c4a3b; }
+#board { max-width: 620px; cursor: default; }
+#game .status { scroll-margin-top: 10px; }
+body.phase-setup .play-btns { display: none; }
+body.phase-setup .tray { margin-bottom: 10px; }
+
+/* 주사위 접시 */
+.tray { position: relative; border-radius: 24px; padding: 12px 10px 14px; background: radial-gradient(circle at 50% 20%, var(--tray1), var(--tray2)); box-shadow: inset 0 0 0 5px rgba(255, 255, 255, 0.14), inset 0 8px 22px rgba(0, 0, 0, 0.35), 0 8px 18px rgba(10, 60, 50, 0.25); }
+.tray-msg { margin: 0 0 8px; text-align: center; color: #fff; font-weight: 700; font-size: 13.5px; min-height: 20px; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); }
+.dice { --s: clamp(48px, 14.2vw, 76px); display: flex; justify-content: center; gap: clamp(7px, 2.2vw, 16px); padding-top: 8px; }
+.die { width: var(--s); height: calc(var(--s) + 24px); padding: 0; border: 0; background: none; font: inherit; cursor: pointer; perspective: 460px; transition: transform 0.18s ease; -webkit-tap-highlight-color: transparent; }
+.die:disabled { cursor: default; }
+.die .cube { display: block; position: relative; width: var(--s); height: var(--s); transform-style: preserve-3d; transition: transform 0.75s cubic-bezier(0.2, 0.7, 0.25, 1); }
+.die .f { position: absolute; inset: 0; border-radius: 20%; background: linear-gradient(145deg, #fff, #e7ecf5); box-shadow: inset 0 0 0 1px rgba(20, 34, 61, 0.12), inset 0 -4px 8px rgba(20, 34, 61, 0.12); display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); padding: 15%; backface-visibility: hidden; }
+.die .f i { width: 78%; aspect-ratio: 1; border-radius: 50%; place-self: center; background: radial-gradient(circle at 35% 30%, #44557a, #14223d); }
+.die .f1 i { width: 125%; margin: -12%; background: radial-gradient(circle at 35% 30%, #ff8a6b, #d9362b); }
+.die em { display: block; height: 18px; margin-top: 6px; font-style: normal; font-size: 11.5px; font-weight: 800; color: #14223d; background: #ffd34d; border-radius: 999px; line-height: 18px; opacity: 0; transition: opacity 0.15s; }
+.die.held { transform: translateY(-7px); }
+.die.held .f { box-shadow: 0 0 0 3px #ffd34d, inset 0 -4px 8px rgba(20, 34, 61, 0.12); }
+.die.held em { opacity: 1; }
+.dice.idle { opacity: 0.5; } /* .cube 에 걸면 입체가 납작해진다 */
+.die:focus-visible { outline: 3px solid #fff; outline-offset: 4px; border-radius: 14px; }
+.tray.yacht { animation: glow 0.7s 3; }
+@keyframes glow { 50% { box-shadow: inset 0 0 0 5px #ffd34d, 0 0 34px #ffd34d; } }
+
+.play-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+.play-btns button { border: 0; border-radius: 16px; padding: 14px 6px; min-height: 52px; font: inherit; font-weight: 800; font-size: 15.5px; line-height: 1.25; color: #fff; cursor: pointer; background: var(--fill); box-shadow: 0 4px 0 var(--edge); }
+.play-btns button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--edge); }
+#btn-roll { --fill: #1d6fdc; --edge: #134c9b; }
+#btn-write { --fill: #168a6b; --edge: #0d5c47; }
+.play-btns button:disabled { background: var(--surface); color: var(--ink-sub); box-shadow: inset 0 0 0 1.5px var(--line); cursor: default; transform: none; }
+@media (max-width: 420px) { .play-btns button { font-size: 14px; } }
+@media (max-width: 375px) { .play-btns button { font-size: 12.5px; } }
+
+/* 점수표 한 장: 족보 | 나 | 컴퓨터. 줄 높이는 주사위와 점수표가 한 화면에 다 보이게 화면 높이에 맞춘다 */
+.sheet { --row: clamp(28px, calc((100svh - 342px) / 13), 38px); }
+.sheet table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; background: var(--surface); border: 1.5px solid var(--line); border-radius: 16px; overflow: hidden; }
+.sheet col.c1 { width: 38%; }
+.sheet th, .sheet td { height: var(--row); padding: 0; border-top: 1px solid var(--line); text-align: center; font-size: 15px; line-height: 1; }
+.sheet thead th { height: 44px; border-top: 0; border-bottom: 1px solid var(--line); font-size: 13px; font-weight: 800; color: var(--ink-sub); transition: background 0.2s; }
+.sheet thead b { font-family: var(--display); font-weight: 400; font-size: 25px; vertical-align: -3px; margin-left: 4px; font-variant-numeric: tabular-nums; }
+.sheet thead .v-me { color: var(--me); } .sheet thead .v-cpu { color: var(--cpu); }
+.sheet thead .v-me.on { background: color-mix(in srgb, var(--me) 20%, transparent); box-shadow: inset 0 -3px 0 var(--me); }
+.sheet thead .v-cpu.on { background: color-mix(in srgb, var(--cpu) 20%, transparent); box-shadow: inset 0 -3px 0 var(--cpu); }
+.sheet tbody tr:first-child > * { border-top: 0; }
+.sheet tbody th button { width: 100%; height: var(--row); border: 0; background: none; color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; cursor: help; padding: 0 4px 0 14px; text-align: left; white-space: nowrap; }
+.sheet td { border-left: 1px solid var(--line); font-weight: 800; }
+.sheet td.me { color: var(--me); background: color-mix(in srgb, var(--me) 6%, transparent); }
+.sheet td.cpu { color: var(--cpu); background: color-mix(in srgb, var(--cpu) 6%, transparent); }
+.sheet td.last { animation: mark 1.4s ease-out; }
+@keyframes mark { from { background: #ffd34d; } }
+.cell { display: block; margin: 0 auto; width: calc(100% - 8px); height: calc(var(--row) - 5px); border: 1.5px dashed color-mix(in srgb, var(--green) 65%, transparent); border-radius: 9px; background: var(--green-soft); color: var(--ink); font: inherit; font-size: 15px; font-weight: 800; line-height: 1; cursor: pointer; padding: 0; }
+.cell.zero { background: none; border-color: var(--line); color: var(--ink-sub); font-weight: 600; }
+.cell:focus-visible { outline: 3px solid #ffd34d; outline-offset: 1px; }
+.cell.sel { border: 2px solid #168a6b; background: #168a6b; color: #fff; }
+.sheet tr.sum > * { background: var(--accent-soft); }
+.sheet small { font-weight: 600; font-size: 11.5px; color: var(--ink-sub); }
+.sheet tr.cut > * { border-top: 2px solid var(--line); }
+@media (max-width: 420px) { .sheet tbody th button { font-size: 13px; padding-left: 10px; } }
+@media (max-height: 740px) { /* 짧은 휴대폰: 여백을 줄여 점수표 끝까지 보이게 */
+  .tray { padding: 7px 10px 6px; } .tray-msg { margin-bottom: 3px; }
+  .play-btns { margin: 7px 0; } .play-btns button { padding: 8px 6px; min-height: 44px; }
+  .sheet { --row: clamp(27px, calc((100svh - 304px) / 13), 38px); } .sheet thead th { height: 38px; }
+}
+.rules { width: 100%; border-collapse: collapse; margin-top: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; font-size: 14px; }
+.rules th, .rules td { padding: 9px 10px; border-top: 1px solid var(--line); text-align: left; line-height: 1.5; vertical-align: top; }
+.rules thead th { border-top: 0; background: var(--accent-soft); font-size: 13px; }
+.rules tbody th { white-space: nowrap; }
+.rules td { color: var(--ink-sub); }
+@media (max-width: 480px) { .rules { font-size: 13px; } .rules th, .rules td { padding: 8px 7px; } .rules tbody th { white-space: normal; width: 27%; } }
+@media (prefers-reduced-motion: reduce) { .die .cube { transition: none; } .tray.yacht, .sheet td.last { animation: none; } }
